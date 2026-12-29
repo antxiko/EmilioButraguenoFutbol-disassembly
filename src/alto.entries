@@ -1,0 +1,40 @@
+0x8400  # la llama 0x100A, en bajo
+0x8442  # la llama 0x101A, en bajo
+0x845C  # la llama 0x1102, en bajo
+0x84C0  # la llama 0x1105, en bajo
+0x85D6  # la llama 0x1020, en bajo
+0x862B  # la llama 0x1170, en bajo
+0x867E  # la llama 0x3995, en bajo
+0x8A4F  # la llama 0x1161, en bajo
+0x8ADB  # la llama 0x1007, en bajo
+0x8B0F  # la interrupcion: la pone 0x8ADD
+0x8B7E  # nadie la llama
+0x8B82  # la llama 0x101D, en bajo
+0x8B8A  # la llama 0x1017, en bajo
+0x8B94  # nadie la llama
+0x8B9B  # la llama 0x110B, en bajo
+0x8BD4  # la llama 0x2C3C, en bajo
+0x9788  # la llama 0x1011, en bajo
+0x9929  # la llama 0x1194, en bajo
+0x999C  # la llama 0x11E9, en bajo
+0x9D55  # la llama 0x116A, en bajo
+0x9FA6  # la llama 0x11A7, en bajo
+0x9FAC  # la llama 0x11A4, en bajo
+0x9FB2  # la llama 0x2EA0, en bajo
+0xA421  # la llama 0x1150, en bajo
+0xA63E  # de la tabla de ordenes de la partitura 0xA8F7
+0xA647  # de la tabla de ordenes de la partitura 0xA8F7
+0xA65C  # de la tabla de ordenes de la partitura 0xA8F7
+0xA667  # de la tabla de ordenes de la partitura 0xA8F7
+0xA68C  # de la tabla de ordenes de la partitura 0xA8F7
+0xA6A6  # de la tabla de ordenes de la partitura 0xA8F7
+0xA6BA  # de la tabla de ordenes de la partitura 0xA8F7
+0xA6BE  # de la tabla de ordenes de la partitura 0xA8F7
+0xA6CD  # de la tabla de ordenes de la partitura 0xA8F7
+0xA6F0  # de la tabla de ordenes de la partitura 0xA8F7
+0xA704  # de la tabla de ordenes de la partitura 0xA8F7
+0xA74D  # de la tabla de ordenes de la partitura 0xA8F7
+0xA7A4  # de la tabla de ordenes de la partitura 0xA8F7
+0xA7C0  # de la tabla de ordenes de la partitura 0xA8F7
+0xA7D1  # de la tabla de ordenes de la partitura 0xA8F7
+0xAAD1  # la llama 0x100E, en bajo

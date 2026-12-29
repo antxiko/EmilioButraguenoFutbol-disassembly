@@ -1,0 +1,43 @@
+# Emilio Butragueno Futbol, lectura: lo escrito a mano (work/notas.txt y work/zonas.txt)
+L 0xD87C lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX: IX donde y DE cuantos
+L 0xD89B busca_el_tono Espera un cambio en la senial
+L 0xD8AF cuenta_el_tono 256 cambios seguidos
+L 0xD8BE espera_la_sincronia El pulso corto que acaba el tono
+L 0xD8D4 un_byte_leido El primero es la marca y los demas van a la memoria
+L 0xD8E8 cuenta_un_byte Uno menos por leer
+L 0xD8EE un_bit Dos pulsos largos son un 1 y dos cortos un 0
+L 0xD907 mide_dos_cambios Para un bit entero
+L 0xD90B mide_un_cambio Cuenta hasta que cambia la senial y mueve el color del borde
+L 0xD92E fin_de_lectura Para el motor y pone el borde negro
+C 0xD882 el mezclador del PSG
+C 0xD886 las tres voces, calladas
+C 0xD88A el bit 4, a cero: en marcha el motor
+C 0xD88E por ese registro llega la senial de la cinta
+C 0xD893 asi queda sin Z, que quiere decir "falta la marca"
+C 0xD897 el color y el bit que se espera
+C 0xD89A con Z y sin acarreo
+C 0xD8A0 un segundo largo de espera, por si es ruido
+C 0xD8AF lo que tarda el tono
+C 0xD8B6 si los cambios van muy seguidos, no es el tono
+C 0xD8BE el pulso corto es mucho mas breve
+C 0xD8C6 todavia es el tono
+C 0xD8CE la suma de comprobacion empieza en cero
+C 0xD8D7 el byte leido, a la memoria
+C 0xD8DE la marca tiene que ser la pedida
+C 0xD8EC un uno que saldra por arriba al octavo bit
+C 0xD8F2 mas largo que esto es un uno
+C 0xD8F5 el bit entra por abajo
+C 0xD8FD se suma a la comprobacion
+C 0xD904 bien leido, si la suma da cero
+C 0xD90B una espera fija antes de empezar a contar
+C 0xD911 cuenta una vuelta
+C 0xD914 donde el Spectrum lee la fila de la tecla de parar
+C 0xD91C no ha cambiado: otra vuelta
+C 0xD920 el bit que se espera ahora es el contrario
+C 0xD922 el borde, de un color cualquiera: el registro R
+C 0xD928 registro 7, el color del borde
+C 0xD92E un resto: E no se usa
+C 0xD930 para el motor
+C 0xD934 borde negro
+C 0xD938 registro 7
+D 0xD93D 0xD93E suelto_D93D Un POP HL detras del final; nadie lo usa

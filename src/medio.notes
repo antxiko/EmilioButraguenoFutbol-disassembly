@@ -1,0 +1,77 @@
+# Generado por tools/anota.py a partir de src/medio.mano. No se edita.
+L 0x6A2A llena_vram BC bytes de A en HL
+L 0x6A2F un_byte_repetido Uno por uno
+L 0x6A3A copia_a_la_vram BC bytes de DE en HL, y deja las interrupciones
+L 0x6A3F copia_a_vram BC bytes de HL en DE
+L 0x6A45 un_byte_a_la_vram Uno por uno
+L 0x6A50 elige_la_direccion HL, para escribir
+L 0x6A5D elige_la_direccion_de DE, para escribir
+L 0x6A6A color_del_spectrum_a_msx Tinta y papel, con la tabla
+D 0x4000 0x6A2A figuras_2 Jugadores, balon, jueces, flechas y red
+D 0x6A99 0x6AA9 colores_del_spectrum Los dieciseis, en colores del MSX
+D 0x6AA9 0x6AB2 suelto_6AA9 Restos de la misma tabla; nadie los lee
+C 0x6a2a sin interrupciones mientras: HL, para escribir
+C 0x6a2b guarda A en el otro juego: HL, para escribir
+C 0x6a2c HL, para escribir
+C 0x6a2f guarda A en el otro juego: a la VRAM
+C 0x6a30 a la VRAM
+C 0x6a32 recupera el A guardado
+C 0x6a33 BC, una vuelta menos
+C 0x6a34 queda algo en BC?
+C 0x6a35 cero si los dos bytes de BC lo son
+C 0x6a36 no: uno por uno
+C 0x6a38 vuelven las interrupciones, y con ellas la musica
+C 0x6a39 fin de un_byte_repetido
+C 0x6a3a BC bytes de HL en DE
+C 0x6a3d vuelven las interrupciones, y con ellas la musica
+C 0x6a3e fin de copia_a_la_vram
+C 0x6a3f sin interrupciones mientras: HL, para escribir
+C 0x6a40 HL pasa a DE, y al reves
+C 0x6a41 HL, para escribir
+C 0x6a44 HL pasa a DE: HL, para escribir
+C 0x6a45 lee el byte que toca: a la VRAM
+C 0x6a46 a la VRAM
+C 0x6a48 HL al byte siguiente, para la proxima
+C 0x6a49 BC, una vuelta menos
+C 0x6a4a queda algo en BC?
+C 0x6a4b cero si los dos bytes de BC lo son
+C 0x6a4c no: uno por uno
+C 0x6a4f fin de un_byte_a_la_vram
+C 0x6a51 al VDP
+C 0x6a54 solo 14 bits de direccion
+C 0x6a56 bit 6: es para escribir
+C 0x6a58 al VDP
+C 0x6a5a tiempo muerto: el VDP no va mas deprisa
+C 0x6a5b tiempo muerto: el VDP no va mas deprisa
+C 0x6a5c fin de elige_la_direccion
+C 0x6a5d la direccion de la VRAM, byte bajo
+C 0x6a5e al VDP
+C 0x6a60 la direccion de la VRAM, byte alto
+C 0x6a61 solo 14 bits de direccion
+C 0x6a63 bit 6: es para escribir
+C 0x6a65 al VDP
+C 0x6a67 tiempo muerto: el VDP no va mas deprisa
+C 0x6a68 tiempo muerto: el VDP no va mas deprisa
+C 0x6a69 fin de elige_la_direccion_de
+C 0x6a6a guarda HL: hace falta para otra cosa
+C 0x6a6b guarda BC: hace falta para otra cosa
+C 0x6a6d A: solo los bits de 7
+C 0x6a71 A: solo los bits de 0x78
+C 0x6a73 A: gira a la derecha
+C 0x6a74 A: gira a la derecha
+C 0x6a75 A: gira a la derecha
+C 0x6a77 A: solo los bits de 8
+C 0x6a7c los dieciseis, en colores del MSX
+C 0x6a7f A + los dieciseis
+C 0x6a82 A + 0, con el acarreo
+C 0x6a86 los dieciseis, en colores del MSX
+C 0x6a8a A + los dieciseis
+C 0x6a8d A + 0, con el acarreo
+C 0x6a90 lee el byte que toca
+C 0x6a91 A: gira a la izquierda
+C 0x6a92 A: gira a la izquierda
+C 0x6a93 A: gira a la izquierda
+C 0x6a94 A: gira a la izquierda
+C 0x6a96 BC otra vez, como en 0x6A6B
+C 0x6a97 HL otra vez, como en 0x6A6A
+C 0x6a98 fin de color_del_spectrum_a_msx

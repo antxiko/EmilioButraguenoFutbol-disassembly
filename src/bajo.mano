@@ -1,0 +1,518 @@
+# Emilio Butragueno Futbol, bajo: lo escrito a mano (work/notas.txt y work/zonas.txt)
+L 0x1000 arranque La pila, el video, las interrupciones y los sprites
+L 0x100D programa Menu, tablero, desfile y saque; y vuelta al menu al acabar
+L 0x1093 una_vuelta La vuelta entera del partido
+L 0x10C7 celebra_el_tanto Se queda con la linea del que ha marcado, hacia donde corren todos
+L 0x10CF coloca_y_saca Acaba la espera: cada uno a su sitio
+L 0x10D4 juego_en_marcha No hay nada parado
+L 0x10D8 mueve_y_pinta Mando, los dos equipos, decorado, figuras, radar y a la pantalla
+L 0x111F mira_la_tecla_de_parar STOP para el partido
+L 0x113D pausa_o_abandono STOP con CTRL acaba el partido; STOP a secas lo para
+L 0x114C se_acabo_el_partido Pita, apaga el marcador y vuelve al menu
+L 0x1166 espera_del_final Ocho esperas largas
+L 0x119B pausa Hasta que se suelte y se vuelva a pulsar algo
+L 0x11E0 letrero_que_parpadea Escribe el texto DE una vuelta si y otra no
+L 0x11EE lee_una_fila Las teclas de la fila A
+L 0x11FB pinta_el_campo El trozo de campo que se ve, en la copia de la pantalla
+L 0x1247 columnas_del_trozo Seis piezas, o siete si la camara no cae justa
+L 0x124F una_fila_de_piezas De izquierda a derecha
+L 0x1255 una_pieza Mira cual es y salta a quien la copia
+L 0x1260 pieza_puesta La siguiente de la fila, o la fila de abajo
+L 0x1284 ultima_fila_de_piezas La que solo cabe en parte
+L 0x128B una_pieza_recortada Con menos lineas
+L 0x1293 pieza_recortada_puesta La siguiente
+L 0x12B5 copia_la_pieza 32 lineas de cuatro bytes
+L 0x12C2 ocho_lineas_de_la_pieza Ocho lineas por vuelta, con los LDI seguidos
+L 0x132F copia_la_pieza_del_reves La misma pieza, de abajo arriba
+L 0x1341 ocho_lineas_del_reves Con LDD
+L 0x13AC que_pieza_es Direccion del dibujo, y en IX la rutina que lo copia: del derecho o del reves
+L 0x13CD campo_pintado Devuelve la pila
+L 0x13D1 a_la_pantalla Pide a la interrupcion que mande la escena y espera a que lo haga
+L 0x13D7 espera_a_que_la_mande La interrupcion pone un cero
+L 0x13DF manda_la_escena Los sprites y las 24 columnas del campo, a la VRAM
+L 0x1437 un_tercio_de_la_pantalla 64 lineas
+L 0x143C una_columna_de_la_pantalla 64 bytes, saltando de linea en linea
+L 0x1452 colores_del_campo Verde con lineas negras, 24 columnas
+L 0x1474 prepara_el_video Registros, VRAM borrada, casillas en orden y pantalla encendida
+L 0x1485 registros_del_video Los ocho, de la tabla
+L 0x14A0 borra_la_vram Los 16 KB
+L 0x14AA colores_de_salida Blanco sobre negro
+L 0x14B0 llena_la_vram Con el valor de B
+L 0x14BD casillas_en_orden 256 casillas seguidas en cada tercio: cada una con su dibujo
+L 0x14D6 enciende_la_pantalla Registro 1
+L 0x14E1 pinta_una_figura La figura A en la columna C y la linea B; con el bit 7, del reves
+L 0x1528 cuatro_lineas_mas_abajo Las posiciones van de dos en dos
+L 0x152D figura_del_derecho Columna par o impar
+L 0x153C linea_corrida_cuatro_puntos Corre la linea medio byte con RRD
+L 0x158C junta_la_linea_corrida Hueco con la mascara y encima el dibujo
+L 0x15A0 siguiente_linea_corrida Una linea mas abajo
+L 0x15AB linea_corrida_fuera Se salta la que no cabe por abajo
+L 0x15C2 figura_en_columna_par Sin correr
+L 0x15CA linea_sin_correr Una linea
+L 0x15DA hueco_de_la_linea AND con la mascara
+L 0x15EE dibujo_de_la_linea OR con el dibujo
+L 0x1600 siguiente_linea Una linea mas abajo
+L 0x160B linea_fuera Se la salta
+L 0x1622 figura_del_reves Empieza por la ultima linea del dibujo
+L 0x165C reves_columna_par_o_impar Igual que la otra
+L 0x166B linea_del_reves_corrida Medio byte a la derecha
+L 0x16CD junta_la_linea_del_reves Mascara y dibujo
+L 0x16E0 siguiente_del_reves_corrida Una linea mas
+L 0x16EB reves_corrida_fuera Se la salta
+L 0x1704 reves_en_columna_par Sin correr
+L 0x170C linea_del_reves Una linea
+L 0x171C hueco_del_reves AND con la mascara
+L 0x1730 dibujo_del_reves OR con el dibujo
+L 0x1754 siguiente_del_reves Una linea mas
+L 0x175F reves_fuera Se la salta
+L 0x1778 cabe_en_la_pantalla Pasa del campo a la pantalla; si no se ve, no vuelve a quien la pinta
+L 0x1793 esta_debajo_del_borde Dentro de las 24 filas
+L 0x17A1 cabe_en_las_columnas Lo mismo con las columnas
+L 0x17BA columna_dentro De 0 a 23
+L 0x17C0 figura_fuera Quita la direccion de vuelta: no hay nada que pintar
+L 0x17C2 donde_cae_el_sprite Lo mismo para un sprite, con precision de dos puntos; con acarreo, no se ve
+L 0x182B sprite_fuera Con acarreo
+L 0x182D dibujo_y_mascara De la figura A saca su dibujo, su mascara y sus medidas
+L 0x184F camisa_cambiada La del otro equipo
+L 0x1853 camisa_de_siempre La que le toca
+L 0x1854 elige_la_tabla Las primeras 42 son de jugador y van en otra tabla
+L 0x1873 lee_dibujo_y_mascara Las dos direcciones
+L 0x1882 figura_de_un_jugador Tres bytes por veinticuatro lineas, y dibujo segun el equipo
+L 0x1895 figura_de_24_por_24 Siempre ese tamanio
+L 0x189B donde_se_pinta Direccion en la copia de la pantalla
+L 0x24D8 mueve_a_todos Las 26 fichas, cada una con la rutina de su clase
+L 0x24E7 una_ficha Salta por la tabla de clases
+L 0x2507 guarda_la_ficha Dibujo, columna y linea nuevos
+L 0x2510 ficha_siguiente 25 bytes mas alla
+L 0x2519 ficha_apagada Un expulsado se queda en la esquina del campo
+L 0x252C anda Suma el paso si no choca con nadie
+L 0x253F mira_si_esta_en_el_suelo Quien se tira resbala el doble
+L 0x2568 rumbo_que_lleva El de la palanca o el de la jugada
+L 0x2572 paso_a_los_lados Columna nueva
+L 0x2592 paso_arriba_o_abajo Linea nueva
+L 0x25AD guarda_el_paso El sitio y el rumbo que quedan
+L 0x25BF hacia_donde_mira Uno de cuatro lados, segun el rumbo de antes y el de ahora
+L 0x25E2 lado_del_rumbo De la tabla
+L 0x25FC un_jugador La clase 2 a 10: andar, chutar, tirarse, caerse o celebrar
+L 0x2600 anima_al_jugador Que dibujo toca
+L 0x265F el_que_lleva_la_flecha Se apunta para pintarsela
+L 0x2675 parado_o_en_marcha Quieto se queda con el dibujo que tenia
+L 0x2687 acaba_la_jugada Con un 255 vuelve a andar
+L 0x26A2 deja_el_dibujo_puesto A la ficha
+L 0x26A6 el_arbitro Sus dibujos, en 0x3CFA
+L 0x26A9 anima_a_los_jueces El arbitro y los dos lineas
+L 0x26B4 anima_al_juez Que dibujo toca
+L 0x26FF un_linea El de la izquierda, con los dibujos de 0x3D7A
+L 0x2705 el_otro_linea El de la derecha, con los de 0x3DDA
+L 0x270B la_sombra_del_balon Solo si el balon va suelto
+L 0x2720 mueve_la_sombra Con los otros tres bytes de cada paso
+L 0x2755 el_balon Suelto sigue su trayectoria; si lo lleva alguien, va en su pie
+L 0x2760 balon_suelto El paso siguiente de la trayectoria
+L 0x2773 suma_el_paso Con el lado cambiado si va hacia la izquierda o hacia abajo
+L 0x2789 mira_las_bandas Fuera por la izquierda o por la derecha: saque de banda
+L 0x279E mira_la_banda_derecha Columna 0x92
+L 0x27B0 saca_el_otro_equipo El que no la ha tocado el ultimo
+L 0x27E0 rebota_en_las_vallas No pasa de la columna 0x0A ni de la 0x98
+L 0x27F3 paso_a_lo_largo La linea nueva
+L 0x281F mira_las_porterias Por encima de la linea 0x0F o por debajo de la 0xF4
+L 0x2841 dentro_de_la_porteria La red para el balon
+L 0x2872 fondo_de_la_red No pasa de la linea 0x0C ni de la 0xF6
+L 0x2884 guarda_el_balon Y mueve la camara detras
+L 0x2893 velocidad_de_la_camara La mitad de lo que anda el balon
+L 0x28B0 mueve_la_camara_y_sigue El dibujo del balon
+L 0x28CE avanza_la_trayectoria Seis bytes mas alla, salvo en el ultimo paso
+L 0x28E4 pon_la_sombra La mancha del suelo
+L 0x28FC sombra_del_balon_suelto Separada de el
+L 0x291A trayectoria_acabada El balon se queda quieto
+L 0x2920 rebota_a_los_lados Cambia el sentido de la columna
+L 0x292A rebota_a_lo_largo Cambia el sentido de la linea; en la red se queda sin fuerza
+L 0x2949 balon_por_la_linea_de_fondo Gol, poste, corner o saque de puerta
+L 0x296B es_gol Mira quien la toco el ultimo y apunta el tanto
+L 0x297E saque_de_centro Saca el que lo ha encajado
+L 0x29AE apunta_el_gol Solo una vez
+L 0x29C8 fuera_por_la_izquierda Corner en la esquina izquierda
+L 0x29D6 fuera_por_la_derecha Corner en la derecha
+L 0x29E2 corner_o_saque_de_puerta Si la toco el que defiende, corner
+L 0x2A0B saca_el_portero_uno Desde el area chica
+L 0x2A22 fondo_de_arriba Lo mismo en la otra porteria
+L 0x2A45 pide_el_saque De tipo 1
+L 0x2A4A balon_en_el_pie Donde queda segun el dibujo del jugador que lo lleva
+L 0x2A80 balon_sin_duenio Junto a la ficha
+L 0x2A8E rebote_con_un_jugador A dos puntos de alguien cambia el sentido del balon; nadie la llama
+L 0x2AAE mueve_la_camara Sigue al balon, una casilla por vuelta a los lados
+L 0x2ACB camara_a_los_lados Hasta 0x38
+L 0x2AF3 camara_a_lo_largo Hasta 0x68
+L 0x2B0E camara_puesta La linea de la camara
+L 0x2B12 un_portero La clase 1: sus dibujos, en 0x3E3A
+L 0x2B16 anima_al_portero Que dibujo toca
+L 0x2BCD flechas_de_los_que_mandan Una vuelta de cada dos
+L 0x2BE9 una_flecha Encima del jugador que se maneja; ninguna si no hay
+L 0x2C06 pinta_la_flecha Solo con el juego en marcha
+L 0x2C18 pinta_las_figuras Las 27 fichas y, si se ven, las porterias
+L 0x2C3F figura_en_la_copia La que no va con sprites
+L 0x2C4D figura_siguiente 25 bytes mas alla
+L 0x2C7D porteria_de_arriba Cinco trozos de red
+L 0x2CC2 porteria_de_abajo Los mismos, al otro lado
+L 0x2D04 choca_con_alguien Con acarreo, el sitio esta ocupado; y si iba por el suelo, lo derriba
+L 0x2D26 choca_con_este Cuatro de lado y cuatro o dos de largo
+L 0x2D55 el_siguiente_que_estorba Los 22
+L 0x2D9F derribo_sin_falta El portero, o contra alguien de su equipo
+L 0x2DAA falta_del_segundo_equipo Solo se pita si se ve en la pantalla
+L 0x2DEB derribo_del_primer_equipo Mira de que equipo es el caido
+L 0x2DFB falta_del_primer_equipo Solo se pita si se ve en la pantalla
+L 0x2E39 falta_mirada Saca lo apartado
+L 0x2E3E choque_mirado Las banderas dicen si el sitio estaba ocupado
+L 0x2E40 que_tarjeta_toca La primera, aviso; la segunda, amarilla; la tercera, roja
+L 0x2E50 primera_falta Aviso
+L 0x2E56 segunda_falta Amarilla
+L 0x2E5A apunta_la_tarjeta Lo que llevara el que la hace
+L 0x2E5F el_desfile Los equipos salen, forman y van a su sitio; cualquier tecla lo salta
+L 0x2E85 baja_hasta_el_centro La camara, hasta la mitad del campo
+L 0x2EB9 en_fila Cincuenta vueltas
+L 0x2EFE cada_uno_a_su_puesto 32 vueltas
+L 0x2F67 ultimos_pasos Cuarenta vueltas mas
+L 0x2F84 fin_del_desfile A jugar
+L 0x2F8C van_andando_a_su_sitio Todos, paso a paso, al que les toca
+L 0x2FA2 uno_que_anda Hacia su sitio
+L 0x2FBE uno_que_anda_a_lo_largo Arriba o abajo
+L 0x2FCC ha_llegado Mira al frente
+L 0x2FF8 aparta_a_la_gente Nadie encima del que saca
+L 0x3000 aparta_a_uno Seis columnas a la izquierda del balon
+L 0x302B quien_lleva_la_flecha El mas cercano al balon de cada equipo, y quien lo tiene
+L 0x3054 mira_el_area_de_abajo Con el balon ajeno dentro, solo cuenta el portero
+L 0x3076 cuentan_los_once Todos
+L 0x3087 busca_al_mas_cercano Del primer equipo
+L 0x3092 distancia_al_balon Columnas y lineas, sumadas
+L 0x30BC no_es_este Se le quita la flecha
+L 0x30C0 el_siguiente_de_los_once Otra ficha
+L 0x30F3 busca_al_rival_mas_cercano Lo mismo con el otro equipo
+L 0x30FE distancia_del_rival Columnas y lineas, sumadas
+L 0x3128 tampoco_es_este Se le quita la flecha
+L 0x312C el_rival_siguiente Otra ficha
+L 0x314D quien_llega_antes Compara las dos distancias
+L 0x3164 lo_tiene_el_segundo Mas cerca el otro
+L 0x3193 tiene_el_balon A menos de nueve y por el suelo
+L 0x31AD balon_de_nadie Lejos de todos o por el aire
+L 0x31C2 apunta_a_los_dos El que lleva el balon y el que va a por el
+L 0x31DD mueve_al_primer_equipo La flecha obedece al mando y los demas van solos
+L 0x31E3 uno_del_primero Dentro de su zona
+L 0x3200 vuelve_a_su_zona Cada jugador tiene un rectangulo
+L 0x3258 dentro_o_fuera Si esta dentro, una carrera al azar
+L 0x3265 carrera_al_azar Segun a que lado quede el balon
+L 0x32A6 elige_la_carrera Una de cuatro
+L 0x32BA sigue_la_carrera El rumbo siguiente de la lista
+L 0x32DB no_se_sale_del_campo Y el portero, de su area
+L 0x332D pon_el_rumbo A la ficha
+L 0x333D el_que_se_maneja Lo que diga el mando
+L 0x3359 con_el_disparo Chute, saque o entrada
+L 0x336B dispara Con el balon chuta; sin el, se tira al suelo
+L 0x3386 chuta_o_se_tira Segun lleve el balon
+L 0x33A3 solo_el_rumbo Sin disparo
+L 0x33A7 chuta_de_verdad O saca, si estaba parado
+L 0x33EB chute Sonido y dibujo
+L 0x3405 trayectoria_del_chute Recta, de lado o en diagonal; la fuerza es siempre la misma
+L 0x3417 deja_ir_el_balon Suelto desde ahora
+L 0x3427 una_de_nueve_trayectorias Por el rumbo
+L 0x345C mueve_al_segundo_equipo Igual, con el otro mando o con el ordenador
+L 0x3462 uno_del_segundo Dentro de su zona
+L 0x347F vuelve_a_la_suya Cada jugador tiene un rectangulo
+L 0x34D0 dentro_o_fuera_el_rival Si esta dentro, una carrera al azar
+L 0x34DD carrera_al_azar_del_rival Segun a que lado quede el balon
+L 0x351C elige_la_carrera_del_rival Una de cuatro
+L 0x3530 sigue_la_carrera_del_rival El rumbo siguiente de la lista
+L 0x3551 el_rival_no_se_sale Y el portero, de su area
+L 0x359C pon_el_rumbo_del_rival A la ficha
+L 0x35AC el_segundo_que_se_maneja Con un jugador, piensa el ordenador
+L 0x35E1 piensa_el_ordenador El rumbo y el disparo del jugador que lleva la flecha
+L 0x35F7 decide_y_no_se_atasca Si esta donde la vuelta pasada, dispara
+L 0x361E el_disparo_a_medias Una de cada dos veces
+L 0x3661 espera_entre_disparos Seis vueltas
+L 0x3674 guarda_lo_pensado Como si fuera el mando
+L 0x3682 el_ordenador_con_el_balon Finta si hay un rival a seis puntos; si no, mira el mapa de rumbos
+L 0x36A6 mira_si_hay_que_fintar El que va a por el
+L 0x372F mira_el_mapa_de_rumbos Cada ocho vueltas
+L 0x3762 rumbo_sin_disparo El que apunto el mapa, sin el bit de disparo; nadie la llama
+L 0x376A el_ordenador_sin_el_balon Va a por el, o el portero tapa el angulo
+L 0x3793 el_portero_tapa_el_angulo Se mueve la cuarta parte que el que ataca
+L 0x37A5 no_se_pasa_del_balon Baja mientras lo tenga por delante
+L 0x37AD va_a_por_el_balon Rumbo hacia el
+L 0x37BB va_de_lado La columna
+L 0x37C9 se_tira_o_no Persiguiendo al que lo lleva, una de cada dos veces
+L 0x37E5 el_portero_se_tira Con el balon suelto cerca de su puerta
+L 0x37F3 dispara_al_azar Un bit del registro R
+L 0x37F9 rumbo_pensado Lo devuelve
+L 0x37FB sitios_del_saque_inicial Y enciende las 26 fichas
+L 0x3812 coloca_a_todos Las 26 posiciones de HL
+L 0x381B coloca_a_uno Columna y linea
+L 0x3841 reparte_zonas_y_sitios El rectangulo de HL y el sitio de la pila
+L 0x384B zona_de_uno Cuatro bytes
+L 0x386D sitio_de_uno Dos bytes
+L 0x3974 celebraciones El reloj corre, salvo mientras se celebra un gol
+L 0x39B3 los_que_celebran Corren hacia el que ha marcado
+L 0x39D0 uno_que_celebra A la banda derecha, a la altura del que ha marcado
+L 0x39EC corre_a_celebrar Con el dibujo de los brazos arriba
+L 0x39FA uno_que_ha_encajado Se queda quieto
+L 0x3A09 mano_del_portero Cuenta lo que retiene el balon
+L 0x3A18 el_portero_la_suelta A las siete vueltas, a sacar de puerta
+L 0x3A5A la_coge_el_portero Si la pelota es suya
+L 0x3A8F gira_hacia_un_lado Al azar
+L 0x3AA0 ya_la_tenia No la vuelve a coger
+L 0x3AA6 no_la_tiene Se apunta
+L 0x3AAD el_que_saca_va_al_balon Andando hasta el sitio
+L 0x3AFD saque_preparado Pita, coloca a los 26 y espera el disparo
+L 0x3B12 formacion_de_centro La de despues de un gol
+L 0x3B15 formacion_puesta Las 26 posiciones, de golpe
+L 0x3B60 pinta_al_juez_que_pita Arbitro o linea, mientras dura la espera
+L 0x3B76 juez_en_pantalla Salvo en el saque de centro
+L 0x3B97 que_juez_sale Dos lineas y un arbitro
+L 0x3BD2 se_va_el_expulsado En la ultima vuelta se queda con su tarjeta
+L 0x3BE3 el_gesto Bandera, aviso, amarilla o roja
+L 0x3C01 enciende_al_juez Anda hasta que toca el gesto
+L 0x3C09 pide_un_saque Para el juego: quien saca, desde donde y con que rumbos
+L 0x3C0C para_el_juego Lo mismo, con el tipo en A
+L 0x3C27 lo_que_dura_la_espera 40 vueltas con juez, 20 el saque de puerta y 5 el de centro
+L 0x3C38 el_que_saca_no_esta_expulsado Si lo esta, el de antes
+L 0x3C4A apunta_el_saque Dibujo, jugada y rumbos que se dejan
+L 0x3C7A el_juez_de_este_saque La ficha que toca
+L 0x3C9A sale_por_abajo O por arriba, segun donde caiga
+L 0x3CC0 pitido_sin_gol Silbato
+L 0x3CC9 rumor_del_publico Dos voces
+L 0x3CD3 saque_pedido Ya estaba parado
+L 0x3CD5 da_en_el_poste Vuelve al campo
+C 0x1434 los dibujos del ultimo tercio de la pantalla
+C 0x1468 los colores del ultimo tercio
+C 0x1217 el mapa del campo
+C 0x121A la casilla de arriba a la izquierda de lo que se ve
+C 0x13C7 las piezas del campo
+C 0x13CA la direccion de esa pieza
+C 0x186F HL vuelve atras, a las direcciones
+C 0x1872 al principio de su linea de la tabla
+C 0x12A9 por 2
+C 0x12AA por 4
+C 0x2DB7 a la izquierda de lo que se ve
+C 0x2E08 a la izquierda de lo que se ve
+C 0x36B9 por los dos lados
+C 0x36CC por los dos lados
+C 0x3C35 25 menos: la ficha de delante
+C 0x122B las lineas que se comen de la pieza de arriba
+C 0x122C por 32
+C 0x122D por 32
+C 0x122E por 32
+C 0x122F cada casilla de la camara son ocho lineas de cuatro bytes: 32
+C 0x129E las lineas que se han pintado, por 4
+C 0x129F por 4
+C 0x12A1 por 8
+C 0x12A3 por 16; con las sumas de detras, 28 por linea
+C 0x1694 dos veces el ancho: vuelve a la linea anterior del dibujo
+C 0x1811 la fila en casillas, por 8
+C 0x1817 con el bit que faltaba, dos puntos de precision
+C 0x181F la columna en casillas, por 8
+C 0x1825 con el bit que faltaba, dos puntos de precision
+C 0x1860 cada figura son seis bytes: por 2
+C 0x1862 y por 4, que con lo anterior hacen seis
+C 0x2B04 si no se sale por arriba del campo
+C 0x2B5C la jugada y el equipo, por 8
+C 0x2B5D por 8
+C 0x2B5E 32 dibujos por jugada
+C 0x3A2B a la septima, saque de puerta sin que nadie lo pida
+C 0x3759 saca un numero al azar y no lo usa
+C 0x2A10 no sirve: el LD de detras lo pisa
+C 0x294B a la izquierda de la porteria
+C 0x1001 debajo del programa: la pila baja hacia 0x0000
+C 0x1004 registros, casillas y colores
+C 0x10A7 una variable que nadie lee: la que usa la camara es 0x2AAC
+C 0x1114 en la VRAM, sobre el campo
+C 0x111F mientras el balon esta en la red no se borra la marca
+C 0x1129 fila 7 del teclado
+C 0x112E el bit 4, STOP
+C 0x1133 minutos y segundos a la vez
+C 0x113D fila 6 del teclado
+C 0x1142 el bit 1, CTRL
+C 0x1146 el reloj, a cero: es la manera de acabar
+C 0x1167 65.536 vueltas
+C 0x1093 aqui empieza cada vuelta: unas cuatro por segundo
+C 0x1020 el tablero de la derecha
+C 0x1203 la linea de la camara, de cuatro en cuatro
+C 0x1524 cuatro lineas de 28 bytes
+C 0x1567 los cuatro bits bajos de A entran por la izquierda
+C 0x1577 lo mismo con el dibujo, pero entran ceros
+C 0x24F2 la clase, sin el bit del equipo
+C 0x2502 a donde vuelve la rutina de la clase
+C 0x255E los dos primeros dibujos de la entrada van al doble
+C 0x2560 cuatro puntos por vuelta en vez de dos
+C 0x258C el sitio esta ocupado: no se mueve de lado
+C 0x25AA ocupado: no se mueve de largo
+C 0x278A la banda izquierda
+C 0x278E el saque se hace desde aqui
+C 0x2791 el dibujo del que saca, con el balon en las manos
+C 0x2793 la jugada 5: saca de banda
+C 0x2795 obligado hacia la derecha
+C 0x2797 y ademas, arriba o abajo
+C 0x2799 el gesto del linea
+C 0x279E la banda derecha
+C 0x27A2 el saque se hace desde aqui
+C 0x27AB y ademas, arriba, abajo o a la izquierda
+C 0x27BF el portero no saca de banda: lo hace el 9
+C 0x27D5 el portero no saca de banda: lo hace el 9
+C 0x284E esta comparacion no sirve: la siguiente la pisa
+C 0x2850 y esta tampoco: el LD y el CP de detras la pisan
+C 0x294F a la derecha
+C 0x2954 entre 0x41 y 0x44, el poste
+C 0x2959 y entre 0x5D y 0x5F, el otro
+C 0x295E por encima del larguero no hay gol
+C 0x296B el 9 del primer equipo
+C 0x2973 con un solo jugador, el 9 del ordenador: por eso el letrero nunca sale para quien juega
+C 0x2975 el ultimo que la ha tocado, aunque sea en su puerta
+C 0x297E el letrero GOL DE BUTRAGUE%O
+C 0x2981 el balon, al centro
+C 0x298E la mitad de arriba: ha marcado el primer equipo
+C 0x2990 el saque es para el 9 del que encaja
+C 0x29A1 la mitad de abajo: ha marcado el segundo
+C 0x29C8 la esquina
+C 0x29D6 la otra esquina
+C 0x29E4 el fondo de arriba o el de abajo
+C 0x2A01 saque de puerta: la linea del area chica
+C 0x2A18 los rumbos que se dejan: a los lados
+C 0x2A56 el dibujo del jugador
+C 0x2AAE en un saque la camara va al sitio desde el que se saca
+C 0x2B0E la camara mira la linea B
+C 0x2C73 en un partido de uno, la red cambia con el color elegido
+C 0x2C81 se ve la porteria de arriba
+C 0x2D04 en el desfile nadie choca
+C 0x2D09 con el juego parado, tampoco
+C 0x2D11 los jueces no chocan con nadie
+C 0x2D1F el acarreo de este otro juego de banderas dira si ha chocado
+C 0x2D5D solo derriba quien va por el suelo
+C 0x2D6F y solo en el cuarto dibujo de la entrada
+C 0x2D78 el caido
+C 0x2D84 cae hacia donde iba el otro
+C 0x2D91 un portero nunca hace falta
+C 0x2DA3 del mismo equipo: no hay falta, pero al suelo va igual
+C 0x2DAD desde aqui mira si el sitio se ve: lo que cae fuera de la pantalla no se pita
+C 0x2DD2 hay falta
+C 0x2DE1 el rumbo obligado del saque
+C 0x2DFE lo mismo para el otro equipo
+C 0x2E40 las faltas que lleva
+C 0x2E4A la tercera: roja, y no vuelve a salir
+C 0x2E50 solo aviso: el arbitro levanta el brazo
+C 0x2E56 amarilla
+C 0x305C con el balon del otro en el area, la flecha pasa al portero
+C 0x31A9 nueve puntos, sumando lados
+C 0x3200 el rectangulo de su puesto
+C 0x3265 mientras se espera un saque nadie corre
+C 0x32A6 una de las cuatro, con el registro R
+C 0x32E7 los topes del campo: arriba, abajo, izquierda y derecha
+C 0x3377 fuera del area, el portero no se tira
+C 0x339A sin el balon, al suelo
+C 0x33B5 en el saque de centro, espera a que llegue la camara
+C 0x33F0 el sonido del chute, dos voces
+C 0x3411 un chute hacia arriba o abajo lleva la sombra debajo; los demas, separada
+C 0x3417 el balon ya no va en el pie
+C 0x3422 sin rumbo en el mando, chuta hacia donde iba
+C 0x342F por tres: cada chute son tres bytes
+C 0x343A los espejos: a la izquierda y hacia abajo
+C 0x343F por donde empieza la trayectoria: la fuerza no cambia nunca
+C 0x35B0 con un jugador, el rumbo y el disparo salen de aqui
+C 0x35F3 si el que la lleva es el portero, no hace nada
+C 0x3604 donde estaba la vuelta pasada
+C 0x361C lleva dos vueltas en el mismo sitio: dispara para soltarse
+C 0x362B un bit del registro R
+C 0x3661 tras disparar, seis vueltas sin hacerlo
+C 0x368A en mitad de una finta
+C 0x3699 se acabo la finta
+C 0x36AD a esa altura ya no finta: solo mira el mapa
+C 0x36B1 seis puntos de largo
+C 0x36C1 y seis de lado
+C 0x36D9 una de las cuatro, con el registro R
+C 0x372F la cuenta para volver a mirar
+C 0x3734 vale lo que dijo la ultima vez
+C 0x3755 la casilla del mapa, de ocho en ocho
+C 0x376E redondeado a dos puntos
+C 0x377D un portero no sale a por el que lo lleva
+C 0x3793 la cuarta parte de lo que se aparta el que ataca
+C 0x379C el centro de su porteria
+C 0x37A5 el balon le queda por detras: va recto hacia el
+C 0x37D6 el balon va en un pie
+C 0x37DA solo si le persigue hacia arriba
+C 0x37DD la mitad de las veces se tira
+C 0x37EB a partir de la linea 0x0C
+C 0x37EF y hasta la 0x30
+C 0x3984 el reloj, parado mientras se celebra
+C 0x398D el marcador sube cuando quedan 20 vueltas
+C 0x399B nueve goles
+C 0x39A6 acaba el partido poniendo el reloj a cero
+C 0x39D8 los brazos arriba
+C 0x39E2 a la derecha
+C 0x39DC y hacia la linea del que ha marcado
+C 0x3A1F una vuelta menos con el balon en las manos
+C 0x3A8F al azar, hacia un lado
+C 0x3AFD el primer saque del partido
+C 0x3B12 tras un gol, la formacion del centro
+C 0x3B15 el silbato
+C 0x3B21 aparecen de golpe en sus puestos: nadie vuelve andando
+C 0x3B8F el que hizo la falta
+C 0x3BC9 a parpadear: lo han echado
+C 0x3BD8 un 255 es que no vuelve
+C 0x3C25 cinco vueltas para sacar de centro
+C 0x3C21 veinte, de puerta
+C 0x3C46 un expulsado no saca
+C 0x3C74 cuarenta con juez
+C 0x3CD6 el poste de arriba
+C 0x3CDC y el de abajo
+D 0x11AE 0x11CD marcas_del_partido Reloj, luces, camara y variables del dibujado
+D 0x11CD 0x11E0 texto_del_gol GOL DE BUTRAGUE%O!!; el signo de % es la letra ENIE del juego de letras
+D 0x11ED 0x11EE vez_del_letrero Una si y otra no
+D 0x13DE 0x13DF hay_escena_que_mandar La pone una_vuelta y la quita la interrupcion
+D 0x1498 0x14A0 valores_del_video Los registros 7 a 0
+D 0x18CA 0x18D6 linea_corrida Dibujo y mascara de una linea, para correrla medio byte
+D 0x18D6 0x1A26 dibujos_de_los_jugadores 42 figuras: dibujo y mascara de cada equipo
+D 0x1A26 0x1AE6 otras_figuras 32 figuras: dibujo, mascara, lineas y bytes; tres estan vacias
+D 0x1AE6 0x1C26 colores_del_marcador Cinco pasos de 64 bytes, de encendido a apagado
+D 0x1C26 0x1C46 colores_de_las_flechas_azules Del menu
+D 0x1C46 0x1C66 colores_de_las_flechas_rojas Del menu
+D 0x1C66 0x1C76 puntos_de_la_flecha Del menu
+D 0x1C76 0x1C86 luz_azul Colores de la luz del primer equipo
+D 0x1C86 0x1C96 luz_roja Colores de la luz del segundo equipo
+D 0x1C96 0x1CB2 marcha_del_partido Espera, sentido del balon, quien lo lleva, goles
+D 0x1CB2 0x1CCB ficha_de_la_sombra 25 bytes
+D 0x1CCB 0x1DDE primer_equipo Once fichas de 25 bytes
+D 0x1DDE 0x1EF1 segundo_equipo Once fichas de 25 bytes
+D 0x1EF1 0x1F0A ficha_de_un_linea 25 bytes
+D 0x1F0A 0x1F23 ficha_del_otro_linea 25 bytes
+D 0x1F23 0x1F3C ficha_del_arbitro 25 bytes
+D 0x1F3C 0x1F4F ficha_del_balon Solo usa los primeros bytes
+D 0x1F4F 0x1F5F lado_de_cada_rumbo 16 rumbos
+D 0x1F5F 0x1F6F chute_de_cada_rumbo Que trayectoria toca
+D 0x1F6F 0x1FA5 listas_de_rumbos_sin_uso Nueve direcciones y nueve listas de tres rumbos; no se ha visto quien las lea
+D 0x1FA5 0x1FC5 carreras Cuatro tablas de cuatro: arriba, abajo, casi quieto y quieto
+D 0x1FC5 0x1FF6 rumbos_de_las_carreras Hasta un 255
+D 0x1FF6 0x2011 trayectorias_del_chute Espejos y direccion, para nueve chutes
+D 0x2011 0x2095 trayectoria_de_lado 22 pasos de seis bytes: balon y sombra
+D 0x2095 0x2119 trayectoria_en_diagonal 22 pasos
+D 0x2119 0x21CD trayectoria_recta 30 pasos; del quinto al undecimo va por encima del larguero
+D 0x21CD 0x2215 trayectoria_en_la_red 12 pasos
+D 0x2215 0x2278 balon_en_el_pie_derecho Columna, linea y dibujo del balon para cada figura
+D 0x2278 0x22D2 balon_en_el_pie_del_reves Lo mismo con las figuras del reves
+D 0x22D2 0x22FA lado_al_girar Rumbo de antes por rumbo de ahora
+D 0x22FA 0x24BA animaciones_de_los_jugadores Siete jugadas de cada equipo, cuatro lados y ocho dibujos
+D 0x24BA 0x24D8 rutina_de_cada_clase Quince
+D 0x26FD 0x26FF animacion_del_juez La que toca
+D 0x2A8B 0x2A8E suelto_2A8B Dos ceros y el principio de una instruccion cortada
+D 0x2AAC 0x2AAE paso_del_balon El ultimo, para la camara
+D 0x2C11 0x2C18 fichas_con_flecha Las dos y sus cuentas
+D 0x2FF5 0x2FF8 desfile Los dibujos de quien llega y si estan desfilando
+D 0x367D 0x3682 cuentas_del_ordenador Espera para disparar y donde estaba
+D 0x36F1 0x36F9 fintas Direccion de las cuatro
+D 0x36F9 0x372F rumbos_de_las_fintas Hasta un 255
+D 0x3768 0x376A rumbo_del_mapa El ultimo leido y su cuenta
+D 0x3880 0x38E4 zonas De los 22 jugadores, los dos lineas y el arbitro: donde puede andar cada uno
+D 0x38E4 0x3914 formacion_de_juego Donde se colocan en cada saque
+D 0x3914 0x3948 formacion_de_centro_inicial Columna y linea de los 26
+D 0x3948 0x3974 formacion_en_fila La del desfile
+D 0x3AAB 0x3AAD cuenta_del_portero Cuanto lleva con el balon
+D 0x3CE2 0x3CFA datos_del_saque Quien, donde, como y que juez
+D 0x3CFA 0x3D7A animaciones_del_arbitro Andar, aviso, roja y amarilla
+D 0x3D7A 0x3DDA animaciones_de_un_linea Andar y dos gestos con la bandera
+D 0x3DDA 0x3E3A animaciones_del_otro_linea Andar y dos gestos con la bandera
+D 0x3E3A 0x3F3A animaciones_del_portero Cuatro jugadas de cada equipo
+D 0x3F3A 0x4000 figuras Mascara, dibujo del primer equipo y del segundo: 72 bytes cada uno

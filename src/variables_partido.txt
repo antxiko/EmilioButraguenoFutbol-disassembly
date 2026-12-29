@@ -1,0 +1,163 @@
+11b0 si corre el reloj
+11b1 si estan las luces de quien la lleva
+11b3 las interrupciones que faltan para el segundo
+11b4 las interrupciones que faltan para las luces
+11b5 si se ve el marco del radar
+11b9 la columna de la camara
+11ba la linea de la camara
+11bf las lineas de la figura
+11c0 los bytes de ancho de la figura
+11c3 si la columna es impar
+11c4 si la linea es impar
+11c6 la linea de la pantalla
+11c7 lo que se sale por la izquierda
+11c8 la camara con que se ha pintado
+11cc un codigo que nadie lee
+11ed la vez del letrero
+13de si hay escena que mandar
+18ca el dibujo de la figura
+18cc la mascara de la figura
+18ce la linea corrida del dibujo
+18d2 la linea corrida de la mascara
+1c96 si el balon esta en la red
+1c97 lo que falta para seguir jugando
+1c98 el sentido del balon
+1c99 la ficha del que tiene el balon
+1c9b si el ordenador esta haciendo una finta
+1c9c por donde va la finta
+1c9e la ficha del primero que lleva la flecha
+1ca0 la ficha del segundo que lleva la flecha
+1ca2 que equipo tiene el balon
+1ca3 el numero del que tiene el balon
+1ca4 el numero del ultimo que la ha tocado
+1ca5 si el gol es del 9
+1ca9 que equipo la toco el ultimo
+1cac si el balon va por alto
+1cad si ha sido gol
+1cae lo que queda de celebracion
+1caf que equipo ha marcado
+1cb0 la linea del que ha marcado
+2aad una cuenta que nadie lee
+1cb1 si es el primer saque
+1cb2 la ficha de la sombra
+1cb6 la columna de la sombra
+1cb7 la linea de la sombra
+1cbb si se ve la sombra
+1cc3 el dibujo de la sombra
+1ccb la ficha del primer portero
+1dac la ficha del 9 del primer equipo
+1dc3 el sitio del 9 del primer equipo
+1dde la ficha del segundo portero
+1ebf la ficha del 9 del segundo equipo
+1ef1 la ficha de un linea
+1efa si se ve un linea
+1f0a la ficha del otro linea
+1f13 si se ve el otro linea
+1f23 la ficha del arbitro
+1f2c si se ve el arbitro
+1f3c la ficha del balon
+1f40 la columna del balon
+1f41 la linea del balon
+1f47 como va el balon
+1f49 por donde va la trayectoria
+26fd los dibujos del juez
+2aac lo que ha avanzado el balon
+2c11 la ficha con la primera flecha
+2c13 la ficha con la segunda flecha
+2c15 un 255, que quiere decir sin flecha
+2c16 la cuenta de las flechas
+2c17 la cuenta del marco del radar
+2ff5 los dibujos de los que llegan
+2ff7 si estan desfilando
+367d la espera entre disparos del ordenador
+367e donde estaba el del ordenador hace dos vueltas
+3680 donde estaba el del ordenador
+3768 el rumbo que dijo el mapa
+3769 la cuenta para volver a mirar el mapa
+3880 las zonas de los 22
+38e4 la formacion de juego
+3914 la formacion del centro
+3948 la formacion en fila
+3aab lo que aguanta el balon el portero
+3aac si el portero ya la tenia
+3ce2 si la camara corre
+3ce3 hacia donde corre la camara
+3ce4 las vueltas en que no se miran las bandas
+3ce5 el tipo de saque
+3ce6 el dibujo del que saca
+3ce7 la jugada del que saca
+3ce8 el rumbo obligado del saque
+3ce9 los rumbos que se dejan al que saca
+3cea la ficha del que saca
+3cec si ya ha dado en la red
+3ced si el balon iba por alto al pararse
+3cee desde donde se saca
+3cf0 si se espera a que saque
+3cf1 que equipo saca
+3cf2 si ha habido falta
+3cf3 la ficha del que hizo la falta
+3cf5 la ficha del que la recibio
+3cf7 la tarjeta que le toca
+3cf8 por donde sale el juez
+3cf9 que gesto hace el juez
+85c7 la camara, guardada
+85c9 si estan los puntos del radar
+85ca donde esta el primer punto
+85cc lo que habia debajo del primero
+85cd lo que habia debajo del primero, parte 2
+85d0 donde esta el segundo punto
+85d2 lo que habia debajo del segundo
+85d3 lo que habia debajo del segundo, parte 2
+86db el paso del encendido
+86dc si ha marcado el primer equipo
+86dd si ha marcado el segundo equipo
+86de los goles del primer equipo
+86df los goles del segundo equipo
+86e0 la luz del primer equipo
+86e1 la luz del segundo equipo
+8ac6 el operando que dibuja la letra tachada o no
+8acf el operando que dibuja la letra tachada o no, parte 2
+8b81 el registro 1 del video
+8b92 los minutos
+8b93 los segundos
+8c58 donde va el sprite siguiente
+96ca el primer mando
+96cc el primer mando de la vuelta pasada
+96d6 las teclas del primer jugador
+9767 el segundo mando
+9769 el segundo mando de la vuelta pasada
+976a las teclas del segundo jugador
+9774 si el primero juega con palanca
+9775 si el segundo juega con palanca
+9776 si juegan dos
+9777 de que color juega el que va solo
+9778 que cuadro del menu esta elegido
+9779 el paso de las flechas del menu
+977a la espera de las flechas del menu
+977b la opcion del primer cuadro
+977c la opcion del segundo cuadro
+977d el sitio del cuadro que bota
+977f una linea del cuadro
+9781 la otra linea del cuadro
+9783 una linea del cuadro, guardada
+9785 la otra linea del cuadro, guardada
+9787 si vuelve de redefinir
+a197 donde se guarda la tecla
+a199 la tecla pulsada
+a915 la voz que toca
+a916 el tempo
+a917 la copia de los registros del PSG
+a91d la copia del periodo del ruido
+a91e la copia del registro 7
+a91f la copia de los volumenes
+a922 las fichas de las tres voces
+a9ac la envolvente del ruido
+a9b6 que envolventes dan vueltas
+a9b7 el periodo del ruido
+a9b8 lo que suma la envolvente del ruido
+a9b9 la voz que lleva el ruido
+a9ba por donde iba cada voz antes de la frase
+a9c0 el transporte de cada voz
+a9c3 los instrumentos
+c8ba la tabla de sprites que se manda a la VRAM
+e500 la copia de la pantalla

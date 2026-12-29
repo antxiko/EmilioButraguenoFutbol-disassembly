@@ -1,0 +1,21 @@
+0x1000  # jp 0x1000 al acabar la carga
+0x11E0  # la llama 0x8BBA, en alto
+0x11EE  # la llama 0x8B9D, en alto
+0x1260  # la mete en IY 0x123A
+0x1293  # la mete en IY 0x1284
+0x12B5  # la mete en IX 0x13B5
+0x132F  # la mete en IX 0x13BD
+0x13DF  # la llama la interrupcion, 0x8B27
+0x17C2  # la llama 0x8BF5, en alto
+0x2507  # la mete en IY 0x2500
+0x25FC  # de la tabla de clases 0x24BA, la 2
+0x26A6  # de la tabla de clases 0x24BA, la 13
+0x26FF  # de la tabla de clases 0x24BA, la 11
+0x2705  # de la tabla de clases 0x24BA, la 12
+0x270B  # de la tabla de clases 0x24BA, la 14
+0x2755  # de la tabla de clases 0x24BA, la 0
+0x2A8E  # nadie la llama
+0x2B12  # de la tabla de clases 0x24BA, la 1
+0x2C3F  # la llama 0x8BED, en alto
+0x2C4D  # la llama 0x8BF8, en alto
+0x3762  # nadie la llama

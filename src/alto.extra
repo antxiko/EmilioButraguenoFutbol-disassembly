@@ -1,0 +1,45 @@
+C 0x844F los colores, desde la columna 24
+C 0xA300 los colores del ultimo tercio
+C 0x8AB8 las letras, contando 32 atras: la primera es el espacio
+C 0x8ABB el dibujo de la letra
+C 0x8C4B cada dibujo de sprite son cuatro: por 2
+C 0x8C4C por 4
+C 0xA52E el escalon sube el tono: lo suma tal cual
+C 0xA790 ya esta en el bit de esta voz
+C 0xA816 dos bytes por elemento
+C 0x845C el parpadeo lo lleva su propia cuenta
+C 0x847F cae en el campito de la derecha
+C 0x8A4F en 0x8B92 los minutos y en 0x8B93 los segundos
+C 0x8A65 los segundos, en BCD
+C 0x8A6D de 0 a 59
+C 0x8A75 si los minutos ya son cero, se acabo
+C 0x8ADC un JP en 0x0038
+C 0x8AE4 IM 1: la interrupcion salta a 0x0038
+C 0x8AE9 cincuenta interrupciones, un segundo
+C 0x8AEE 0x15 en BCD: quince minutos
+C 0x8B28 tarda mas de un cuadro: las interrupciones que caen dentro se pierden, y el reloj se atrasa
+C 0x8B2B solo con el juego en marcha
+C 0x8B9B fila 3
+C 0x8BA0 la C
+C 0x8BA3 fila 5
+C 0x8BA8 la U
+C 0x8BAB fila 4
+C 0x8BB0 la P
+C 0x8BB3 abajo, sobre el campo
+C 0x8BB6 & ANIMAGIC JUNIO/1988
+C 0x8BEB muy cerca de la porteria de arriba
+C 0x8BF0 o de la de abajo
+C 0x8BFB el borde negro
+C 0x8C05 lo gris
+C 0x8C0C y lo blanco
+C 0x9680 el mando esta en la palanca
+C 0x96E0 el registro 7: los puertos
+C 0x96F2 el registro 14, la palanca
+C 0x98B4 solo hay una palanca: si la tiene el primero, el segundo se queda sin ella
+C 0x98A1 la opcion siguiente
+C 0x9923 3, 2, 1 y vuelta
+C 0x9FB2 desde la fila 0
+C 0x9FC1 hasta la 8
+C 0xA108 el bit 7 marca las que ya estan cogidas
+C 0xA06A SHIFT es el 1: la cuenta queda en cero, da 256 vueltas y el nombre sale de donde no hay letras
+C 0xA145 esa letra ya no se puede repetir

@@ -1,0 +1,3895 @@
+# Generado por tools/anota.py a partir de src/bajo.mano. No se edita.
+L 0x1000 arranque La pila, el video, las interrupciones y los sprites
+L 0x100D programa Menu, tablero, desfile y saque; y vuelta al menu al acabar
+L 0x1093 una_vuelta La vuelta entera del partido
+L 0x10C7 celebra_el_tanto Se queda con la linea del que ha marcado, hacia donde corren todos
+L 0x10CF coloca_y_saca Acaba la espera: cada uno a su sitio
+L 0x10D4 juego_en_marcha No hay nada parado
+L 0x10D8 mueve_y_pinta Mando, los dos equipos, decorado, figuras, radar y a la pantalla
+L 0x111F mira_la_tecla_de_parar STOP para el partido
+L 0x113D pausa_o_abandono STOP con CTRL acaba el partido; STOP a secas lo para
+L 0x114C se_acabo_el_partido Pita, apaga el marcador y vuelve al menu
+L 0x1166 espera_del_final Ocho esperas largas
+L 0x119B pausa Hasta que se suelte y se vuelva a pulsar algo
+L 0x11E0 letrero_que_parpadea Escribe el texto DE una vuelta si y otra no
+L 0x11EE lee_una_fila Las teclas de la fila A
+L 0x11FB pinta_el_campo El trozo de campo que se ve, en la copia de la pantalla
+L 0x1247 columnas_del_trozo Seis piezas, o siete si la camara no cae justa
+L 0x124F una_fila_de_piezas De izquierda a derecha
+L 0x1255 una_pieza Mira cual es y salta a quien la copia
+L 0x1260 pieza_puesta La siguiente de la fila, o la fila de abajo
+L 0x1284 ultima_fila_de_piezas La que solo cabe en parte
+L 0x128B una_pieza_recortada Con menos lineas
+L 0x1293 pieza_recortada_puesta La siguiente
+L 0x12B5 copia_la_pieza 32 lineas de cuatro bytes
+L 0x12C2 ocho_lineas_de_la_pieza Ocho lineas por vuelta, con los LDI seguidos
+L 0x132F copia_la_pieza_del_reves La misma pieza, de abajo arriba
+L 0x1341 ocho_lineas_del_reves Con LDD
+L 0x13AC que_pieza_es Direccion del dibujo, y en IX la rutina que lo copia: del derecho o del reves
+L 0x13CD campo_pintado Devuelve la pila
+L 0x13D1 a_la_pantalla Pide a la interrupcion que mande la escena y espera a que lo haga
+L 0x13D7 espera_a_que_la_mande La interrupcion pone un cero
+L 0x13DF manda_la_escena Los sprites y las 24 columnas del campo, a la VRAM
+L 0x1437 un_tercio_de_la_pantalla 64 lineas
+L 0x143C una_columna_de_la_pantalla 64 bytes, saltando de linea en linea
+L 0x1452 colores_del_campo Verde con lineas negras, 24 columnas
+L 0x1474 prepara_el_video Registros, VRAM borrada, casillas en orden y pantalla encendida
+L 0x1485 registros_del_video Los ocho, de la tabla
+L 0x14A0 borra_la_vram Los 16 KB
+L 0x14AA colores_de_salida Blanco sobre negro
+L 0x14B0 llena_la_vram Con el valor de B
+L 0x14BD casillas_en_orden 256 casillas seguidas en cada tercio: cada una con su dibujo
+L 0x14D6 enciende_la_pantalla Registro 1
+L 0x14E1 pinta_una_figura La figura A en la columna C y la linea B; con el bit 7, del reves
+L 0x1528 cuatro_lineas_mas_abajo Las posiciones van de dos en dos
+L 0x152D figura_del_derecho Columna par o impar
+L 0x153C linea_corrida_cuatro_puntos Corre la linea medio byte con RRD
+L 0x158C junta_la_linea_corrida Hueco con la mascara y encima el dibujo
+L 0x15A0 siguiente_linea_corrida Una linea mas abajo
+L 0x15AB linea_corrida_fuera Se salta la que no cabe por abajo
+L 0x15C2 figura_en_columna_par Sin correr
+L 0x15CA linea_sin_correr Una linea
+L 0x15DA hueco_de_la_linea AND con la mascara
+L 0x15EE dibujo_de_la_linea OR con el dibujo
+L 0x1600 siguiente_linea Una linea mas abajo
+L 0x160B linea_fuera Se la salta
+L 0x1622 figura_del_reves Empieza por la ultima linea del dibujo
+L 0x165C reves_columna_par_o_impar Igual que la otra
+L 0x166B linea_del_reves_corrida Medio byte a la derecha
+L 0x16CD junta_la_linea_del_reves Mascara y dibujo
+L 0x16E0 siguiente_del_reves_corrida Una linea mas
+L 0x16EB reves_corrida_fuera Se la salta
+L 0x1704 reves_en_columna_par Sin correr
+L 0x170C linea_del_reves Una linea
+L 0x171C hueco_del_reves AND con la mascara
+L 0x1730 dibujo_del_reves OR con el dibujo
+L 0x1754 siguiente_del_reves Una linea mas
+L 0x175F reves_fuera Se la salta
+L 0x1778 cabe_en_la_pantalla Pasa del campo a la pantalla; si no se ve, no vuelve a quien la pinta
+L 0x1793 esta_debajo_del_borde Dentro de las 24 filas
+L 0x17A1 cabe_en_las_columnas Lo mismo con las columnas
+L 0x17BA columna_dentro De 0 a 23
+L 0x17C0 figura_fuera Quita la direccion de vuelta: no hay nada que pintar
+L 0x17C2 donde_cae_el_sprite Lo mismo para un sprite, con precision de dos puntos; con acarreo, no se ve
+L 0x182B sprite_fuera Con acarreo
+L 0x182D dibujo_y_mascara De la figura A saca su dibujo, su mascara y sus medidas
+L 0x184F camisa_cambiada La del otro equipo
+L 0x1853 camisa_de_siempre La que le toca
+L 0x1854 elige_la_tabla Las primeras 42 son de jugador y van en otra tabla
+L 0x1873 lee_dibujo_y_mascara Las dos direcciones
+L 0x1882 figura_de_un_jugador Tres bytes por veinticuatro lineas, y dibujo segun el equipo
+L 0x1895 figura_de_24_por_24 Siempre ese tamanio
+L 0x189B donde_se_pinta Direccion en la copia de la pantalla
+L 0x24D8 mueve_a_todos Las 26 fichas, cada una con la rutina de su clase
+L 0x24E7 una_ficha Salta por la tabla de clases
+L 0x2507 guarda_la_ficha Dibujo, columna y linea nuevos
+L 0x2510 ficha_siguiente 25 bytes mas alla
+L 0x2519 ficha_apagada Un expulsado se queda en la esquina del campo
+L 0x252C anda Suma el paso si no choca con nadie
+L 0x253F mira_si_esta_en_el_suelo Quien se tira resbala el doble
+L 0x2568 rumbo_que_lleva El de la palanca o el de la jugada
+L 0x2572 paso_a_los_lados Columna nueva
+L 0x2592 paso_arriba_o_abajo Linea nueva
+L 0x25AD guarda_el_paso El sitio y el rumbo que quedan
+L 0x25BF hacia_donde_mira Uno de cuatro lados, segun el rumbo de antes y el de ahora
+L 0x25E2 lado_del_rumbo De la tabla
+L 0x25FC un_jugador La clase 2 a 10: andar, chutar, tirarse, caerse o celebrar
+L 0x2600 anima_al_jugador Que dibujo toca
+L 0x265F el_que_lleva_la_flecha Se apunta para pintarsela
+L 0x2675 parado_o_en_marcha Quieto se queda con el dibujo que tenia
+L 0x2687 acaba_la_jugada Con un 255 vuelve a andar
+L 0x26A2 deja_el_dibujo_puesto A la ficha
+L 0x26A6 el_arbitro Sus dibujos, en 0x3CFA
+L 0x26A9 anima_a_los_jueces El arbitro y los dos lineas
+L 0x26B4 anima_al_juez Que dibujo toca
+L 0x26FF un_linea El de la izquierda, con los dibujos de 0x3D7A
+L 0x2705 el_otro_linea El de la derecha, con los de 0x3DDA
+L 0x270B la_sombra_del_balon Solo si el balon va suelto
+L 0x2720 mueve_la_sombra Con los otros tres bytes de cada paso
+L 0x2755 el_balon Suelto sigue su trayectoria; si lo lleva alguien, va en su pie
+L 0x2760 balon_suelto El paso siguiente de la trayectoria
+L 0x2773 suma_el_paso Con el lado cambiado si va hacia la izquierda o hacia abajo
+L 0x2789 mira_las_bandas Fuera por la izquierda o por la derecha: saque de banda
+L 0x279E mira_la_banda_derecha Columna 0x92
+L 0x27B0 saca_el_otro_equipo El que no la ha tocado el ultimo
+L 0x27E0 rebota_en_las_vallas No pasa de la columna 0x0A ni de la 0x98
+L 0x27F3 paso_a_lo_largo La linea nueva
+L 0x281F mira_las_porterias Por encima de la linea 0x0F o por debajo de la 0xF4
+L 0x2841 dentro_de_la_porteria La red para el balon
+L 0x2872 fondo_de_la_red No pasa de la linea 0x0C ni de la 0xF6
+L 0x2884 guarda_el_balon Y mueve la camara detras
+L 0x2893 velocidad_de_la_camara La mitad de lo que anda el balon
+L 0x28B0 mueve_la_camara_y_sigue El dibujo del balon
+L 0x28CE avanza_la_trayectoria Seis bytes mas alla, salvo en el ultimo paso
+L 0x28E4 pon_la_sombra La mancha del suelo
+L 0x28FC sombra_del_balon_suelto Separada de el
+L 0x291A trayectoria_acabada El balon se queda quieto
+L 0x2920 rebota_a_los_lados Cambia el sentido de la columna
+L 0x292A rebota_a_lo_largo Cambia el sentido de la linea; en la red se queda sin fuerza
+L 0x2949 balon_por_la_linea_de_fondo Gol, poste, corner o saque de puerta
+L 0x296B es_gol Mira quien la toco el ultimo y apunta el tanto
+L 0x297E saque_de_centro Saca el que lo ha encajado
+L 0x29AE apunta_el_gol Solo una vez
+L 0x29C8 fuera_por_la_izquierda Corner en la esquina izquierda
+L 0x29D6 fuera_por_la_derecha Corner en la derecha
+L 0x29E2 corner_o_saque_de_puerta Si la toco el que defiende, corner
+L 0x2A0B saca_el_portero_uno Desde el area chica
+L 0x2A22 fondo_de_arriba Lo mismo en la otra porteria
+L 0x2A45 pide_el_saque De tipo 1
+L 0x2A4A balon_en_el_pie Donde queda segun el dibujo del jugador que lo lleva
+L 0x2A80 balon_sin_duenio Junto a la ficha
+L 0x2A8E rebote_con_un_jugador A dos puntos de alguien cambia el sentido del balon; nadie la llama
+L 0x2AAE mueve_la_camara Sigue al balon, una casilla por vuelta a los lados
+L 0x2ACB camara_a_los_lados Hasta 0x38
+L 0x2AF3 camara_a_lo_largo Hasta 0x68
+L 0x2B0E camara_puesta La linea de la camara
+L 0x2B12 un_portero La clase 1: sus dibujos, en 0x3E3A
+L 0x2B16 anima_al_portero Que dibujo toca
+L 0x2BCD flechas_de_los_que_mandan Una vuelta de cada dos
+L 0x2BE9 una_flecha Encima del jugador que se maneja; ninguna si no hay
+L 0x2C06 pinta_la_flecha Solo con el juego en marcha
+L 0x2C18 pinta_las_figuras Las 27 fichas y, si se ven, las porterias
+L 0x2C3F figura_en_la_copia La que no va con sprites
+L 0x2C4D figura_siguiente 25 bytes mas alla
+L 0x2C7D porteria_de_arriba Cinco trozos de red
+L 0x2CC2 porteria_de_abajo Los mismos, al otro lado
+L 0x2D04 choca_con_alguien Con acarreo, el sitio esta ocupado; y si iba por el suelo, lo derriba
+L 0x2D26 choca_con_este Cuatro de lado y cuatro o dos de largo
+L 0x2D55 el_siguiente_que_estorba Los 22
+L 0x2D9F derribo_sin_falta El portero, o contra alguien de su equipo
+L 0x2DAA falta_del_segundo_equipo Solo se pita si se ve en la pantalla
+L 0x2DEB derribo_del_primer_equipo Mira de que equipo es el caido
+L 0x2DFB falta_del_primer_equipo Solo se pita si se ve en la pantalla
+L 0x2E39 falta_mirada Saca lo apartado
+L 0x2E3E choque_mirado Las banderas dicen si el sitio estaba ocupado
+L 0x2E40 que_tarjeta_toca La primera, aviso; la segunda, amarilla; la tercera, roja
+L 0x2E50 primera_falta Aviso
+L 0x2E56 segunda_falta Amarilla
+L 0x2E5A apunta_la_tarjeta Lo que llevara el que la hace
+L 0x2E5F el_desfile Los equipos salen, forman y van a su sitio; cualquier tecla lo salta
+L 0x2E85 baja_hasta_el_centro La camara, hasta la mitad del campo
+L 0x2EB9 en_fila Cincuenta vueltas
+L 0x2EFE cada_uno_a_su_puesto 32 vueltas
+L 0x2F67 ultimos_pasos Cuarenta vueltas mas
+L 0x2F84 fin_del_desfile A jugar
+L 0x2F8C van_andando_a_su_sitio Todos, paso a paso, al que les toca
+L 0x2FA2 uno_que_anda Hacia su sitio
+L 0x2FBE uno_que_anda_a_lo_largo Arriba o abajo
+L 0x2FCC ha_llegado Mira al frente
+L 0x2FF8 aparta_a_la_gente Nadie encima del que saca
+L 0x3000 aparta_a_uno Seis columnas a la izquierda del balon
+L 0x302B quien_lleva_la_flecha El mas cercano al balon de cada equipo, y quien lo tiene
+L 0x3054 mira_el_area_de_abajo Con el balon ajeno dentro, solo cuenta el portero
+L 0x3076 cuentan_los_once Todos
+L 0x3087 busca_al_mas_cercano Del primer equipo
+L 0x3092 distancia_al_balon Columnas y lineas, sumadas
+L 0x30BC no_es_este Se le quita la flecha
+L 0x30C0 el_siguiente_de_los_once Otra ficha
+L 0x30F3 busca_al_rival_mas_cercano Lo mismo con el otro equipo
+L 0x30FE distancia_del_rival Columnas y lineas, sumadas
+L 0x3128 tampoco_es_este Se le quita la flecha
+L 0x312C el_rival_siguiente Otra ficha
+L 0x314D quien_llega_antes Compara las dos distancias
+L 0x3164 lo_tiene_el_segundo Mas cerca el otro
+L 0x3193 tiene_el_balon A menos de nueve y por el suelo
+L 0x31AD balon_de_nadie Lejos de todos o por el aire
+L 0x31C2 apunta_a_los_dos El que lleva el balon y el que va a por el
+L 0x31DD mueve_al_primer_equipo La flecha obedece al mando y los demas van solos
+L 0x31E3 uno_del_primero Dentro de su zona
+L 0x3200 vuelve_a_su_zona Cada jugador tiene un rectangulo
+L 0x3258 dentro_o_fuera Si esta dentro, una carrera al azar
+L 0x3265 carrera_al_azar Segun a que lado quede el balon
+L 0x32A6 elige_la_carrera Una de cuatro
+L 0x32BA sigue_la_carrera El rumbo siguiente de la lista
+L 0x32DB no_se_sale_del_campo Y el portero, de su area
+L 0x332D pon_el_rumbo A la ficha
+L 0x333D el_que_se_maneja Lo que diga el mando
+L 0x3359 con_el_disparo Chute, saque o entrada
+L 0x336B dispara Con el balon chuta; sin el, se tira al suelo
+L 0x3386 chuta_o_se_tira Segun lleve el balon
+L 0x33A3 solo_el_rumbo Sin disparo
+L 0x33A7 chuta_de_verdad O saca, si estaba parado
+L 0x33EB chute Sonido y dibujo
+L 0x3405 trayectoria_del_chute Recta, de lado o en diagonal; la fuerza es siempre la misma
+L 0x3417 deja_ir_el_balon Suelto desde ahora
+L 0x3427 una_de_nueve_trayectorias Por el rumbo
+L 0x345C mueve_al_segundo_equipo Igual, con el otro mando o con el ordenador
+L 0x3462 uno_del_segundo Dentro de su zona
+L 0x347F vuelve_a_la_suya Cada jugador tiene un rectangulo
+L 0x34D0 dentro_o_fuera_el_rival Si esta dentro, una carrera al azar
+L 0x34DD carrera_al_azar_del_rival Segun a que lado quede el balon
+L 0x351C elige_la_carrera_del_rival Una de cuatro
+L 0x3530 sigue_la_carrera_del_rival El rumbo siguiente de la lista
+L 0x3551 el_rival_no_se_sale Y el portero, de su area
+L 0x359C pon_el_rumbo_del_rival A la ficha
+L 0x35AC el_segundo_que_se_maneja Con un jugador, piensa el ordenador
+L 0x35E1 piensa_el_ordenador El rumbo y el disparo del jugador que lleva la flecha
+L 0x35F7 decide_y_no_se_atasca Si esta donde la vuelta pasada, dispara
+L 0x361E el_disparo_a_medias Una de cada dos veces
+L 0x3661 espera_entre_disparos Seis vueltas
+L 0x3674 guarda_lo_pensado Como si fuera el mando
+L 0x3682 el_ordenador_con_el_balon Finta si hay un rival a seis puntos; si no, mira el mapa de rumbos
+L 0x36A6 mira_si_hay_que_fintar El que va a por el
+L 0x372F mira_el_mapa_de_rumbos Cada ocho vueltas
+L 0x3762 rumbo_sin_disparo El que apunto el mapa, sin el bit de disparo; nadie la llama
+L 0x376A el_ordenador_sin_el_balon Va a por el, o el portero tapa el angulo
+L 0x3793 el_portero_tapa_el_angulo Se mueve la cuarta parte que el que ataca
+L 0x37A5 no_se_pasa_del_balon Baja mientras lo tenga por delante
+L 0x37AD va_a_por_el_balon Rumbo hacia el
+L 0x37BB va_de_lado La columna
+L 0x37C9 se_tira_o_no Persiguiendo al que lo lleva, una de cada dos veces
+L 0x37E5 el_portero_se_tira Con el balon suelto cerca de su puerta
+L 0x37F3 dispara_al_azar Un bit del registro R
+L 0x37F9 rumbo_pensado Lo devuelve
+L 0x37FB sitios_del_saque_inicial Y enciende las 26 fichas
+L 0x3812 coloca_a_todos Las 26 posiciones de HL
+L 0x381B coloca_a_uno Columna y linea
+L 0x3841 reparte_zonas_y_sitios El rectangulo de HL y el sitio de la pila
+L 0x384B zona_de_uno Cuatro bytes
+L 0x386D sitio_de_uno Dos bytes
+L 0x3974 celebraciones El reloj corre, salvo mientras se celebra un gol
+L 0x39B3 los_que_celebran Corren hacia el que ha marcado
+L 0x39D0 uno_que_celebra A la banda derecha, a la altura del que ha marcado
+L 0x39EC corre_a_celebrar Con el dibujo de los brazos arriba
+L 0x39FA uno_que_ha_encajado Se queda quieto
+L 0x3A09 mano_del_portero Cuenta lo que retiene el balon
+L 0x3A18 el_portero_la_suelta A las siete vueltas, a sacar de puerta
+L 0x3A5A la_coge_el_portero Si la pelota es suya
+L 0x3A8F gira_hacia_un_lado Al azar
+L 0x3AA0 ya_la_tenia No la vuelve a coger
+L 0x3AA6 no_la_tiene Se apunta
+L 0x3AAD el_que_saca_va_al_balon Andando hasta el sitio
+L 0x3AFD saque_preparado Pita, coloca a los 26 y espera el disparo
+L 0x3B12 formacion_de_centro La de despues de un gol
+L 0x3B15 formacion_puesta Las 26 posiciones, de golpe
+L 0x3B60 pinta_al_juez_que_pita Arbitro o linea, mientras dura la espera
+L 0x3B76 juez_en_pantalla Salvo en el saque de centro
+L 0x3B97 que_juez_sale Dos lineas y un arbitro
+L 0x3BD2 se_va_el_expulsado En la ultima vuelta se queda con su tarjeta
+L 0x3BE3 el_gesto Bandera, aviso, amarilla o roja
+L 0x3C01 enciende_al_juez Anda hasta que toca el gesto
+L 0x3C09 pide_un_saque Para el juego: quien saca, desde donde y con que rumbos
+L 0x3C0C para_el_juego Lo mismo, con el tipo en A
+L 0x3C27 lo_que_dura_la_espera 40 vueltas con juez, 20 el saque de puerta y 5 el de centro
+L 0x3C38 el_que_saca_no_esta_expulsado Si lo esta, el de antes
+L 0x3C4A apunta_el_saque Dibujo, jugada y rumbos que se dejan
+L 0x3C7A el_juez_de_este_saque La ficha que toca
+L 0x3C9A sale_por_abajo O por arriba, segun donde caiga
+L 0x3CC0 pitido_sin_gol Silbato
+L 0x3CC9 rumor_del_publico Dos voces
+L 0x3CD3 saque_pedido Ya estaba parado
+L 0x3CD5 da_en_el_poste Vuelve al campo
+D 0x11AE 0x11CD marcas_del_partido Reloj, luces, camara y variables del dibujado
+D 0x11CD 0x11E0 texto_del_gol GOL DE BUTRAGUE%O!!; el signo de % es la letra ENIE del juego de letras
+D 0x11ED 0x11EE vez_del_letrero Una si y otra no
+D 0x13DE 0x13DF hay_escena_que_mandar La pone una_vuelta y la quita la interrupcion
+D 0x1498 0x14A0 valores_del_video Los registros 7 a 0
+D 0x18CA 0x18D6 linea_corrida Dibujo y mascara de una linea, para correrla medio byte
+D 0x18D6 0x1A26 dibujos_de_los_jugadores 42 figuras: dibujo y mascara de cada equipo
+D 0x1A26 0x1AE6 otras_figuras 32 figuras: dibujo, mascara, lineas y bytes; tres estan vacias
+D 0x1AE6 0x1C26 colores_del_marcador Cinco pasos de 64 bytes, de encendido a apagado
+D 0x1C26 0x1C46 colores_de_las_flechas_azules Del menu
+D 0x1C46 0x1C66 colores_de_las_flechas_rojas Del menu
+D 0x1C66 0x1C76 puntos_de_la_flecha Del menu
+D 0x1C76 0x1C86 luz_azul Colores de la luz del primer equipo
+D 0x1C86 0x1C96 luz_roja Colores de la luz del segundo equipo
+D 0x1C96 0x1CB2 marcha_del_partido Espera, sentido del balon, quien lo lleva, goles
+D 0x1CB2 0x1CCB ficha_de_la_sombra 25 bytes
+D 0x1CCB 0x1DDE primer_equipo Once fichas de 25 bytes
+D 0x1DDE 0x1EF1 segundo_equipo Once fichas de 25 bytes
+D 0x1EF1 0x1F0A ficha_de_un_linea 25 bytes
+D 0x1F0A 0x1F23 ficha_del_otro_linea 25 bytes
+D 0x1F23 0x1F3C ficha_del_arbitro 25 bytes
+D 0x1F3C 0x1F4F ficha_del_balon Solo usa los primeros bytes
+D 0x1F4F 0x1F5F lado_de_cada_rumbo 16 rumbos
+D 0x1F5F 0x1F6F chute_de_cada_rumbo Que trayectoria toca
+D 0x1F6F 0x1FA5 listas_de_rumbos_sin_uso Nueve direcciones y nueve listas de tres rumbos; no se ha visto quien las lea
+D 0x1FA5 0x1FC5 carreras Cuatro tablas de cuatro: arriba, abajo, casi quieto y quieto
+D 0x1FC5 0x1FF6 rumbos_de_las_carreras Hasta un 255
+D 0x1FF6 0x2011 trayectorias_del_chute Espejos y direccion, para nueve chutes
+D 0x2011 0x2095 trayectoria_de_lado 22 pasos de seis bytes: balon y sombra
+D 0x2095 0x2119 trayectoria_en_diagonal 22 pasos
+D 0x2119 0x21CD trayectoria_recta 30 pasos; del quinto al undecimo va por encima del larguero
+D 0x21CD 0x2215 trayectoria_en_la_red 12 pasos
+D 0x2215 0x2278 balon_en_el_pie_derecho Columna, linea y dibujo del balon para cada figura
+D 0x2278 0x22D2 balon_en_el_pie_del_reves Lo mismo con las figuras del reves
+D 0x22D2 0x22FA lado_al_girar Rumbo de antes por rumbo de ahora
+D 0x22FA 0x24BA animaciones_de_los_jugadores Siete jugadas de cada equipo, cuatro lados y ocho dibujos
+D 0x24BA 0x24D8 rutina_de_cada_clase Quince
+D 0x26FD 0x26FF animacion_del_juez La que toca
+D 0x2A8B 0x2A8E suelto_2A8B Dos ceros y el principio de una instruccion cortada
+D 0x2AAC 0x2AAE paso_del_balon El ultimo, para la camara
+D 0x2C11 0x2C18 fichas_con_flecha Las dos y sus cuentas
+D 0x2FF5 0x2FF8 desfile Los dibujos de quien llega y si estan desfilando
+D 0x367D 0x3682 cuentas_del_ordenador Espera para disparar y donde estaba
+D 0x36F1 0x36F9 fintas Direccion de las cuatro
+D 0x36F9 0x372F rumbos_de_las_fintas Hasta un 255
+D 0x3768 0x376A rumbo_del_mapa El ultimo leido y su cuenta
+D 0x3880 0x38E4 zonas De los 22 jugadores, los dos lineas y el arbitro: donde puede andar cada uno
+D 0x38E4 0x3914 formacion_de_juego Donde se colocan en cada saque
+D 0x3914 0x3948 formacion_de_centro_inicial Columna y linea de los 26
+D 0x3948 0x3974 formacion_en_fila La del desfile
+D 0x3AAB 0x3AAD cuenta_del_portero Cuanto lleva con el balon
+D 0x3CE2 0x3CFA datos_del_saque Quien, donde, como y que juez
+D 0x3CFA 0x3D7A animaciones_del_arbitro Andar, aviso, roja y amarilla
+D 0x3D7A 0x3DDA animaciones_de_un_linea Andar y dos gestos con la bandera
+D 0x3DDA 0x3E3A animaciones_del_otro_linea Andar y dos gestos con la bandera
+D 0x3E3A 0x3F3A animaciones_del_portero Cuatro jugadas de cada equipo
+D 0x3F3A 0x4000 figuras Mascara, dibujo del primer equipo y del segundo: 72 bytes cada uno
+C 0x1000 sin interrupciones mientras: debajo del programa: la pila baja hacia
+C 0x1001 debajo del programa: la pila baja hacia 0x0000
+C 0x1004 registros, casillas y colores
+C 0x1007 IM 1, el reloj a 15
+C 0x100a los dibujos del balon y del marco del radar
+C 0x100d sin interrupciones mientras: A una partitura vacia
+C 0x100e A una partitura vacia
+C 0x1011 borra y lo dibuja entero
+C 0x1014 IM 1, el reloj a 15
+C 0x1017 registro 1, en la interrupcion siguiente
+C 0x101a el marcador, el reloj y el campo pequenio, a la derecha
+C 0x101d registro 1, en la interrupcion siguiente
+C 0x1020 el tablero de la derecha
+C 0x1023 verde con lineas negras, 24 columnas
+C 0x1026 1, para si estan las luces de quien la lleva
+C 0x1028 guarda si estan las luces de quien la lleva
+C 0x102b A a cero, para lo que queda de celebracion
+C 0x102c guarda lo que queda de celebracion
+C 0x102f guarda si ha sido gol
+C 0x1032 Y enciende las 26 fichas
+C 0x1035 A a cero, para lo que falta para seguir jugando
+C 0x1036 guarda lo que falta para seguir jugando
+C 0x1039 guarda si se espera a que saque
+C 0x103c guarda si la camara corre
+C 0x103f los equipos salen, forman y van a su sitio
+C 0x1042 A a cero, para lo que falta para seguir jugando
+C 0x1043 guarda lo que falta para seguir jugando
+C 0x1046 guarda si se espera a que saque
+C 0x1049 guarda si la camara corre
+C 0x104c guarda el primer mando
+C 0x104f guarda el segundo mando
+C 0x1052 1, para si corre el reloj
+C 0x1054 guarda si corre el reloj
+C 0x1059 cambia al otro juego de registros
+C 0x1064 vuelve a los de antes: la ficha del 9 del primer equipo
+C 0x1067 la ficha del 9 del primer equipo
+C 0x106d lo mismo, con el tipo en A
+C 0x1070 1, para lo que falta para seguir jugando
+C 0x1072 guarda lo que falta para seguir jugando
+C 0x1078 guarda la columna de la camara
+C 0x107f guarda la columna del balon
+C 0x1085 guarda por donde va la trayectoria
+C 0x1088 A a cero, para como va el balon
+C 0x1089 guarda como va el balon
+C 0x108c guarda si el gol es del 9
+C 0x1090 guarda si es el primer saque
+C 0x1093 aqui empieza cada vuelta: unas cuatro por segundo
+C 0x1094 si el balon esta en la red
+C 0x1097 si el balon esta en la red, a D
+C 0x1098 A a cero, para si el balon esta en la red
+C 0x1099 guarda si el balon esta en la red
+C 0x109c lo que falta para seguir jugando
+C 0x109f lee lo que falta para seguir jugando
+C 0x10a0 mira si A es cero
+C 0x10a1 si: no hay nada parado
+C 0x10a3 lo que falta para seguir jugando - 1
+C 0x10a4 no: mando, los dos equipos, decorado, figuras, radar y a la pantalla
+C 0x10a6 A a cero, para una variable que nadie lee
+C 0x10a7 una variable que nadie lee: la que usa la camara es 0x2AAC
+C 0x10aa guarda la cuenta para volver a mirar el mapa
+C 0x10ad si ha sido gol
+C 0x10b0 es cero? (si ha sido gol)
+C 0x10b1 si: acaba la espera
+C 0x10b3 lo que queda de celebracion
+C 0x10b6 0x3C, en lo que queda de celebracion
+C 0x10b8 que equipo ha marcado
+C 0x10bb la ficha del primero que lleva la flecha
+C 0x10bf que equipo ha marcado: 1?
+C 0x10c1 si: se queda con la linea del que ha marcado, hacia donde corren todos
+C 0x10c3 la ficha del segundo que lleva la flecha
+C 0x10c7 su linea
+C 0x10ca guarda la linea del que ha marcado
+C 0x10cd mando, los dos equipos, decorado, figuras, radar y a la pantalla
+C 0x10cf pita, coloca a los 26 y espera el disparo
+C 0x10d2 mando, los dos equipos, decorado, figuras, radar y a la pantalla
+C 0x10d4 A a cero, para el tipo de saque
+C 0x10d5 guarda el tipo de saque
+C 0x10d8 el mas cercano al balon de cada equipo, y quien lo tiene
+C 0x10db la flecha obedece al mando y los demas van solos
+C 0x10de igual, con el otro mando o con el ordenador
+C 0x10e1 el primer mando
+C 0x10e4 lee el primer mando
+C 0x10e5 guarda el primer mando de la vuelta pasada
+C 0x10e8 0, en el primer mando
+C 0x10ea el segundo mando
+C 0x10ed lee el segundo mando
+C 0x10ee guarda el segundo mando de la vuelta pasada
+C 0x10f1 0, en el segundo mando
+C 0x10f3 arbitro o linea, mientras dura la espera
+C 0x10f6 el reloj corre, salvo mientras se celebra un gol
+C 0x10f9 las 26 fichas, cada una con la rutina de su clase
+C 0x10fc el trozo de campo que se ve, en la copia de la pantalla
+C 0x10ff las 27 fichas y, si se ven, las porterias
+C 0x1102 un sprite que parpadea donde mira la camara
+C 0x1105 los dos que llevan la flecha
+C 0x1108 pide a la interrupcion que mande la escena y espera a que lo haga
+C 0x110b con C, U y P pulsadas a la vez escribe quien hizo el juego
+C 0x110e si el gol es del 9
+C 0x1111 es cero? (si el gol es del 9)
+C 0x1112 si: STOP para el partido
+C 0x1114 en la VRAM, sobre el campo
+C 0x1117 GOL DE BUTRAGUE%O!!
+C 0x111a sin interrupciones mientras: escribe el texto DE una vuelta si y otra no
+C 0x111b escribe el texto DE una vuelta si y otra no
+C 0x111e vuelven las interrupciones, y con ellas la musica
+C 0x111f mientras el balon esta en la red no se borra la marca
+C 0x1122 es cero? (mientras el balon esta en la red no se borra)
+C 0x1123 no: adelante, a 0x1129: fila 7 del teclado
+C 0x1125 A a cero, para si ya ha dado en la red
+C 0x1126 guarda si ya ha dado en la red
+C 0x1129 fila 7 del teclado
+C 0x112b las teclas de la fila A
+C 0x112e el bit 4, STOP
+C 0x1130 si: STOP con CTRL acaba el partido
+C 0x1133 minutos y segundos a la vez
+C 0x1136 HL es cero? (minutos y segundos a la vez)
+C 0x1137 cero si los dos bytes de HL lo son
+C 0x1138 si: pita, apaga el marcador y vuelve al menu
+C 0x113a la vuelta entera del partido
+C 0x113d fila 6 del teclado
+C 0x113f las teclas de la fila A
+C 0x1142 el bit 1, CTRL
+C 0x1144 no: hasta que se suelte y se vuelva a pulsar algo
+C 0x1146 el reloj, a cero: es la manera de acabar
+C 0x1149 guarda los minutos
+C 0x114c A a cero, para borra la ficha de la voz A y le apunta
+C 0x114d el silbato del final, voz A
+C 0x1150 borra la ficha de la voz A y le apunta la partitura DE
+C 0x1154 el publico, voz B
+C 0x1157 borra la ficha de la voz A y le apunta la partitura DE
+C 0x115b el publico, voz C
+C 0x115e borra la ficha de la voz A y le apunta la partitura DE
+C 0x1161 el reloj, hacia atras
+C 0x1164 8 vueltas
+C 0x1166 guarda BC: hace falta para otra cosa (65.536 vueltas)
+C 0x1167 65.536 vueltas
+C 0x116a BC vueltas
+C 0x116d BC otra vez: de claro a oscuro
+C 0x116e repite desde 0x1166, 8 vueltas: 65.536 vueltas
+C 0x1170 de claro a oscuro
+C 0x1173 si estan los puntos del radar
+C 0x1176 es cero? (si estan los puntos del radar)
+C 0x1177 si: adelante, a 0x117C: si se ve el marco del radar
+C 0x1179 los dos que llevan la flecha
+C 0x117c si se ve el marco del radar
+C 0x117f es cero? (si se ve el marco del radar)
+C 0x1180 si: adelante, a 0x1188: si estan las luces de quien la lleva
+C 0x1182 guarda la cuenta del marco del radar
+C 0x1185 un sprite que parpadea donde mira la camara
+C 0x1188 A a cero, para si estan las luces de quien la lleva
+C 0x1189 guarda si estan las luces de quien la lleva
+C 0x118c 0xD0, para la tabla de sprites que se manda a la VRAM
+C 0x118e guarda la tabla de sprites que se manda a la VRAM
+C 0x1191 pide a la interrupcion que mande la escena y espera a que lo haga
+C 0x1194 puntos y colores
+C 0x1197 sin interrupciones: va a usar la pila o el VDP
+C 0x1198 menu, tablero, desfile y saque
+C 0x119e BC, una vuelta menos
+C 0x119f queda algo en BC?
+C 0x11a0 cero si los dos bytes de BC lo son
+C 0x11a1 no: atras, a 0x119E
+C 0x11a3 sin interrupciones mientras: todas
+C 0x11a4 todas
+C 0x11a7 cualquier tecla
+C 0x11aa vuelven las interrupciones, y con ellas la musica
+C 0x11ab la vuelta entera del partido
+C 0x11e0 la vez del letrero
+C 0x11e3 la vez del letrero + 1
+C 0x11e4 guarda la vez del letrero
+C 0x11e7 la vez del letrero: solo los bits de 1
+C 0x11e9 hasta la letra con el bit 7
+C 0x11ec fin de letrero_que_parpadea
+C 0x11ef sin interrupciones mientras: la fila del teclado
+C 0x11f0 la fila del teclado
+C 0x11f2 A: solo los bits de 0xF0
+C 0x11f5 la fila del teclado
+C 0x11f7 las teclas de la fila
+C 0x11f9 vuelven las interrupciones, y con ellas la musica
+C 0x11fa fin de lee_una_fila
+C 0x11fb la columna de la camara
+C 0x11fe guarda la camara con que se ha pintado
+C 0x1201 guarda HL, que saldra en DE
+C 0x1202 la columna de la camara, byte alto, a A
+C 0x1203 la linea de la camara, de cuatro en cuatro
+C 0x1205 HL pasa a DE: la columna de la camara
+C 0x1206 la columna de la camara, byte alto, a L
+C 0x1207 H a cero, para multiplicar solo L
+C 0x1209 la columna de la camara, byte alto, a C
+C 0x120a H a cero, para multiplicar solo L, a B
+C 0x120b x 4: la linea de la camara, de cuatro en cuatro
+C 0x120c HL x 2, y ya esta
+C 0x120d HL + BC
+C 0x120e la columna de la camara, byte bajo, a A
+C 0x120f la columna de la camara, byte bajo: solo los bits de 0xFC
+C 0x1211 la columna de la camara, byte bajo: gira a la derecha
+C 0x1212 la columna de la camara, byte bajo: gira a la derecha
+C 0x1213 la columna de la camara, byte bajo, a C
+C 0x1214 0 vueltas
+C 0x1216 HL + BC
+C 0x1217 el mapa del campo
+C 0x121a la casilla de arriba a la izquierda de lo que se ve
+C 0x121b guarda HL: hace falta para otra cosa
+C 0x121c cambia al otro juego de registros
+C 0x121d HL otra vez, como en 0x121B
+C 0x121e DE, con lo que habia en HL
+C 0x121f guarda HL: se saca mas adelante, en otra parte
+C 0x1220 vuelve a los de antes
+C 0x1221 HL pasa a DE, y al reves
+C 0x1224 A: solo los bits de 3
+C 0x1229 A: solo los bits de 3
+C 0x122b las lineas que se comen de la pieza de arriba
+C 0x122c por 32
+C 0x122d por 32
+C 0x122e por 32
+C 0x122f cada casilla de la camara son ocho lineas de cuatro bytes: 32
+C 0x1231 la copia de la pantalla
+C 0x1234 la que solo cabe en parte
+C 0x1237 la rutina: la siguiente de la fila, o la fila de abajo
+C 0x123b cambia al otro juego de registros
+C 0x123c guarda DE, que saldra en HL
+C 0x123d vuelve a los de antes: 6 vueltas
+C 0x123e HL, con lo que habia en DE
+C 0x1240 A: solo los bits de 3
+C 0x1242 6 vueltas
+C 0x1244 si: seis piezas, o siete si la camara no cae justa
+C 0x1246 6 vueltas - 1
+C 0x1248 A: solo los bits de 3
+C 0x124c si: de izquierda a derecha
+C 0x124f guarda BC mientras llama a que_pieza_es
+C 0x1250 cambia al otro juego de registros
+C 0x1251 guarda HL mientras llama a que_pieza_es
+C 0x1252 vuelve a los de antes: direccion del dibujo
+C 0x1253 guarda DE, que saldra en HL
+C 0x1255 guarda BC mientras llama a que_pieza_es
+C 0x1256 direccion del dibujo, y en IX la rutina que lo copia
+C 0x1260 cambia al otro juego de registros
+C 0x1261 HL al byte siguiente, para la proxima
+C 0x1262 vuelve a los de antes
+C 0x1263 BC otra vez, como en 0x1255
+C 0x1264 repite desde 0x1255, B vueltas: direccion del dibujo
+C 0x1266 HL, con lo que habia en DE
+C 0x1267 896: para sumarlo
+C 0x126a HL + 896: para sumarlo
+C 0x126b HL pasa a DE, y al reves
+C 0x126c cambia al otro juego de registros
+C 0x126d HL otra vez, como en 0x1251
+C 0x126e 20: para sumarlo
+C 0x1271 HL + 20: para sumarlo
+C 0x1272 vuelve a los de antes
+C 0x1273 BC otra vez, como en 0x124F
+C 0x1274 repite desde 0x124F, B vueltas
+C 0x1276 cambia al otro juego de registros
+C 0x1277 896: para sumarlo, byte alto, a A
+C 0x1278 vuelve a los de antes: la que solo cabe en parte
+C 0x1279 896: para sumarlo, byte alto: solo los bits de 3
+C 0x127b 896: para sumarlo, byte alto, a C
+C 0x127e la que solo cabe en parte
+C 0x1281 devuelve la pila
+C 0x1284 la rutina: la siguiente
+C 0x1288 guarda DE mientras llama a que_pieza_es
+C 0x128b guarda A y banderas mientras llama a que_pieza_es
+C 0x128c guarda BC mientras llama a que_pieza_es
+C 0x128d direccion del dibujo, y en IX la rutina que lo copia
+C 0x1293 cambia al otro juego de registros
+C 0x1294 HL al byte siguiente, para la proxima
+C 0x1295 vuelve a los de antes
+C 0x1296 BC otra vez, como en 0x128C
+C 0x1297 A y banderas otra vez, como en 0x128B
+C 0x1299 no: con menos lineas
+C 0x129c DE otra vez: las lineas que se han pintado, por 4
+C 0x129e las lineas que se han pintado, por 4
+C 0x129f por 4
+C 0x12a1 por 8
+C 0x12a3 por 16; con las sumas de detras, 28 por linea
+C 0x12a7 H a cero, para multiplicar solo L
+C 0x12a9 por 2
+C 0x12aa por 4
+C 0x12ab x 8: por 4
+C 0x12ac HL + DE
+C 0x12ad HL pasa a DE, y al reves
+C 0x12ae cambia al otro juego de registros
+C 0x12af 13: para sumarlo
+C 0x12b2 HL + 13: para sumarlo
+C 0x12b3 vuelve a los de antes
+C 0x12b4 fin de pieza_recortada_puesta
+C 0x12b5 guarda DE: hace falta para otra cosa
+C 0x12b6 guarda A en el otro juego
+C 0x12bb A + 0, con el acarreo
+C 0x12be recupera el A guardado
+C 0x12c2 guarda A en el otro juego
+C 0x12c4 copia un byte
+C 0x12c6 copia un byte
+C 0x12c8 copia un byte
+C 0x12ca copia un byte
+C 0x12cd HL pasa a DE, y al reves
+C 0x12ce HL + BC
+C 0x12cf HL pasa a DE, y al reves
+C 0x12d0 copia un byte
+C 0x12d2 copia un byte
+C 0x12d4 copia un byte
+C 0x12d6 copia un byte
+C 0x12d9 HL pasa a DE, y al reves
+C 0x12da HL + BC
+C 0x12db HL pasa a DE, y al reves
+C 0x12dc copia un byte
+C 0x12de copia un byte
+C 0x12e0 copia un byte
+C 0x12e2 copia un byte
+C 0x12e5 HL pasa a DE, y al reves
+C 0x12e6 HL + BC
+C 0x12e7 HL pasa a DE, y al reves
+C 0x12e8 copia un byte
+C 0x12ea copia un byte
+C 0x12ec copia un byte
+C 0x12ee copia un byte
+C 0x12f1 HL pasa a DE, y al reves
+C 0x12f2 HL + BC
+C 0x12f3 HL pasa a DE, y al reves
+C 0x12f4 copia un byte
+C 0x12f6 copia un byte
+C 0x12f8 copia un byte
+C 0x12fa copia un byte
+C 0x12fd HL pasa a DE, y al reves
+C 0x12fe HL + BC
+C 0x12ff HL pasa a DE, y al reves
+C 0x1300 copia un byte
+C 0x1302 copia un byte
+C 0x1304 copia un byte
+C 0x1306 copia un byte
+C 0x1309 HL pasa a DE, y al reves
+C 0x130a HL + BC
+C 0x130b HL pasa a DE, y al reves
+C 0x130c copia un byte
+C 0x130e copia un byte
+C 0x1310 copia un byte
+C 0x1312 copia un byte
+C 0x1315 HL pasa a DE, y al reves
+C 0x1316 HL + BC
+C 0x1317 HL pasa a DE, y al reves
+C 0x1318 copia un byte
+C 0x131a copia un byte
+C 0x131c copia un byte
+C 0x131e copia un byte
+C 0x1321 HL pasa a DE, y al reves
+C 0x1322 HL + BC
+C 0x1323 HL pasa a DE, y al reves
+C 0x1324 recupera el A guardado
+C 0x1326 no: ocho lineas por vuelta, con los LDI seguidos
+C 0x1328 DE otra vez, como en 0x12B5
+C 0x1329 DE al byte siguiente, para la proxima
+C 0x132a DE al byte siguiente, para la proxima
+C 0x132b DE al byte siguiente, para la proxima
+C 0x132c DE al byte siguiente, para la proxima
+C 0x132f HL, al byte de antes
+C 0x1330 DE al byte siguiente, para la proxima
+C 0x1331 DE al byte siguiente, para la proxima
+C 0x1332 DE al byte siguiente, para la proxima
+C 0x1333 guarda DE: hace falta para otra cosa
+C 0x1334 guarda A en el otro juego
+C 0x1336 mira si A es cero
+C 0x133a A - 0, con el acarreo
+C 0x133d recupera el A guardado
+C 0x1341 guarda A en el otro juego
+C 0x134c HL pasa a DE, y al reves
+C 0x134d HL + BC
+C 0x134e HL pasa a DE, y al reves
+C 0x1358 HL pasa a DE, y al reves
+C 0x1359 HL + BC
+C 0x135a HL pasa a DE, y al reves
+C 0x1364 HL pasa a DE, y al reves
+C 0x1365 HL + BC
+C 0x1366 HL pasa a DE, y al reves
+C 0x1370 HL pasa a DE, y al reves
+C 0x1371 HL + BC
+C 0x1372 HL pasa a DE, y al reves
+C 0x137c HL pasa a DE, y al reves
+C 0x137d HL + BC
+C 0x137e HL pasa a DE, y al reves
+C 0x1388 HL pasa a DE, y al reves
+C 0x1389 HL + BC
+C 0x138a HL pasa a DE, y al reves
+C 0x1394 HL pasa a DE, y al reves
+C 0x1395 HL + BC
+C 0x1396 HL pasa a DE, y al reves
+C 0x13a0 HL pasa a DE, y al reves
+C 0x13a1 HL + BC
+C 0x13a2 HL pasa a DE, y al reves
+C 0x13a3 recupera el A guardado
+C 0x13a5 no: con LDD
+C 0x13a8 DE otra vez, como en 0x1333
+C 0x13a9 DE al byte siguiente, para la proxima
+C 0x13ac guarda BC: hace falta para otra cosa
+C 0x13ad cambia al otro juego de registros
+C 0x13ae guarda HL: hace falta para otra cosa
+C 0x13af vuelve a los de antes
+C 0x13b0 HL otra vez: la rutina: 32 lineas de cuatro bytes
+C 0x13b1 lee el byte que toca
+C 0x13b2 A: solo los bits de 0x1F
+C 0x13b4 bit 7 de lo que hay en HL?
+C 0x13b6 la rutina: 32 lineas de cuatro bytes
+C 0x13ba si: adelante, a 0x13C1: las piezas del campo
+C 0x13bd la rutina: la misma pieza, de abajo arriba
+C 0x13c3 A: a la derecha: el bit 0 sale al acarreo
+C 0x13c4 L: a la derecha, con el acarreo
+C 0x13c7 las piezas del campo
+C 0x13ca la direccion de esa pieza
+C 0x13cb BC otra vez, como en 0x13AC
+C 0x13cc fin de que_pieza_es
+C 0x13cd cambia al otro juego de registros
+C 0x13ce saca HL, que se guardo antes de llegar aqui
+C 0x13cf vuelve a los de antes
+C 0x13d0 fin de campo_pintado
+C 0x13d1 vuelven las interrupciones, y con ellas la musica
+C 0x13d2 1, para si hay escena que mandar
+C 0x13d4 guarda si hay escena que mandar
+C 0x13d7 si hay escena que mandar
+C 0x13da es cero? (si hay escena que mandar)
+C 0x13db no: la interrupcion pone un cero
+C 0x13dd fin de espera_a_que_la_mande
+C 0x13df sin interrupciones mientras: la tabla de sprites que se manda a la VRAM
+C 0x13e0 la tabla de sprites que se manda a la VRAM
+C 0x13e9 BC bytes de HL en DE
+C 0x13ec la tabla de sprites que se manda a la VRAM
+C 0x13ef 0xD0, en la tabla de sprites que se manda a la VRAM
+C 0x13f1 guarda donde va el sprite siguiente
+C 0x13f4 sin interrupciones mientras: la camara con que se ha pintado
+C 0x13f5 la camara con que se ha pintado
+C 0x13f8 la camara con que se ha pintado, byte bajo, a A
+C 0x13f9 la camara con que se ha pintado, byte bajo: solo los bits de 3
+C 0x13fb la camara con que se ha pintado, byte bajo, a B
+C 0x13fc la camara con que se ha pintado, byte alto, a A
+C 0x13fd la camara con que se ha pintado, byte alto: solo los bits de 3
+C 0x13ff la camara con que se ha pintado + la camara con que se ha pintado
+C 0x1400 la camara con que se ha + la camara con + la camara con que se ha + la camara con
+C 0x1401 la camara con que se ha + la + la camara con que, a C
+C 0x1402 la camara con que se ha + la + la + la camara con que se ha + la + la
+C 0x1403 la camara con que se ha + la + la camara con que, a E
+C 0x1404 la camara con que se ha + la + la + la camara con que se ha + la + la
+C 0x1405 la camara con que se ha + la + la + la camara con que se ha + la + la
+C 0x1406 la camara con que se ha + la + la + la camara con que se ha + la + la
+C 0x1407 la camara con que se ha + la + la + la camara con que se ha pintado
+C 0x1408 cambia al otro juego de registros
+C 0x140c la camara con que se ha + la + la + L
+C 0x140f A + 0, con el acarreo
+C 0x1415 vuelve a los de antes: la copia de la pantalla
+C 0x1417 la copia de la pantalla
+C 0x141a A + la copia de la pantalla, byte bajo
+C 0x141c guarda HL mientras llama a un_tercio_de_la_pantalla
+C 0x1420 64 lineas
+C 0x1423 HL otra vez, como en 0x141C
+C 0x1424 1792: para sumarlo
+C 0x1427 HL + 1792: para sumarlo
+C 0x1428 guarda HL mientras llama a un_tercio_de_la_pantalla
+C 0x142c 64 lineas
+C 0x142f HL otra vez: los dibujos del ultimo tercio de la pantalla
+C 0x1430 1792: para sumarlo
+C 0x1433 HL + 1792: para sumarlo
+C 0x1434 los dibujos del ultimo tercio de la pantalla
+C 0x1437 DE, para escribir
+C 0x143c 64 vueltas
+C 0x143e guarda BC: el bucle lo gasta
+C 0x143f guarda HL: el bucle lo gasta
+C 0x1440 28: para sumarlo
+C 0x1445 lee el byte que toca
+C 0x1448 HL + 28: para sumarlo
+C 0x1449 repite desde 0x1445, 64 vueltas
+C 0x144b HL otra vez, como en 0x143F
+C 0x144c HL al byte siguiente, para la proxima
+C 0x144d BC otra vez, como en 0x143E
+C 0x144f no: 64 bytes, saltando de linea en linea
+C 0x1451 fin de una_columna_de_la_pantalla
+C 0x145a BC bytes de A en HL
+C 0x1465 BC bytes de A en HL
+C 0x1468 los colores del ultimo tercio
+C 0x1470 BC bytes de A en HL
+C 0x1473 fin de colores_del_campo
+C 0x1474 los ocho, de la tabla
+C 0x1477 los 16 KB
+C 0x147a 256 casillas seguidas en cada tercio
+C 0x147f blanco sobre negro
+C 0x1482 registro 1
+C 0x1487 los registros 7 a 0
+C 0x148f A, con los bits de 0x80 puestos
+C 0x1493 A: solo los bits de 0x7F
+C 0x1495 no: atras, a 0x148C
+C 0x1497 fin de registros_del_video
+C 0x14a3 jugadores, balon, jueces, flechas y red
+C 0x14a6 0 vueltas
+C 0x14a8 con el valor de B
+C 0x14b0 HL, para escribir
+C 0x14b7 DE, una vuelta menos
+C 0x14b8 queda algo en DE?
+C 0x14b9 cero si los dos bytes de DE lo son
+C 0x14ba no: atras, a 0x14B5
+C 0x14bc fin de llena_la_vram
+C 0x14c0 HL, para escribir
+C 0x14c5 3 vueltas
+C 0x14c7 A a cero, y sin acarreo
+C 0x14ca A + 8
+C 0x14cc no: atras, a 0x14C8
+C 0x14cf 8?
+C 0x14d1 no: atras, a 0x14C8
+C 0x14d3 repite desde 0x14C7, 3 vueltas
+C 0x14d5 fin de casillas_en_orden
+C 0x14e0 fin de enciende_la_pantalla
+C 0x14e1 guarda A y banderas mientras llama a dibujo_y_mascara
+C 0x14e2 guarda A y banderas: hace falta para otra cosa (si la linea es impar)
+C 0x14e4 A: solo los bits de 1
+C 0x14e6 guarda si la linea es impar
+C 0x14e9 B: entre 2
+C 0x14ec A: solo los bits de 1
+C 0x14ee guarda si la columna es impar
+C 0x14f1 entre 2: si la columna es impar
+C 0x14f3 A y banderas otra vez: de la figura A saca su dibujo
+C 0x14f4 guarda BC mientras llama a dibujo_y_mascara
+C 0x14f5 de la figura A saca su dibujo, su mascara y sus medidas
+C 0x14f8 BC otra vez: las lineas de la figura
+C 0x14f9 A y banderas otra vez: las lineas de la figura
+C 0x14fa guarda A en el otro juego: las lineas de la figura
+C 0x14fc guarda las lineas de la figura
+C 0x1500 guarda los bytes de ancho de la figura
+C 0x1503 guarda el dibujo de la figura
+C 0x1506 cambia al otro juego de registros: la mascara de la figura
+C 0x1507 guarda la mascara de la figura
+C 0x150a vuelve a los de antes: pasa del campo a la pantalla
+C 0x150b pasa del campo a la pantalla
+C 0x150e direccion en la copia de la pantalla
+C 0x1511 recupera el A guardado: si la linea es impar
+C 0x1512 bit 7 de A?
+C 0x1514 si: empieza por la ultima linea del dibujo
+C 0x1517 si la linea es impar
+C 0x151a es cero? (si la linea es impar)
+C 0x151b si: columna par o impar
+C 0x151d la linea de la pantalla
+C 0x1520 la linea de la pantalla: 0xC0?
+C 0x1522 no: las posiciones van de dos en dos
+C 0x1524 cuatro lineas de 28 bytes
+C 0x1527 HL + cuatro lineas de 28 bytes
+C 0x1528 la linea de la pantalla + 4
+C 0x152a guarda la linea de la pantalla
+C 0x152d si la columna es impar
+C 0x1530 es cero? (si la columna es impar)
+C 0x1531 si: sin correr
+C 0x1534 las lineas de la figura
+C 0x1537 las lineas de la figura, a B
+C 0x1538 los bytes de ancho de la figura
+C 0x153b los bytes de ancho de la figura, a C
+C 0x153c guarda BC: el bucle lo gasta
+C 0x153d guarda HL: el bucle lo gasta
+C 0x153e la linea de la pantalla
+C 0x1541 la linea de la pantalla: 0xC0?
+C 0x1543 no: se salta la que no cabe por abajo
+C 0x1545 guarda HL: el bucle lo gasta
+C 0x1547 el dibujo de la figura
+C 0x154a la linea corrida del dibujo
+C 0x154f copia el dibujo de la figura en: la linea corrida del dibujo
+C 0x1551 guarda el dibujo de la figura
+C 0x1555 la mascara de la figura
+C 0x1558 la linea corrida de la mascara
+C 0x155b copia la mascara de la figura en: la linea corrida de la mascara
+C 0x155d guarda la mascara de la figura
+C 0x1561 guarda BC: hace falta para otra cosa (la linea corrida de la mascara)
+C 0x1562 la linea corrida de la mascara
+C 0x1567 los cuatro bits bajos de A entran por la izquierda
+C 0x1569 HL al byte siguiente de la linea corrida de la mascara
+C 0x156b no: atras, a 0x1567: los cuatro bits bajos de A entran
+C 0x156e 0xFF, en la linea corrida de la mascara
+C 0x1572 BC otra vez: la linea corrida del dibujo
+C 0x1573 la linea corrida del dibujo
+C 0x1576 A a cero, y sin acarreo
+C 0x1577 lo mismo con el dibujo, pero entran ceros
+C 0x1579 HL al byte siguiente de la linea corrida del dibujo
+C 0x157b no: atras, a 0x1577: lo mismo con el dibujo, pero entran ceros
+C 0x157e guarda B en la linea corrida del dibujo
+C 0x1581 HL otra vez: la linea corrida de la mascara
+C 0x1582 la linea corrida de la mascara
+C 0x1585 la linea corrida del dibujo
+C 0x1588 los bytes de ancho de la figura
+C 0x158b los bytes de ancho de la figura + 1
+C 0x158c guarda A en el otro juego
+C 0x158d lee la linea corrida de la mascara
+C 0x158f lo guarda donde apunta HL
+C 0x1592 lo guarda donde apunta HL
+C 0x1593 HL al byte siguiente, para la proxima
+C 0x1594 DE al byte siguiente de la linea corrida de la mascara
+C 0x1595 BC, uno mas
+C 0x1596 recupera el A guardado
+C 0x1598 no: hueco con la mascara y encima el dibujo
+C 0x159b HL otra vez: la linea de la pantalla
+C 0x159c 28: para sumarlo
+C 0x159f HL + 28: para sumarlo
+C 0x15a0 la linea de la pantalla
+C 0x15a3 la linea de la pantalla + 1
+C 0x15a4 guarda la linea de la pantalla
+C 0x15a7 BC otra vez, como en 0x153C
+C 0x15a8 repite desde 0x153C, B vueltas: la linea de la pantalla
+C 0x15aa fin de siguiente_linea_corrida
+C 0x15ab los bytes de ancho de la figura
+C 0x15ae los bytes de ancho de la figura, a E
+C 0x15af D a cero: solo cuenta E
+C 0x15b1 el dibujo de la figura
+C 0x15b4 el dibujo de la figura + DE
+C 0x15b5 guarda el dibujo de la figura
+C 0x15b8 la mascara de la figura
+C 0x15bb la mascara de la figura + DE
+C 0x15bc guarda la mascara de la figura
+C 0x15bf saca HL, que se guardo antes de llegar aqui
+C 0x15c0 una linea mas abajo
+C 0x15c2 las lineas de la figura
+C 0x15c5 las lineas de la figura, a B
+C 0x15c6 los bytes de ancho de la figura
+C 0x15c9 los bytes de ancho de la figura, a C
+C 0x15ca guarda BC: hace falta para otra cosa (la linea de la pantalla)
+C 0x15cb guarda HL: hace falta para otra cosa (la linea de la pantalla)
+C 0x15cc la linea de la pantalla
+C 0x15cf la linea de la pantalla: 0xC0?
+C 0x15d1 no: se la salta
+C 0x15d3 guarda HL: hace falta para otra cosa (la mascara de la figura)
+C 0x15d5 guarda A en el otro juego: la mascara de la figura
+C 0x15d6 la mascara de la figura
+C 0x15da lee la mascara de la figura
+C 0x15dc lo guarda donde apunta HL
+C 0x15dd HL al byte siguiente, para la proxima
+C 0x15de DE al byte siguiente de la mascara de la figura
+C 0x15e0 no: AND con la mascara
+C 0x15e3 guarda la mascara de la figura
+C 0x15e7 guarda A en el otro juego: el dibujo de la figura
+C 0x15e9 HL otra vez: el dibujo de la figura
+C 0x15ea el dibujo de la figura
+C 0x15ee lee el dibujo de la figura
+C 0x15f0 lo guarda donde apunta HL
+C 0x15f1 HL al byte siguiente, para la proxima
+C 0x15f2 DE al byte siguiente de el dibujo de la figura
+C 0x15f4 no: OR con el dibujo
+C 0x15f7 guarda el dibujo de la figura
+C 0x15fb HL otra vez: la linea de la pantalla
+C 0x15fc 28: para sumarlo
+C 0x15ff HL + 28: para sumarlo
+C 0x1600 la linea de la pantalla
+C 0x1603 la linea de la pantalla + 1
+C 0x1604 guarda la linea de la pantalla
+C 0x1607 BC otra vez, como en 0x15CA
+C 0x1608 repite desde 0x15CA, B vueltas: la linea de la pantalla
+C 0x160a fin de siguiente_linea
+C 0x160b los bytes de ancho de la figura
+C 0x160e los bytes de ancho de la figura, a E
+C 0x160f D a cero: solo cuenta E
+C 0x1611 el dibujo de la figura
+C 0x1614 el dibujo de la figura + DE
+C 0x1615 guarda el dibujo de la figura
+C 0x1618 la mascara de la figura
+C 0x161b la mascara de la figura + DE
+C 0x161c guarda la mascara de la figura
+C 0x161f saca HL, que se guardo antes de llegar aqui
+C 0x1620 una linea mas abajo
+C 0x1622 los bytes de ancho de la figura
+C 0x1625 guarda HL: hace falta para otra cosa (el dibujo de la figura)
+C 0x1626 el dibujo de la figura
+C 0x1629 los bytes de ancho de la figura, a E
+C 0x162a D a cero: solo cuenta E
+C 0x162c las lineas de la figura
+C 0x162f las lineas de la figura - 1
+C 0x1630 el dibujo de la figura + DE
+C 0x1631 las lineas de la figura - 1
+C 0x1632 no: atras, a 0x1630: el dibujo de la figura
+C 0x1634 guarda el dibujo de la figura
+C 0x1637 la mascara de la figura
+C 0x163a las lineas de la figura
+C 0x163d las lineas de la figura - 1
+C 0x163e la mascara de la figura + DE
+C 0x163f las lineas de la figura - 1
+C 0x1640 no: atras, a 0x163E: la mascara de la figura
+C 0x1642 guarda la mascara de la figura
+C 0x1645 HL otra vez: si la linea es impar
+C 0x1646 si la linea es impar
+C 0x1649 es cero? (si la linea es impar)
+C 0x164a si: igual que la otra
+C 0x164c la linea de la pantalla
+C 0x164f la linea de la pantalla: 0xC0?
+C 0x1651 no: adelante, a 0x1657: la linea de la pantalla
+C 0x1653 112: para sumarlo
+C 0x1656 HL + 112: para sumarlo
+C 0x1657 la linea de la pantalla + 4
+C 0x1659 guarda la linea de la pantalla
+C 0x165c si la columna es impar
+C 0x165f es cero? (si la columna es impar)
+C 0x1660 si: sin correr
+C 0x1663 las lineas de la figura
+C 0x1666 las lineas de la figura, a B
+C 0x1667 los bytes de ancho de la figura
+C 0x166a los bytes de ancho de la figura, a C
+C 0x166b guarda BC: el bucle lo gasta
+C 0x166c guarda HL: el bucle lo gasta
+C 0x166d la linea de la pantalla
+C 0x1670 la linea de la pantalla: 0xC0?
+C 0x1672 no: se la salta
+C 0x1674 guarda HL: el bucle lo gasta
+C 0x1676 la mascara de la figura
+C 0x1679 la linea corrida de la mascara
+C 0x167e copia la mascara de la figura en: la linea corrida de la mascara
+C 0x1680 guarda la mascara de la figura
+C 0x1684 el dibujo de la figura
+C 0x1687 la linea corrida del dibujo
+C 0x168a copia el dibujo de la figura en: la linea corrida del dibujo
+C 0x168d guarda el dibujo de la figura
+C 0x1690 guarda BC: hace falta para otra cosa (el dibujo de la figura)
+C 0x1691 el dibujo de la figura
+C 0x1694 dos veces el ancho: vuelve a la linea anterior del dibujo
+C 0x1697 el dibujo de la figura - DE
+C 0x1699 guarda el dibujo de la figura
+C 0x169c la mascara de la figura
+C 0x169f la mascara de la figura - DE
+C 0x16a1 guarda la mascara de la figura
+C 0x16a4 la linea corrida de la mascara
+C 0x16ab HL al byte siguiente de la linea corrida de la mascara
+C 0x16ad no: atras, a 0x16A9
+C 0x16af 0xFF, en la linea corrida de la mascara
+C 0x16b3 BC otra vez: la linea corrida del dibujo
+C 0x16b4 la linea corrida del dibujo
+C 0x16b7 A a cero, y sin acarreo
+C 0x16ba HL al byte siguiente de la linea corrida del dibujo
+C 0x16bc no: atras, a 0x16B8
+C 0x16be 0, en la linea corrida del dibujo
+C 0x16c2 HL otra vez: la linea corrida de la mascara
+C 0x16c3 la linea corrida de la mascara
+C 0x16c6 la linea corrida del dibujo
+C 0x16c9 los bytes de ancho de la figura
+C 0x16cc los bytes de ancho de la figura + 1
+C 0x16cd guarda A en el otro juego
+C 0x16ce lee la linea corrida de la mascara
+C 0x16d0 lo guarda donde apunta HL
+C 0x16d3 lo guarda donde apunta HL
+C 0x16d4 HL al byte siguiente, para la proxima
+C 0x16d5 BC, uno mas
+C 0x16d6 DE al byte siguiente de la linea corrida de la mascara
+C 0x16d7 recupera el A guardado
+C 0x16d9 no: mascara y dibujo
+C 0x16db HL otra vez: la linea de la pantalla
+C 0x16dc 28: para sumarlo
+C 0x16df HL + 28: para sumarlo
+C 0x16e0 la linea de la pantalla
+C 0x16e3 la linea de la pantalla + 1
+C 0x16e4 guarda la linea de la pantalla
+C 0x16e7 BC otra vez, como en 0x166B
+C 0x16e8 repite desde 0x166B, B vueltas: la linea de la pantalla
+C 0x16ea fin de siguiente_del_reves_corrida
+C 0x16eb los bytes de ancho de la figura
+C 0x16ee los bytes de ancho de la figura, a E
+C 0x16f1 el dibujo de la figura
+C 0x16f4 el dibujo de la figura - DE
+C 0x16f6 guarda el dibujo de la figura
+C 0x16f9 la mascara de la figura
+C 0x16fc la mascara de la figura - DE
+C 0x16fe guarda la mascara de la figura
+C 0x1701 saca HL, que se guardo antes de llegar aqui
+C 0x1702 una linea mas
+C 0x1704 las lineas de la figura
+C 0x1707 las lineas de la figura, a B
+C 0x1708 los bytes de ancho de la figura
+C 0x170b los bytes de ancho de la figura, a C
+C 0x170c guarda BC: hace falta para otra cosa (la linea de la pantalla)
+C 0x170d guarda HL: hace falta para otra cosa (la linea de la pantalla)
+C 0x170e la linea de la pantalla
+C 0x1711 la linea de la pantalla: 0xC0?
+C 0x1713 no: se la salta
+C 0x1715 guarda HL: hace falta para otra cosa (la mascara de la figura)
+C 0x1717 guarda A en el otro juego: la mascara de la figura
+C 0x1718 la mascara de la figura
+C 0x171c lee la mascara de la figura
+C 0x171e lo guarda donde apunta HL
+C 0x171f HL al byte siguiente, para la proxima
+C 0x1720 DE al byte siguiente de la mascara de la figura
+C 0x1722 no: AND con la mascara
+C 0x1725 guarda la mascara de la figura
+C 0x1729 guarda A en el otro juego: el dibujo de la figura
+C 0x172b HL otra vez: el dibujo de la figura
+C 0x172c el dibujo de la figura
+C 0x1730 lee el dibujo de la figura
+C 0x1732 lo guarda donde apunta HL
+C 0x1733 HL al byte siguiente, para la proxima
+C 0x1734 DE al byte siguiente de el dibujo de la figura
+C 0x1736 no: OR con el dibujo
+C 0x1739 HL otra vez: los bytes de ancho de la figura
+C 0x173a 28: para sumarlo
+C 0x173d HL + 28: para sumarlo
+C 0x173e los bytes de ancho de la figura
+C 0x1741 x 2: los bytes de ancho de la figura
+C 0x1742 los bytes de ancho de la + los bytes de ancho de, a C
+C 0x1745 HL pasa a DE, y al reves
+C 0x1746 HL - BC
+C 0x1748 guarda el dibujo de la figura
+C 0x174b la mascara de la figura
+C 0x174e la mascara de la figura - BC
+C 0x1750 guarda la mascara de la figura
+C 0x1753 HL pasa a DE: la mascara de la figura
+C 0x1754 la linea de la pantalla
+C 0x1757 la linea de la pantalla + 1
+C 0x1758 guarda la linea de la pantalla
+C 0x175b BC otra vez, como en 0x170C
+C 0x175c repite desde 0x170C, B vueltas: la linea de la pantalla
+C 0x175e fin de siguiente_del_reves
+C 0x175f los bytes de ancho de la figura
+C 0x1762 los bytes de ancho de la figura, a E
+C 0x1765 el dibujo de la figura
+C 0x1768 el dibujo de la figura - DE
+C 0x176a guarda el dibujo de la figura
+C 0x176d la mascara de la figura
+C 0x1770 la mascara de la figura - DE
+C 0x1772 guarda la mascara de la figura
+C 0x1775 saca HL, que se guardo antes de llegar aqui
+C 0x1776 una linea mas
+C 0x1778 la linea de la camara
+C 0x177b la linea de la camara, a E
+C 0x177d A - la linea de la camara
+C 0x177e no: dentro de las 24 filas
+C 0x1781 A + 3
+C 0x1783 no: quita la direccion de vuelta
+C 0x1786 A: x 2
+C 0x1788 A: x 2
+C 0x178a A: x 2
+C 0x178c guarda la linea de la pantalla
+C 0x1791 lo mismo con las columnas
+C 0x1793 0x18?
+C 0x1795 no: quita la direccion de vuelta
+C 0x1798 A: x 2
+C 0x179a A: x 2
+C 0x179c A: x 2
+C 0x179e guarda la linea de la pantalla
+C 0x17a1 A a cero, para lo que se sale por la izquierda
+C 0x17a2 guarda lo que se sale por la izquierda
+C 0x17a5 la columna de la camara
+C 0x17a8 la columna de la camara, a E
+C 0x17aa A - la columna de la camara
+C 0x17ab no: de 0 a 23
+C 0x17ad guarda lo que se sale por la izquierda
+C 0x17b1 los bytes de ancho de la figura
+C 0x17b4 los bytes de ancho de la figura + E
+C 0x17b5 no: quita la direccion de vuelta
+C 0x17b9 fin de cabe_en_las_columnas
+C 0x17ba 0x18?
+C 0x17bc no: quita la direccion de vuelta
+C 0x17bf fin de columna_dentro
+C 0x17c0 saca A y banderas, que se guardo antes de llegar aqui
+C 0x17c1 fin de figura_fuera
+C 0x17c2 guarda BC: hace falta para otra cosa
+C 0x17c3 cambia al otro juego de registros
+C 0x17c4 BC otra vez, como en 0x17C2
+C 0x17c5 vuelve a los de antes: la linea de la camara
+C 0x17c6 B: entre 2
+C 0x17c8 C: entre 2
+C 0x17ca mira si A es cero
+C 0x17cb la linea de la camara
+C 0x17ce la linea de la camara, a E
+C 0x17d0 A - la linea de la camara
+C 0x17d1 no: adelante, a 0x17E5
+C 0x17d4 A + 3
+C 0x17d6 no: con acarreo
+C 0x17da A: x 2
+C 0x17dc A: x 2
+C 0x17de A: x 2
+C 0x17e0 guarda la linea de la pantalla
+C 0x17e3 adelante, a 0x17F3: lo que se sale por la izquierda
+C 0x17e5 0x18?
+C 0x17e7 no: con acarreo
+C 0x17ea A: x 2
+C 0x17ec A: x 2
+C 0x17ee A: x 2
+C 0x17f0 guarda la linea de la pantalla
+C 0x17f3 A a cero, para lo que se sale por la izquierda
+C 0x17f4 guarda lo que se sale por la izquierda
+C 0x17f7 la columna de la camara
+C 0x17fa la columna de la camara, a E
+C 0x17fc A - la columna de la camara
+C 0x17fd no: adelante, a 0x180B: la fila en casillas, por 8
+C 0x17ff guarda lo que se sale por la izquierda
+C 0x1807 no: con acarreo
+C 0x1809 adelante, a 0x1810: la fila en casillas, por 8
+C 0x180b 0x18?
+C 0x180d no: con acarreo
+C 0x1811 la fila en casillas, por 8
+C 0x1812 cambia al otro juego de registros: con el bit que faltaba
+C 0x1813 B: gira a la derecha
+C 0x1816 vuelve a los de antes: con el bit que faltaba
+C 0x1817 con el bit que faltaba, dos puntos de precision
+C 0x181b 0x17?
+C 0x181d no: con acarreo
+C 0x181f la columna en casillas, por 8
+C 0x1820 cambia al otro juego de registros: con el bit que faltaba
+C 0x1821 C: gira a la derecha
+C 0x1823 vuelve a los de antes: con el bit que faltaba
+C 0x1825 con el bit que faltaba, dos puntos de precision
+C 0x1826 A + 6
+C 0x1829 A a cero y Z
+C 0x182a sale con A a cero y Z de donde_cae_el_sprite
+C 0x182b acarreo: sprite_fuera dice que no
+C 0x182c sale con acarreo de sprite_fuera
+C 0x182d guarda A en el otro juego: si juegan dos
+C 0x182f si juegan dos
+C 0x1832 es cero? (si juegan dos)
+C 0x1833 no: la que le toca
+C 0x1835 de que color juega el que va solo
+C 0x1838 es cero? (de que color juega el que va solo)
+C 0x1839 si: la que le toca
+C 0x183c mira si A es cero
+C 0x183d si: la que le toca
+C 0x183f 3?
+C 0x1841 si: la del otro equipo
+C 0x1843 5?
+C 0x1845 si: la que le toca
+C 0x1847 7?
+C 0x1849 no: la que le toca
+C 0x184b A - 4
+C 0x184d las primeras 42 son de jugador y van en otra tabla
+C 0x184f A + 4
+C 0x1851 las primeras 42 son de jugador y van en otra tabla
+C 0x1854 guarda A en el otro juego
+C 0x1855 quita el bit 7 de A
+C 0x1857 0x2A?
+C 0x1859 si: tres bytes por veinticuatro lineas, y dibujo segun el equipo
+C 0x185b 32 figuras
+C 0x185e A - 0x2A
+C 0x1860 cada figura son seis bytes: por 2
+C 0x1862 y por 4, que con lo anterior hacen seis
+C 0x1865 D a cero: solo cuenta E
+C 0x1867 32 figuras + DE
+C 0x1868 4: para sumarlo
+C 0x186b 32 figuras + 4: para sumarlo
+C 0x186c D, de 32 figuras
+C 0x186d HL al byte siguiente de 32 figuras
+C 0x186e E, de 32 figuras
+C 0x186f HL vuelve atras, a las direcciones
+C 0x1872 al principio de su linea de la tabla
+C 0x1873 C, byte bajo de 32 figuras
+C 0x1874 HL al byte siguiente de 32 figuras
+C 0x1875 B, byte alto de 32 figuras
+C 0x1876 HL al byte siguiente de 32 figuras
+C 0x1877 guarda HL: hace falta para otra cosa
+C 0x1878 cambia al otro juego de registros
+C 0x1879 HL otra vez, como en 0x1877
+C 0x187a lee el byte que toca
+C 0x187b HL al byte siguiente, que es el que toca
+C 0x187e vuelve a los de antes
+C 0x1881 fin de lee_dibujo_y_mascara
+C 0x1883 H a cero, para multiplicar solo L
+C 0x1885 HL x 2, y quedan 2
+C 0x1886 HL x 2, y quedan 1
+C 0x1887 HL x 2, y ya esta
+C 0x1888 42 figuras
+C 0x188b HL + 42 figuras
+C 0x188c guarda A en el otro juego
+C 0x188d 5?
+C 0x188f si: siempre ese tamanio
+C 0x1891 4: para sumarlo
+C 0x1894 42 figuras + 4: para sumarlo
+C 0x1899 las dos direcciones
+C 0x189b B: x 2
+C 0x189d B: x 2
+C 0x189f B: x 2
+C 0x18a2 H a cero, para multiplicar solo L
+C 0x18a4 HL x 2, y ya esta
+C 0x18a6 H a cero, para multiplicar solo L, a D
+C 0x18a7 HL x 2, y ya esta
+C 0x18a8 HL + DE
+C 0x18a9 HL x 2, y ya esta
+C 0x18aa HL + DE
+C 0x18ab HL x 2, y ya esta
+C 0x18ac B a cero: solo cuenta C
+C 0x18ae HL + BC
+C 0x18af la copia de la pantalla
+C 0x18b2 HL + la copia de la pantalla
+C 0x18b3 la columna de la camara
+C 0x18b6 la columna de la camara: solo los bits de 3
+C 0x18b8 la columna de la camara, a C
+C 0x18b9 B a cero: solo cuenta C
+C 0x18bb la copia de la pantalla + BC
+C 0x18bc guarda A y banderas: hace falta para otra cosa (lo que se sale por la izquierda)
+C 0x18bd lo que se sale por la izquierda
+C 0x18c0 lo que se sale por la izquierda, con el signo cambiado
+C 0x18c2 lo que se sale por la izquierda, a C
+C 0x18c3 A a cero, y sin acarreo
+C 0x18c5 A a cero, y sin acarreo
+C 0x18c6 la copia de la pantalla - BC
+C 0x18c8 A y banderas otra vez, como en 0x18BC
+C 0x18c9 fin de donde_se_pinta
+C 0x24d8 un 255, que quiere decir sin flecha
+C 0x24db guarda la ficha con la primera flecha
+C 0x24de guarda la ficha con la segunda flecha
+C 0x24e1 la ficha del primer portero
+C 0x24e5 26 vueltas
+C 0x24e7 guarda BC: hace falta para otra cosa (sus tarjetas, o si se ve)
+C 0x24e8 sus tarjetas, o si se ve
+C 0x24eb es 0xFF? (sus tarjetas, o si se ve)
+C 0x24ed si: un expulsado se queda en la esquina del campo
+C 0x24ef su clase
+C 0x24f2 la clase, sin el bit del equipo
+C 0x24f4 x 2: la clase, sin el bit del equipo
+C 0x24f5 quince
+C 0x24f8 su clase + su clase + quince, byte bajo
+C 0x24f9 su clase + su clase + quince, byte bajo, a L
+C 0x24fb A + 0, con el acarreo
+C 0x24fe E, byte bajo: a donde vuelve la rutina de la clase
+C 0x24ff HL al byte siguiente, que es el que toca
+C 0x2500 D, byte alto: a donde vuelve la rutina de la clase
+C 0x2501 HL pasa a DE, y al reves
+C 0x2502 a donde vuelve la rutina de la clase
+C 0x2506 salta a donde diga HL
+C 0x2507 guarda su dibujo
+C 0x250a guarda su columna
+C 0x250d guarda su linea
+C 0x2510 25: para sumarlo
+C 0x2513 IX, 25 mas: a lo que sigue
+C 0x2515 BC otra vez, como en 0x24E7
+C 0x2516 repite desde 0x24E7, 26 vueltas: sus tarjetas, o si se ve
+C 0x2518 fin de ficha_siguiente
+C 0x2519 su clase
+C 0x251c quita el bit 7 de su clase
+C 0x251e su clase: 0x0B?
+C 0x2520 no: 25 bytes mas alla
+C 0x2522 su columna, a cero
+C 0x2526 su linea, a cero
+C 0x252a 25 bytes mas alla
+C 0x252c su rumbo
+C 0x252f lo que queda de celebracion
+C 0x2532 es cero? (lo que queda de celebracion)
+C 0x2533 no: columna nueva
+C 0x2535 si se espera a que saque
+C 0x2538 es cero? (si se espera a que saque)
+C 0x2539 si: quien se tira resbala el doble
+C 0x253b su rumbo, a cero
+C 0x253f su rumbo
+C 0x2542 su jugada
+C 0x2545 es cero? (su jugada)
+C 0x2546 su rumbo, a E
+C 0x2547 si: columna nueva
+C 0x2549 el rumbo de la jugada
+C 0x254c el rumbo de la jugada: solo los bits de 0x0F
+C 0x254e el rumbo de la jugada, a E
+C 0x254f si: columna nueva
+C 0x2551 el rumbo de la jugada, a D
+C 0x2552 su jugada
+C 0x2555 su jugada: 1?
+C 0x2557 no: el de la palanca o el de la jugada
+C 0x2559 el paso del dibujo
+C 0x255c el paso del dibujo: 2?
+C 0x255e los dos primeros dibujos de la entrada van al doble
+C 0x2560 cuatro puntos por vuelta en vez de dos
+C 0x2564 lo que anda de largo: 4
+C 0x2568 su jugada
+C 0x256b su jugada: 1?
+C 0x256d el rumbo de la jugada, a A
+C 0x256e si: adelante, a 0x2571: su columna
+C 0x2570 A a cero, y sin acarreo
+C 0x2572 su columna
+C 0x2575 lo que anda de lado
+C 0x2578 su rumbo: gira a la derecha
+C 0x257a no: adelante, a 0x257D: su linea
+C 0x257c su columna + lo que anda de lado
+C 0x257d su rumbo: gira a la derecha
+C 0x257f no: adelante, a 0x2582: su linea
+C 0x2581 su columna + lo que anda de lado - lo que anda de lado
+C 0x2582 su linea
+C 0x2585 su columna + lo que anda de - lo que anda de lado, a C
+C 0x2586 con acarreo, el sitio esta ocupado
+C 0x2589 no: linea nueva
+C 0x258c el sitio esta ocupado: no se mueve de lado
+C 0x258f su columna
+C 0x2593 lo que anda de largo
+C 0x2596 E: gira a la derecha
+C 0x2598 no: adelante, a 0x259B: con acarreo, el sitio esta ocupado
+C 0x259a A + lo que anda de largo
+C 0x259b E: gira a la derecha
+C 0x259d no: adelante, a 0x25A0: con acarreo, el sitio esta ocupado
+C 0x259f A - lo que anda de largo
+C 0x25a1 con acarreo, el sitio esta ocupado
+C 0x25a4 no: el sitio y el rumbo que quedan
+C 0x25a7 A: solo los bits de 0x13
+C 0x25aa ocupado: no se mueve de largo
+C 0x25ad lo que anda de lado: 2
+C 0x25b1 lo que anda de largo: 2
+C 0x25b5 guarda su columna
+C 0x25b8 guarda su linea
+C 0x25bb guarda su rumbo
+C 0x25be fin de guarda_el_paso
+C 0x25bf guarda HL mientras llama a lado_del_rumbo
+C 0x25c0 su rumbo
+C 0x25c3 de la tabla
+C 0x25c6 x 8: de la tabla
+C 0x25c7 x 8: de la tabla
+C 0x25c8 x 8: de la tabla
+C 0x25ca hacia donde miraba
+C 0x25cd de la tabla
+C 0x25d1 rumbo de antes por rumbo de ahora
+C 0x25d4 A + rumbo de antes por rumbo de ahora
+C 0x25d7 A + 0, con el acarreo
+C 0x25da lee el byte que toca
+C 0x25db mira si A es cero
+C 0x25dc no: adelante, a 0x25DF
+C 0x25e0 HL otra vez, como en 0x25BF
+C 0x25e1 fin de hacia_donde_mira
+C 0x25e2 A: solo los bits de 0x0F
+C 0x25e4 16 rumbos
+C 0x25e7 es del segundo equipo?
+C 0x25ed si: adelante, a 0x25F1
+C 0x25f1 A + 16 rumbos, byte bajo
+C 0x25f4 A + 0, con el acarreo
+C 0x25f7 lee el byte que toca
+C 0x25f8 mira si A es cero
+C 0x25f9 sale de lado_del_rumbo si no es cero
+C 0x25fb fin de lado_del_rumbo
+C 0x25fc suma el paso si no choca con nadie
+C 0x25ff guarda BC mientras llama a hacia_donde_mira
+C 0x2600 uno de cuatro lados, segun el rumbo de antes y el de ahora
+C 0x2603 x 8: uno de cuatro lados
+C 0x2604 x 8: uno de cuatro lados
+C 0x2605 x 8: uno de cuatro lados
+C 0x2607 el paso del dibujo
+C 0x260a es cero? (el paso del dibujo)
+C 0x260b si: adelante, a 0x261C: su jugada
+C 0x260d guarda A y banderas: hace falta para otra cosa (su rumbo)
+C 0x260e su rumbo
+C 0x2611 su rumbo: solo los bits de 0x0F
+C 0x2613 no: adelante, a 0x2618: el rumbo de la jugada
+C 0x2615 hacia donde miraba
+C 0x2618 guarda el rumbo de la jugada
+C 0x261b A y banderas otra vez: su jugada
+C 0x261d su jugada
+C 0x2620 es cero? (su jugada)
+C 0x2621 si: adelante, a 0x262B: su rumbo
+C 0x2623 el rumbo de la jugada
+C 0x2626 el rumbo de la jugada: solo los bits de 0x0F
+C 0x2628 guarda su rumbo
+C 0x262b su rumbo
+C 0x262e es cero? (su rumbo)
+C 0x2630 si: adelante, a 0x2638: su jugada
+C 0x2633 A: solo los bits de 7
+C 0x2635 guarda el paso del dibujo
+C 0x263b su jugada
+C 0x263e es cero? (su jugada)
+C 0x2640 su clase
+C 0x2643 los bits altos, abajo: su clase
+C 0x2647 H a cero, para multiplicar solo L
+C 0x264a H a cero, para multiplicar solo L, a B
+C 0x264b HL x 2, y quedan 4
+C 0x264c HL x 2, y quedan 3
+C 0x264d HL x 2, y quedan 2
+C 0x264e HL x 2, y quedan 1
+C 0x264f HL x 2, y ya esta
+C 0x2650 HL + BC
+C 0x2654 HL + siete jugadas de cada equipo
+C 0x2655 su rumbo
+C 0x2658 su rumbo: solo los bits de 0x0F
+C 0x265a si: se apunta para pintarsela
+C 0x265c guarda hacia donde miraba
+C 0x265f si lleva la flecha
+C 0x2662 es cero? (si lleva la flecha)
+C 0x2663 si: quieto se queda con el dibujo que tenia
+C 0x2665 es del segundo equipo?
+C 0x2669 no: adelante, a 0x2671: la ficha con la segunda flecha
+C 0x266b guarda la ficha con la primera flecha
+C 0x266f quieto se queda con el dibujo que tenia
+C 0x2671 guarda la ficha con la segunda flecha
+C 0x2675 su rumbo
+C 0x2678 su rumbo: solo los bits de 0x1F
+C 0x267a no: con un 255 vuelve a andar
+C 0x267c si lleva la flecha
+C 0x267f es cero? (si lleva la flecha)
+C 0x2680 su dibujo
+C 0x2683 BC otra vez, como en 0x25FF
+C 0x2684 dibujo, columna y linea nuevos
+C 0x2687 lee el byte que toca
+C 0x2688 es 0xFF?
+C 0x268a no: A la ficha
+C 0x268c el paso del dibujo, a cero
+C 0x2690 su jugada, a cero
+C 0x2694 el rumbo de la jugada
+C 0x2697 el rumbo de la jugada: solo los bits de 0x0F
+C 0x2699 guarda su rumbo
+C 0x269c guarda el rumbo de la jugada
+C 0x269f que dibujo toca
+C 0x26a2 saca BC, que se guardo antes de llegar aqui
+C 0x26a3 dibujo, columna y linea nuevos
+C 0x26a6 andar, aviso, roja y amarilla
+C 0x26a9 guarda los dibujos del juez
+C 0x26ac el rumbo de la jugada, a cero
+C 0x26b0 suma el paso si no choca con nadie
+C 0x26b3 guarda BC mientras llama a hacia_donde_mira
+C 0x26b4 uno de cuatro lados, segun el rumbo de antes y el de ahora
+C 0x26b7 x 8: uno de cuatro lados
+C 0x26b8 x 8: uno de cuatro lados
+C 0x26b9 x 8: uno de cuatro lados
+C 0x26bb el paso del dibujo
+C 0x26be el paso del dibujo, a C
+C 0x26bf su jugada
+C 0x26c2 es cero? (su jugada)
+C 0x26c3 si: adelante, a 0x26C9: su rumbo
+C 0x26c5 su rumbo, a cero
+C 0x26c9 su rumbo
+C 0x26cc el paso del dibujo, a A
+C 0x26cd el paso del dibujo + 1
+C 0x26ce el paso del dibujo: solo los bits de 7
+C 0x26d0 guarda el paso del dibujo
+C 0x26d3 el paso del dibujo, a C
+C 0x26d4 el paso del dibujo, junto con D
+C 0x26d5 el paso del dibujo, a D
+C 0x26d6 su jugada
+C 0x26d9 es cero? (su jugada)
+C 0x26db H a cero, para multiplicar solo L
+C 0x26dd el paso del dibujo, a C
+C 0x26de H a cero, para multiplicar solo L, a B
+C 0x26df x 32: su jugada
+C 0x26e0 HL x 2, y quedan 3
+C 0x26e1 HL x 2, y quedan 2
+C 0x26e2 HL x 2, y quedan 1
+C 0x26e3 HL x 2, y ya esta
+C 0x26e4 HL + BC
+C 0x26e5 los dibujos del juez
+C 0x26e9 HL + los dibujos del juez
+C 0x26ea lee el byte que toca
+C 0x26eb es 0xFF?
+C 0x26ed no: adelante, a 0x26F9
+C 0x26ef el paso del dibujo, a cero
+C 0x26f3 su jugada, a cero
+C 0x26f7 que dibujo toca
+C 0x26f9 BC otra vez, como en 0x26B3
+C 0x26fa dibujo, columna y linea nuevos
+C 0x26ff andar y dos gestos con la bandera
+C 0x2702 el arbitro y los dos lineas
+C 0x2705 andar y dos gestos con la bandera
+C 0x2708 el arbitro y los dos lineas
+C 0x270b la ficha del balon
+C 0x270f como va el balon
+C 0x2712 es cero? (como va el balon)
+C 0x2713 si: con los otros tres bytes de cada paso
+C 0x2715 3?
+C 0x2717 si: con los otros tres bytes de cada paso
+C 0x2719 sus tarjetas, o si se ve: 0xFF
+C 0x271d dibujo, columna y linea nuevos
+C 0x2720 sus tarjetas, o si se ve, a cero
+C 0x2724 el sentido del balon
+C 0x2727 el sentido del balon, a D
+C 0x2728 por donde va la trayectoria
+C 0x272b por donde va la trayectoria, byte alto
+C 0x272e HL al byte siguiente de andar y dos gestos con la bandera
+C 0x272f HL al byte siguiente de andar y dos gestos con la bandera
+C 0x2730 HL al byte siguiente de andar y dos gestos con la bandera
+C 0x2731 su columna
+C 0x2734 lee andar y dos gestos con la bandera
+C 0x2735 bit 0 del sentido del balon?
+C 0x2737 no: adelante, a 0x273B: su columna
+C 0x2739 A, con el signo cambiado
+C 0x273b A + su columna
+C 0x273c guarda su columna
+C 0x2740 HL al byte siguiente de andar y dos gestos con la bandera
+C 0x2741 su linea
+C 0x2744 lee andar y dos gestos con la bandera
+C 0x2745 bit 1 del sentido del balon?
+C 0x2747 no: adelante, a 0x274B: su linea
+C 0x2749 A, con el signo cambiado
+C 0x274b A + su linea
+C 0x274c guarda su linea
+C 0x2750 HL al byte siguiente de andar y dos gestos con la bandera
+C 0x2751 lee andar y dos gestos con la bandera
+C 0x2752 dibujo, columna y linea nuevos
+C 0x2755 como va el balon
+C 0x2758 es cero? (como va el balon)
+C 0x2759 si: el paso siguiente de la trayectoria
+C 0x275b 3?
+C 0x275d si: donde queda segun el dibujo del jugador que lo lleva
+C 0x2760 por donde va la trayectoria
+C 0x2763 por donde va la trayectoria, byte alto
+C 0x2766 el sentido del balon
+C 0x2769 el sentido del balon, a D
+C 0x276a cambia al otro juego de registros: su columna
+C 0x276b el sentido del balon, a D
+C 0x276c vuelve a los de antes: su columna
+C 0x276d su columna
+C 0x2770 su linea
+C 0x2773 lee el byte que toca
+C 0x2774 bit 0 de D?
+C 0x2776 no: adelante, a 0x277A: las vueltas en que no se miran las bandas
+C 0x2778 A, con el signo cambiado
+C 0x277c las vueltas en que no se miran las bandas
+C 0x277f es cero? (las vueltas en que no se miran las bandas)
+C 0x2780 si: fuera por la izquierda o por la derecha
+C 0x2783 guarda las vueltas en que no se miran las bandas
+C 0x2787 no pasa de la columna 0x0A ni de la 0x98
+C 0x278a la banda izquierda
+C 0x278c no: columna 0x92
+C 0x278e el saque se hace desde aqui
+C 0x2790 cambia al otro juego de registros: el dibujo del que saca
+C 0x2791 el dibujo del que saca, con el balon en las manos
+C 0x2793 la jugada 5: saca de banda
+C 0x2795 obligado hacia la derecha
+C 0x2797 y ademas, arriba o abajo
+C 0x2799 el gesto del linea
+C 0x279b vuelve a los de antes
+C 0x279c el que no la ha tocado el ultimo
+C 0x279e la banda derecha
+C 0x27a0 si: no pasa de la columna 0x0A ni de la 0x98
+C 0x27a2 el saque se hace desde aqui
+C 0x27a4 cambia al otro juego de registros: y ademas, arriba, abajo o a la izquierda
+C 0x27ab y ademas, arriba, abajo o a la izquierda
+C 0x27af vuelve a los de antes: su linea
+C 0x27b0 guarda DE mientras llama a pide_un_saque
+C 0x27b1 su linea
+C 0x27b4 la ficha del primero que lleva la flecha
+C 0x27b8 su clase
+C 0x27bb su clase: 1?
+C 0x27bd no: adelante, a 0x27C3: que equipo la toco el ultimo
+C 0x27bf el portero no saca de banda: lo hace el 9
+C 0x27c3 que equipo la toco el ultimo
+C 0x27c6 que equipo la toco el ultimo: 1?
+C 0x27c8 no: adelante, a 0x27DC: para el juego
+C 0x27ca la ficha del segundo que lleva la flecha
+C 0x27ce su clase
+C 0x27d1 su clase: 0x81?
+C 0x27d3 no: adelante, a 0x27D9: para el juego
+C 0x27d5 el portero no saca de banda: lo hace el 9
+C 0x27d9 cambia al otro juego de registros: para el juego
+C 0x27da el gesto del linea - 1
+C 0x27db vuelve a los de antes: para el juego
+C 0x27dc para el juego
+C 0x27df DE otra vez: cambia el sentido de la columna
+C 0x27e1 0x0A?
+C 0x27e3 no: adelante, a 0x27EA: cambia el sentido de la columna
+C 0x27e5 cambia el sentido de la columna
+C 0x27ea 0x98?
+C 0x27ec si: la linea nueva
+C 0x27ee cambia el sentido de la columna
+C 0x27f1 0x98, para su columna
+C 0x27f3 guarda su columna
+C 0x27f7 HL al byte siguiente, que es el que toca
+C 0x27f8 bit 1 de D?
+C 0x27fa lee el byte que toca: lo que ha avanzado el balon
+C 0x27fb guarda lo que ha avanzado el balon
+C 0x27fe si: adelante, a 0x2802: si la camara corre
+C 0x2800 A, con el signo cambiado
+C 0x2804 no: por encima de la linea 0x0F o por debajo de la 0xF4
+C 0x2806 si la camara corre
+C 0x2809 es cero? (si la camara corre)
+C 0x280a no: por encima de la linea 0x0F o por debajo de la 0xF4
+C 0x280c la linea del balon
+C 0x280f bit 7 de la linea del balon?
+C 0x2811 0xE8, para hacia donde corre la camara
+C 0x2813 no: adelante, a 0x2817: hacia donde corre la camara
+C 0x2815 0x18, para hacia donde corre la camara
+C 0x2817 guarda hacia donde corre la camara
+C 0x281a 0, para si la camara corre
+C 0x281c guarda si la camara corre
+C 0x2820 guarda HL: se saca mas adelante, en otra parte
+C 0x2821 lo que falta para seguir jugando
+C 0x2824 lee lo que falta para seguir jugando
+C 0x2825 mira si A es cero
+C 0x2826 no: la red para el balon
+C 0x2829 0x0F?
+C 0x282b no: adelante, a 0x2833
+C 0x2831 adelante, a 0x283B: gol, poste, corner o saque de puerta
+C 0x2833 0xF4?
+C 0x2835 si: la red para el balon
+C 0x283b cambia al otro juego de registros: gol, poste, corner o saque de puerta
+C 0x283d vuelve a los de antes: gol, poste, corner o saque de puerta
+C 0x283e gol, poste, corner o saque de puerta
+C 0x2841 si el balon iba por alto al pararse
+C 0x2844 es cero? (si el balon iba por alto al pararse)
+C 0x2845 no: Y mueve la camara detras
+C 0x2847 lo que falta para seguir jugando
+C 0x284a es cero? (lo que falta para seguir jugando)
+C 0x284b si: Y mueve la camara detras
+C 0x284e esta comparacion no sirve: la siguiente la pisa
+C 0x2850 y esta tampoco: el LD y el CP de detras la pisan
+C 0x2852 el tipo de saque
+C 0x2855 el tipo de saque: 1?
+C 0x2857 si: Y mueve la camara detras
+C 0x2859 1, para si el balon esta en la red
+C 0x285b guarda si el balon esta en la red
+C 0x2861 si: no pasa de la linea 0x0C ni de la 0xF6
+C 0x2863 no: adelante, a 0x286A: su columna
+C 0x2868 no: no pasa de la linea 0x0C ni de la 0xF6
+C 0x286d guarda su columna
+C 0x2870 adelante, a 0x2881: cambia el sentido de la linea
+C 0x2873 0x0C?
+C 0x2875 no: adelante, a 0x287B: cambia el sentido de la linea
+C 0x2879 adelante, a 0x2881: cambia el sentido de la linea
+C 0x287b 0xF6?
+C 0x287d si: Y mueve la camara detras
+C 0x2881 cambia el sentido de la linea
+C 0x2884 guarda su linea
+C 0x2887 guarda BC mientras llama a mueve_la_camara
+C 0x2888 guarda IX mientras llama a mueve_la_camara
+C 0x288a lo que ha avanzado el balon
+C 0x288d es cero? (lo que ha avanzado el balon)
+C 0x288e salta: la mitad de lo que anda el balon
+C 0x2891 A, con el signo cambiado
+C 0x2893 mira si A es cero
+C 0x2894 A: a la derecha: el bit 0 sale al acarreo
+C 0x2895 mira si A es cero
+C 0x2897 no: adelante, a 0x289A: si lleva la flecha
+C 0x289a si lleva la flecha
+C 0x289d es cero? (si lleva la flecha)
+C 0x289e si: el dibujo del balon
+C 0x28a0 3?
+C 0x28a2 no: el dibujo del balon
+C 0x28a4 la ficha del que tiene el balon
+C 0x28a8 su columna
+C 0x28ab su linea
+C 0x28b0 sigue al balon, una casilla por vuelta a los lados
+C 0x28b3 IX otra vez, como en 0x2888
+C 0x28b5 BC otra vez, como en 0x2887
+C 0x28b6 saca HL, que se guardo antes de llegar aqui
+C 0x28b7 HL al byte siguiente, que es el que toca
+C 0x28b8 lee el byte que toca
+C 0x28b9 bit 7 de A?
+C 0x28bb no: seis bytes mas alla, salvo en el ultimo paso
+C 0x28bd lo que falta para seguir jugando
+C 0x28c0 es cero? (lo que falta para seguir jugando)
+C 0x28c1 lee el byte que toca
+C 0x28c2 no: seis bytes mas alla, salvo en el ultimo paso
+C 0x28c4 guarda HL: hace falta para otra cosa (si el balon va por alto)
+C 0x28c5 si el balon va por alto
+C 0x28c8 A: solo los bits de 0x80
+C 0x28ca A, comparado, bit a bit, con si el balon va por alto
+C 0x28cb lo guarda en si el balon va por alto
+C 0x28cc HL otra vez, como en 0x28C4
+C 0x28cd lee el byte que toca
+C 0x28ce bit 6 de A?
+C 0x28d0 si: el balon se queda quieto
+C 0x28d2 guarda HL: hace falta para otra cosa (por donde va la trayectoria)
+C 0x28d3 por donde va la trayectoria
+C 0x28d6 por donde va la trayectoria, byte alto
+C 0x28d9 6: para sumarlo
+C 0x28dc HL + 6: para sumarlo
+C 0x28dd guarda por donde va la trayectoria
+C 0x28e0 guarda por donde va la trayectoria, byte alto
+C 0x28e3 HL otra vez: si lleva la flecha
+C 0x28e4 A: solo los bits de 0x3F
+C 0x28e6 guarda A y banderas: hace falta para otra cosa (si lleva la flecha)
+C 0x28e7 guarda BC: hace falta para otra cosa (si lleva la flecha)
+C 0x28e8 si lleva la flecha
+C 0x28eb es cero? (si lleva la flecha)
+C 0x28ec si: separada de el
+C 0x28ee 3?
+C 0x28f0 si: separada de el
+C 0x28f2 0xFF, para si se ve la sombra
+C 0x28f4 guarda si se ve la sombra
+C 0x28f7 BC otra vez, como en 0x28E7
+C 0x28f8 A y banderas otra vez, como en 0x28E6
+C 0x28f9 dibujo, columna y linea nuevos
+C 0x28fc 0, para si se ve la sombra
+C 0x28fe guarda si se ve la sombra
+C 0x2901 cambia al otro juego de registros
+C 0x2903 vuelve a los de antes
+C 0x2905 HL al byte siguiente, que es el que toca
+C 0x2906 lee el byte que toca
+C 0x2907 bit 0 de D?
+C 0x290a guarda la columna de la sombra
+C 0x290d HL al byte siguiente, que es el que toca
+C 0x290e lee el byte que toca
+C 0x2910 guarda la linea de la sombra
+C 0x2913 HL al byte siguiente, que es el que toca
+C 0x2914 lee el byte que toca: el dibujo de la sombra
+C 0x2915 guarda el dibujo de la sombra
+C 0x2918 atras, a 0x28F7
+C 0x291a como va el balon, a cero
+C 0x291e la mancha del suelo
+C 0x2920 el sentido del balon
+C 0x2923 el sentido del balon, con los bits de 1 del reves
+C 0x2925 guarda el sentido del balon
+C 0x2928 el sentido del balon, a D
+C 0x2929 fin de rebota_a_los_lados
+C 0x292a el sentido del balon
+C 0x292d el sentido del balon, con los bits de 2 del reves
+C 0x292f guarda el sentido del balon
+C 0x2932 si el balon esta en la red
+C 0x2935 es cero? (si el balon esta en la red)
+C 0x2936 sale de rebota_a_lo_largo si es cero: si el balon esta en la red
+C 0x2937 si ya ha dado en la red
+C 0x293a lee si ya ha dado en la red
+C 0x293b mira si A es cero
+C 0x293c sale de rebota_a_lo_largo si no es cero
+C 0x293d 1, en si ya ha dado en la red
+C 0x293f 12 pasos
+C 0x2942 guarda por donde va la trayectoria
+C 0x2945 guarda por donde va la trayectoria, byte alto
+C 0x2948 fin de rebota_a_lo_largo
+C 0x2949 guarda A en el otro juego: a la izquierda de la porteria
+C 0x294b a la izquierda de la porteria
+C 0x294d si: corner en la esquina izquierda
+C 0x294f a la derecha
+C 0x2951 no: corner en la derecha
+C 0x2954 entre 0x41 y 0x44, el poste
+C 0x2956 si: vuelve al campo
+C 0x2959 y entre 0x5D y 0x5F, el otro
+C 0x295b no: vuelve al campo
+C 0x295e por encima del larguero no hay gol
+C 0x2961 es cero? (por encima del larguero no hay gol)
+C 0x2962 si: mira quien la toco el ultimo y apunta el tanto
+C 0x2965 0x50?
+C 0x2967 si: corner en la esquina izquierda
+C 0x2969 corner en la derecha
+C 0x296b el 9 del primer equipo
+C 0x296d si juegan dos
+C 0x2970 es cero? (si juegan dos)
+C 0x2971 no: adelante, a 0x2975: el ultimo que la ha tocado
+C 0x2973 con un solo jugador, el 9 del ordenador: por eso el letrero nunca sale para quien juega
+C 0x2975 el ultimo que la ha tocado, aunque sea en su puerta
+C 0x2978 el numero del ultimo que la ha tocado, contra con un solo jugador
+C 0x2979 0, para el letrero GOL DE BUTRAGUE%O
+C 0x297b no: saca el que lo ha encajado
+C 0x297d 0, para el letrero GOL DE BUTRAGUE%O + 1
+C 0x297e el letrero GOL DE BUTRAGUE%O
+C 0x2981 el balon, al centro
+C 0x2985 cambia al otro juego de registros
+C 0x298c vuelve a los de antes: la mitad de arriba
+C 0x298e la mitad de arriba: ha marcado el primer equipo
+C 0x2990 el saque es para el 9 del que encaja
+C 0x2994 guarda HL: hace falta para otra cosa (si ha marcado el primer equipo)
+C 0x2995 si ha marcado el primer equipo
+C 0x299a si: solo una vez
+C 0x299d si ha marcado el segundo equipo
+C 0x29a0 cambia al otro juego de registros: la mitad de abajo: ha marcado el segundo
+C 0x29a1 la mitad de abajo: ha marcado el segundo
+C 0x29a7 vuelve a los de antes: la ficha del 9 del primer equipo
+C 0x29aa la ficha del 9 del primer equipo
+C 0x29ae guarda que equipo ha marcado
+C 0x29b1 1, en si ha marcado el primer equipo
+C 0x29b3 si ha sido gol
+C 0x29b6 lee si ha sido gol
+C 0x29b7 mira si A es cero
+C 0x29b8 1, en si ha sido gol
+C 0x29ba HL otra vez, como en 0x2994
+C 0x29bb sale de apunta_el_gol si no es cero
+C 0x29bc cambia al otro juego de registros
+C 0x29c1 vuelve a los de antes: lo mismo, con el tipo en A
+C 0x29c4 lo mismo, con el tipo en A
+C 0x29c7 fin de apunta_el_gol
+C 0x29c8 la esquina
+C 0x29ca cambia al otro juego de registros
+C 0x29d3 vuelve a los de antes
+C 0x29d4 si la toco el que defiende, corner
+C 0x29d6 la otra esquina
+C 0x29d8 cambia al otro juego de registros
+C 0x29e1 vuelve a los de antes: el fondo de arriba o el de abajo
+C 0x29e4 el fondo de arriba o el de abajo
+C 0x29e8 la ficha del primero que lleva la flecha
+C 0x29ec que equipo la toco el ultimo
+C 0x29ef si: lo mismo en la otra porteria
+C 0x29f1 la ficha del segundo que lleva la flecha
+C 0x29f5 cambia al otro juego de registros
+C 0x29f7 vuelve a los de antes
+C 0x29fa que equipo la toco el ultimo: 1?
+C 0x29fe si: lo mismo, con el tipo en A
+C 0x2a01 saque de puerta: la linea del area chica
+C 0x2a03 bit 7 de E?
+C 0x2a07 si: desde el area chica
+C 0x2a0b la ficha del primer portero
+C 0x2a0f cambia al otro juego de registros: no sirve: el LD de detras lo pisa
+C 0x2a10 no sirve: el LD de detras lo pisa
+C 0x2a18 los rumbos que se dejan: a los lados
+C 0x2a1c vuelve a los de antes
+C 0x2a1f lo mismo, con el tipo en A
+C 0x2a22 que equipo la toco el ultimo: 2?
+C 0x2a26 si: lo mismo, con el tipo en A
+C 0x2a2b la ficha del segundo portero
+C 0x2a2f cambia al otro juego de registros
+C 0x2a3c vuelve a los de antes
+C 0x2a3d bit 7 de E?
+C 0x2a41 si: de tipo 1
+C 0x2a47 lo mismo, con el tipo en A
+C 0x2a4a la ficha del que tiene el balon
+C 0x2a4d HL es cero? (la ficha del que tiene el balon)
+C 0x2a4e cero si los dos bytes de HL lo son
+C 0x2a4f HL pasa a IY
+C 0x2a50 y ya esta en IY
+C 0x2a52 no: adelante, a 0x2A56: el dibujo del jugador
+C 0x2a54 junto a la ficha
+C 0x2a56 el dibujo del jugador
+C 0x2a59 quita el bit 7 del dibujo del jugador
+C 0x2a5b el dibujo del jugador: 0x24?
+C 0x2a5d si: adelante, a 0x2A61: su dibujo
+C 0x2a5f el dibujo del jugador - 0x20
+C 0x2a61 el dibujo del jugador, a L
+C 0x2a62 su dibujo
+C 0x2a65 su dibujo: solo los bits de 0x80
+C 0x2a67 su dibujo, junto con el dibujo del jugador
+C 0x2a68 su dibujo, a L
+C 0x2a69 su dibujo: solo los bits de 0x3F
+C 0x2a6b bit 7 de su dibujo?
+C 0x2a6d columna, linea y dibujo del balon para cada figura
+C 0x2a70 si: adelante, a 0x2A77
+C 0x2a72 su dibujo - 3
+C 0x2a74 lo mismo con las figuras del reves
+C 0x2a77 su dibujo, a B
+C 0x2a78 su dibujo + su dibujo
+C 0x2a79 su dibujo + su dibujo + su dibujo
+C 0x2a7a su dibujo + su dibujo + su dibujo + lo mismo con las figuras del reves
+C 0x2a7b su dibujo + su dibujo + su + lo mismo con las, a L
+C 0x2a7d A + 0, con el acarreo
+C 0x2a80 su columna
+C 0x2a83 su linea
+C 0x2a88 con el lado cambiado si va hacia la izquierda o hacia abajo
+C 0x2a8f A - 2
+C 0x2a92 no: adelante, a 0x2AAB: en un saque la camara va al sitio desde
+C 0x2a94 A + 4
+C 0x2a97 si: adelante, a 0x2AAB: en un saque la camara va al sitio desde
+C 0x2a9a A - 2
+C 0x2a9d no: adelante, a 0x2AAB: en un saque la camara va al sitio desde
+C 0x2a9f A + 4
+C 0x2aa2 si: adelante, a 0x2AAB: en un saque la camara va al sitio desde
+C 0x2aa4 el sentido del balon
+C 0x2aa7 2, para guardarloa en el sentido del balon
+C 0x2aa9 2, comparado, bit a bit, con el sentido del balon
+C 0x2aaa lo guarda en el sentido del balon
+C 0x2aab fin de rebote_con_un_jugador
+C 0x2aae en un saque la camara va al sitio desde el que se saca
+C 0x2ab1 es cero? (en un saque la camara va al sitio desde)
+C 0x2ab2 no: adelante, a 0x2AC0: si la camara corre
+C 0x2ab4 lo que falta para seguir jugando
+C 0x2ab7 es cero? (lo que falta para seguir jugando)
+C 0x2ab8 si: adelante, a 0x2AC0: si la camara corre
+C 0x2aba desde donde se saca
+C 0x2ac0 si la camara corre
+C 0x2ac3 es cero? (si la camara corre)
+C 0x2ac4 si: hasta 0x38
+C 0x2ac8 hacia donde corre la camara
+C 0x2acb la columna de la camara
+C 0x2ace desde donde se saca, byte bajo, a A
+C 0x2acf desde donde se saca, byte bajo: solo los bits de 0xFE
+C 0x2ad1 desde donde se saca, byte bajo: a la derecha: el bit 0 sale al acarreo
+C 0x2ad2 desde donde se saca, byte bajo - 0x0C
+C 0x2ad4 no: adelante, a 0x2AD7
+C 0x2ad6 A a cero, y sin acarreo
+C 0x2ad7 0x38?
+C 0x2ad9 si: adelante, a 0x2ADD
+C 0x2adb 0x38, a comparar con la columna de la camara, byte bajo
+C 0x2add 0x38, contra la columna de la camara, byte bajo
+C 0x2ade si: adelante, a 0x2AE5: la columna de la camara
+C 0x2ae0 la columna de la camara, byte bajo + 1
+C 0x2ae1 no: adelante, a 0x2AE5: la columna de la camara
+C 0x2ae3 la columna de la camara, byte bajo - 1
+C 0x2ae4 la columna de la camara, byte bajo - 1
+C 0x2ae5 la columna de la camara, byte bajo, a A
+C 0x2ae6 guarda la columna de la camara
+C 0x2ae9 desde donde se saca, byte alto, a A
+C 0x2aea desde donde se saca, byte alto: solo los bits de 0xFE
+C 0x2aec desde donde se saca, byte alto: a la derecha: el bit 0 sale al acarreo
+C 0x2aed desde donde se saca, byte alto - 0x0C
+C 0x2aef salta: hasta 0x68
+C 0x2af2 A a cero, y sin acarreo
+C 0x2af3 desde donde se saca, byte alto: 0x68?
+C 0x2af5 si: adelante, a 0x2AF9
+C 0x2af7 0x68, a comparar con la columna de la camara, byte alto
+C 0x2af9 0x68, contra la columna de la camara, byte alto
+C 0x2afc si: adelante, a 0x2B03: si no se sale por arriba del campo
+C 0x2aff no: adelante, a 0x2B03: si no se sale por arriba del campo
+C 0x2b01 A, con el signo cambiado
+C 0x2b03 A + la columna de la camara, byte alto
+C 0x2b04 si no se sale por arriba del campo
+C 0x2b07 A a cero, y sin acarreo
+C 0x2b08 0x68?
+C 0x2b0a si: la linea de la camara
+C 0x2b0c 0x68, para la camara mira la linea B
+C 0x2b0e la camara mira la linea B
+C 0x2b11 fin de camara_puesta
+C 0x2b12 suma el paso si no choca con nadie
+C 0x2b15 guarda BC mientras llama a hacia_donde_mira
+C 0x2b16 uno de cuatro lados, segun el rumbo de antes y el de ahora
+C 0x2b19 x 8: uno de cuatro lados
+C 0x2b1a x 8: uno de cuatro lados
+C 0x2b1b x 8: uno de cuatro lados
+C 0x2b1d el paso del dibujo
+C 0x2b20 es cero? (el paso del dibujo)
+C 0x2b21 si: adelante, a 0x2B32: su jugada
+C 0x2b23 guarda A y banderas: hace falta para otra cosa (su rumbo)
+C 0x2b24 su rumbo
+C 0x2b27 su rumbo: solo los bits de 0x0F
+C 0x2b29 no: adelante, a 0x2B2E: el rumbo de la jugada
+C 0x2b2b hacia donde miraba
+C 0x2b2e guarda el rumbo de la jugada
+C 0x2b31 A y banderas otra vez: su jugada
+C 0x2b33 su jugada
+C 0x2b36 es cero? (su jugada)
+C 0x2b37 si: adelante, a 0x2B41: su rumbo
+C 0x2b39 el rumbo de la jugada
+C 0x2b3c el rumbo de la jugada: solo los bits de 0x0F
+C 0x2b3e guarda su rumbo
+C 0x2b41 su rumbo
+C 0x2b44 es cero? (su rumbo)
+C 0x2b46 si: adelante, a 0x2B4E: su jugada
+C 0x2b49 A: solo los bits de 7
+C 0x2b4b guarda el paso del dibujo
+C 0x2b51 su jugada
+C 0x2b54 es cero? (su jugada)
+C 0x2b56 su clase
+C 0x2b59 los bits altos, abajo: su clase
+C 0x2b5c la jugada y el equipo, por 8
+C 0x2b5d por 8
+C 0x2b5e 32 dibujos por jugada
+C 0x2b60 H a cero, para multiplicar solo L
+C 0x2b63 H a cero, para multiplicar solo L, a B
+C 0x2b64 x 4: 32 dibujos por jugada
+C 0x2b65 x 4: 32 dibujos por jugada
+C 0x2b66 HL + BC
+C 0x2b6a HL + cuatro jugadas de cada equipo
+C 0x2b6b su rumbo
+C 0x2b6e su rumbo: solo los bits de 0x0F
+C 0x2b70 si: adelante, a 0x2B75: si lleva la flecha
+C 0x2b72 guarda hacia donde miraba
+C 0x2b75 si lleva la flecha
+C 0x2b78 es cero? (si lleva la flecha)
+C 0x2b79 si: adelante, a 0x2B8B: su rumbo
+C 0x2b7b es del segundo equipo?
+C 0x2b7f no: adelante, a 0x2B87: la ficha con la segunda flecha
+C 0x2b81 guarda la ficha con la primera flecha
+C 0x2b85 adelante, a 0x2B8B: su rumbo
+C 0x2b87 guarda la ficha con la segunda flecha
+C 0x2b8b su rumbo
+C 0x2b8e su rumbo: solo los bits de 0x1F
+C 0x2b90 no: adelante, a 0x2BAE: el paso del dibujo, a cero
+C 0x2b92 si se espera a que saque
+C 0x2b95 es cero? (si se espera a que saque)
+C 0x2b96 no: adelante, a 0x2BA7: su dibujo
+C 0x2b98 si estan desfilando
+C 0x2b9b es cero? (si estan desfilando)
+C 0x2b9c no: adelante, a 0x2BA7: su dibujo
+C 0x2b9e su clase
+C 0x2ba1 su clase: solo los bits de 0x80
+C 0x2ba3 su clase, con los bits de 0x9D del reves
+C 0x2ba5 adelante, a 0x2BAA
+C 0x2ba7 su dibujo
+C 0x2baa BC otra vez, como en 0x2B15
+C 0x2bab dibujo, columna y linea nuevos
+C 0x2bae lee el byte que toca
+C 0x2baf es 0xFF?
+C 0x2bb1 no: adelante, a 0x2BC9
+C 0x2bb3 el paso del dibujo, a cero
+C 0x2bb7 su jugada, a cero
+C 0x2bbb el rumbo de la jugada
+C 0x2bbe el rumbo de la jugada: solo los bits de 0x0F
+C 0x2bc0 guarda su rumbo
+C 0x2bc3 guarda el rumbo de la jugada
+C 0x2bc6 que dibujo toca
+C 0x2bc9 saca BC, que se guardo antes de llegar aqui
+C 0x2bca dibujo, columna y linea nuevos
+C 0x2bcd la cuenta de las flechas
+C 0x2bd0 la cuenta de las flechas + 1
+C 0x2bd1 bit 1 de la cuenta de las flechas?
+C 0x2bd3 sale de flechas_de_los_que_mandan si es cero
+C 0x2bd4 la ficha con la primera flecha
+C 0x2bda guarda A en el otro juego: encima del jugador que se maneja
+C 0x2bdb encima del jugador que se maneja
+C 0x2bde la ficha con la segunda flecha
+C 0x2be4 recupera el A guardado: encima del jugador que se maneja
+C 0x2be5 encima del jugador que se maneja
+C 0x2be8 fin de flechas_de_los_que_mandan
+C 0x2be9 de que color va
+C 0x2bec es 0xFF? (de que color va)
+C 0x2bee sale de una_flecha si es igual (de que color va)
+C 0x2bef su columna
+C 0x2bf2 su columna + 0xFC
+C 0x2bf4 su columna, a C
+C 0x2bf5 su linea
+C 0x2bf8 es del segundo equipo?
+C 0x2c00 si: solo con el juego en marcha
+C 0x2c06 su linea + B
+C 0x2c08 lo que falta para seguir jugando
+C 0x2c0b es cero? (lo que falta para seguir jugando)
+C 0x2c0d si: la figura A en la columna C y la linea B
+C 0x2c10 fin de pinta_la_flecha
+C 0x2c18 la ficha de la sombra
+C 0x2c1c 27 vueltas
+C 0x2c1e guarda BC mientras llama a pinta_una_figura
+C 0x2c1f sus tarjetas, o si se ve
+C 0x2c22 bit 7 de sus tarjetas, o si se ve?
+C 0x2c24 si: 25 bytes mas alla
+C 0x2c26 su columna
+C 0x2c29 su linea
+C 0x2c2c su linea, a A
+C 0x2c2d su linea + 0xFD
+C 0x2c2f su linea, a B
+C 0x2c30 su columna, a A
+C 0x2c31 su columna + 0xFC
+C 0x2c33 su columna, a C
+C 0x2c34 su clase
+C 0x2c37 su clase: 0x0E?
+C 0x2c39 si: 25 bytes mas alla
+C 0x2c3b es cero? (su clase)
+C 0x2c3c si: con tres sprites, menos junto a las porterias, para que lo tape la red
+C 0x2c3f de que color va
+C 0x2c42 guarda A en el otro juego: su dibujo
+C 0x2c43 su dibujo
+C 0x2c46 guarda IX mientras llama a pinta_una_figura
+C 0x2c48 la figura A en la columna C y la linea B
+C 0x2c4b IX otra vez, como en 0x2C46
+C 0x2c4d 25: para sumarlo
+C 0x2c50 IX, 25 mas: a lo que sigue
+C 0x2c52 BC otra vez: si el balon va por alto
+C 0x2c53 repite desde 0x2C1E, 27 vueltas: sus tarjetas, o si se ve
+C 0x2c55 si el balon va por alto
+C 0x2c58 es cero? (si el balon va por alto)
+C 0x2c59 no: una vuelta de cada dos
+C 0x2c5c si el balon iba por alto al pararse
+C 0x2c5f es cero? (si el balon iba por alto al pararse)
+C 0x2c60 no: una vuelta de cada dos
+C 0x2c63 el tipo de saque
+C 0x2c66 el tipo de saque: 1?
+C 0x2c68 si: una vuelta de cada dos
+C 0x2c6b si juegan dos
+C 0x2c6e es cero? (si juegan dos)
+C 0x2c71 no: cinco trozos de red
+C 0x2c73 en un partido de uno, la red cambia con el color elegido
+C 0x2c76 es cero? (en un partido de uno)
+C 0x2c79 si: cinco trozos de red
+C 0x2c7e la linea del balon
+C 0x2c81 se ve la porteria de arriba
+C 0x2c83 no: los mismos, al otro lado
+C 0x2c8a guarda A y banderas mientras llama a pinta_una_figura
+C 0x2c8b guarda A en el otro juego: la figura A en la columna C y la linea B
+C 0x2c8e la figura A en la columna C y la linea B
+C 0x2c95 A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2c96 guarda A y banderas mientras llama a pinta_una_figura
+C 0x2c97 recupera el A guardado: la figura A en la columna C y la linea B
+C 0x2c9a la figura A en la columna C y la linea B
+C 0x2ca1 A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2ca2 guarda A y banderas mientras llama a pinta_una_figura
+C 0x2ca3 guarda A en el otro juego: la figura A en la columna C y la linea B
+C 0x2ca6 la figura A en la columna C y la linea B
+C 0x2cad A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2cae guarda A y banderas mientras llama a pinta_una_figura
+C 0x2caf recupera el A guardado: la figura A en la columna C y la linea B
+C 0x2cb2 la figura A en la columna C y la linea B
+C 0x2cb9 A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2cba guarda A en el otro juego: la figura A en la columna C y la linea B
+C 0x2cbd la figura A en la columna C y la linea B
+C 0x2cc0 adelante, a 0x2D01: una vuelta de cada dos
+C 0x2cc2 la linea del balon: 0xEE?
+C 0x2cc4 si: adelante, a 0x2D01: una vuelta de cada dos
+C 0x2ccb guarda A y banderas mientras llama a pinta_una_figura
+C 0x2ccc guarda A en el otro juego: la figura A en la columna C y la linea B
+C 0x2ccf la figura A en la columna C y la linea B
+C 0x2cd6 A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2cd7 guarda A y banderas mientras llama a pinta_una_figura
+C 0x2cd8 recupera el A guardado: la figura A en la columna C y la linea B
+C 0x2cdb la figura A en la columna C y la linea B
+C 0x2ce2 A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2ce3 guarda A y banderas mientras llama a pinta_una_figura
+C 0x2ce4 guarda A en el otro juego: la figura A en la columna C y la linea B
+C 0x2ce7 la figura A en la columna C y la linea B
+C 0x2cee A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2cef guarda A y banderas mientras llama a pinta_una_figura
+C 0x2cf0 recupera el A guardado: la figura A en la columna C y la linea B
+C 0x2cf3 la figura A en la columna C y la linea B
+C 0x2cfa A y banderas otra vez: la figura A en la columna C y la linea B
+C 0x2cfb guarda A en el otro juego: la figura A en la columna C y la linea B
+C 0x2cfe la figura A en la columna C y la linea B
+C 0x2d01 una vuelta de cada dos
+C 0x2d04 en el desfile nadie choca
+C 0x2d07 es cero? (en el desfile nadie choca)
+C 0x2d08 sale de choca_con_alguien si no es cero: en el desfile nadie choca
+C 0x2d09 con el juego parado, tampoco
+C 0x2d0c es cero? (con el juego parado, tampoco)
+C 0x2d0d sale de choca_con_alguien si no es cero: con el juego parado, tampoco
+C 0x2d0e su clase
+C 0x2d11 los jueces no chocan con nadie
+C 0x2d13 su clase: 0x0B?
+C 0x2d15 sale de choca_con_alguien si es mayor o igual (los jueces no chocan con nadie)
+C 0x2d16 lo que queda de celebracion
+C 0x2d19 es cero? (lo que queda de celebracion)
+C 0x2d1a sale de choca_con_alguien si no es cero: lo que queda de celebracion
+C 0x2d1b la ficha del primer portero
+C 0x2d1f el acarreo de este otro juego de banderas dira si ha chocado
+C 0x2d20 guarda A en el otro juego
+C 0x2d21 guarda DE: hace falta para otra cosa
+C 0x2d22 cambia al otro juego de registros
+C 0x2d25 vuelve a los de antes
+C 0x2d26 IY pasa a DE
+C 0x2d28 y ya esta en DE
+C 0x2d29 IX pasa a HL
+C 0x2d2b y ya esta en HL
+C 0x2d2e no: adelante, a 0x2D34: su columna
+C 0x2d32 si: los 22
+C 0x2d34 su columna
+C 0x2d37 su columna - 4
+C 0x2d39 su columna, contra C
+C 0x2d3a no: los 22
+C 0x2d3c su columna + 8
+C 0x2d3e su columna, contra C
+C 0x2d3f si: los 22
+C 0x2d41 su linea
+C 0x2d44 su linea - 4
+C 0x2d46 su linea, contra B
+C 0x2d47 no: los 22
+C 0x2d49 su linea + 6
+C 0x2d4b su linea, contra B
+C 0x2d4c si: los 22
+C 0x2d4e guarda la ficha del que la recibio
+C 0x2d52 guarda A en el otro juego
+C 0x2d53 acarreo: choca_con_este dice que no
+C 0x2d54 recupera el A guardado
+C 0x2d55 25: para sumarlo
+C 0x2d58 IY, 25 mas: a lo que sigue
+C 0x2d5a cambia al otro juego de registros: solo derriba quien va por el suelo
+C 0x2d5b 25: para sumarlo, byte alto - 1
+C 0x2d5c vuelve a los de antes: solo derriba quien va por el suelo
+C 0x2d5d solo derriba quien va por el suelo
+C 0x2d5f DE otra vez: su jugada
+C 0x2d60 su jugada
+C 0x2d63 su jugada: 1?
+C 0x2d65 no: las banderas dicen si el sitio estaba ocupado
+C 0x2d68 guarda A en el otro juego: el paso del dibujo
+C 0x2d69 no: las banderas dicen si el sitio estaba ocupado
+C 0x2d6c el paso del dibujo
+C 0x2d6f y solo en el cuarto dibujo de la entrada
+C 0x2d71 no: las banderas dicen si el sitio estaba ocupado
+C 0x2d74 guarda la ficha del que hizo la falta
+C 0x2d78 el caido
+C 0x2d7c su jugada: 3
+C 0x2d80 el paso del dibujo, a cero
+C 0x2d84 cae hacia donde iba el otro
+C 0x2d87 guarda su rumbo
+C 0x2d8a su clase
+C 0x2d8d su clase: solo los bits de 0x0F
+C 0x2d8f su clase: 1?
+C 0x2d91 un portero nunca hace falta
+C 0x2d93 es del segundo equipo?
+C 0x2d97 no: mira de que equipo es el caido
+C 0x2d99 es del segundo equipo?
+C 0x2d9d no: solo se pita si se ve en la pantalla
+C 0x2d9f su jugada: 1
+C 0x2da3 del mismo equipo: no hay falta, pero al suelo va igual
+C 0x2da7 las banderas dicen si el sitio estaba ocupado
+C 0x2daa guarda HL: se saca mas adelante, en otra parte
+C 0x2dab guarda DE: se saca mas adelante, en otra parte
+C 0x2dac guarda BC: se saca mas adelante, en otra parte
+C 0x2dad desde aqui mira si el sitio se ve: lo que cae fuera de la pantalla no se pita
+C 0x2db0 desde aqui mira si el sitio se ve + 8
+C 0x2db2 desde aqui mira si el sitio se ve, a D
+C 0x2db3 la columna de la camara
+C 0x2db6 x 2: la columna de la camara
+C 0x2db7 a la izquierda de lo que se ve
+C 0x2db8 no: saca lo apartado
+C 0x2dbb la columna de la camara + la columna de la camara + 0x40
+C 0x2dbd la columna de la camara + la columna de, contra desde aqui mira si el sitio se ve
+C 0x2dbe si: saca lo apartado
+C 0x2dc0 su linea
+C 0x2dc3 su linea, a D
+C 0x2dc4 la linea de la camara
+C 0x2dc7 x 2: la linea de la camara
+C 0x2dc8 la linea de la camara + la linea de la camara + 0xF8
+C 0x2dca la linea de la camara + la linea de la, contra su linea
+C 0x2dcb no: saca lo apartado
+C 0x2dcd la linea de la camara + la linea de la camara + 0x40
+C 0x2dcf la linea de la camara + la linea de la, contra su linea
+C 0x2dd0 si: saca lo apartado
+C 0x2dd2 hay falta
+C 0x2dd4 guarda si ha habido falta
+C 0x2dd7 la primera, aviso
+C 0x2ddc cambia al otro juego de registros: el rumbo obligado del saque
+C 0x2de1 el rumbo obligado del saque
+C 0x2de5 vuelve a los de antes: lo mismo, con el tipo en A
+C 0x2de6 lo mismo, con el tipo en A
+C 0x2de9 saca lo apartado
+C 0x2deb es del segundo equipo?
+C 0x2def si: solo se pita si se ve en la pantalla
+C 0x2df1 su jugada: 1
+C 0x2df5 el paso del dibujo, a cero
+C 0x2df9 las banderas dicen si el sitio estaba ocupado
+C 0x2dfb guarda HL mientras llama a que_tarjeta_toca y para_el_juego
+C 0x2dfc guarda DE mientras llama a que_tarjeta_toca y para_el_juego
+C 0x2dfd guarda BC mientras llama a que_tarjeta_toca y para_el_juego
+C 0x2dfe lo mismo para el otro equipo
+C 0x2e01 lo mismo para el otro equipo + 8
+C 0x2e03 lo mismo para el otro equipo, a D
+C 0x2e04 la columna de la camara
+C 0x2e07 x 2: la columna de la camara
+C 0x2e08 a la izquierda de lo que se ve
+C 0x2e09 no: saca lo apartado
+C 0x2e0b la columna de la camara + la columna de la camara + 0x40
+C 0x2e0d la columna de la camara + la columna de, contra lo mismo para el otro equipo
+C 0x2e0e si: saca lo apartado
+C 0x2e10 su linea
+C 0x2e13 su linea, a D
+C 0x2e14 la linea de la camara
+C 0x2e17 x 2: la linea de la camara
+C 0x2e18 la linea de la camara + la linea de la camara + 0xF8
+C 0x2e1a la linea de la camara + la linea de la, contra su linea
+C 0x2e1b no: saca lo apartado
+C 0x2e1d la linea de la camara + la linea de la camara + 0x40
+C 0x2e1f la linea de la camara + la linea de la, contra su linea
+C 0x2e20 si: saca lo apartado
+C 0x2e22 1, para si ha habido falta
+C 0x2e24 guarda si ha habido falta
+C 0x2e29 la primera, aviso
+C 0x2e2c cambia al otro juego de registros
+C 0x2e35 vuelve a los de antes: lo mismo, con el tipo en A
+C 0x2e36 lo mismo, con el tipo en A
+C 0x2e39 BC otra vez, como en 0x2DFD
+C 0x2e3a DE otra vez, como en 0x2DFC
+C 0x2e3b HL otra vez, como en 0x2DFB
+C 0x2e3c guarda A en el otro juego
+C 0x2e3d A a cero, y sin acarreo
+C 0x2e3e guarda A en el otro juego
+C 0x2e3f fin de choque_mirado
+C 0x2e40 las faltas que lleva
+C 0x2e41 sus tarjetas, o si se ve
+C 0x2e44 sus tarjetas, o si se ve: 1?
+C 0x2e46 si: aviso
+C 0x2e48 si: amarilla
+C 0x2e4a la tercera: roja, y no vuelve a salir
+C 0x2e4e lo que llevara el que la hace
+C 0x2e50 solo aviso: el arbitro levanta el brazo
+C 0x2e54 lo que llevara el que la hace
+C 0x2e56 amarilla
+C 0x2e58 2, para la tarjeta que le toca
+C 0x2e5a guarda la tarjeta que le toca
+C 0x2e5d cambia al otro juego de registros
+C 0x2e5e fin de apunta_la_tarjeta
+C 0x2e5f 0xFF, para si se ve el arbitro
+C 0x2e61 guarda si se ve el arbitro
+C 0x2e64 guarda si se ve un linea
+C 0x2e67 guarda si se ve el otro linea
+C 0x2e6a la formacion de juego
+C 0x2e6d las 26 posiciones de HL
+C 0x2e70 la formacion de juego
+C 0x2e73 las zonas de los 22
+C 0x2e76 el rectangulo de HL y el sitio de la pila
+C 0x2e7c guarda la columna de la camara
+C 0x2e82 guarda por donde va la trayectoria
+C 0x2e85 A a cero, para como va el balon
+C 0x2e86 guarda como va el balon
+C 0x2e89 guarda que equipo tiene el balon
+C 0x2e8c las 26 fichas, cada una con la rutina de su clase
+C 0x2e93 guarda la columna del balon
+C 0x2e96 el trozo de campo que se ve, en la copia de la pantalla
+C 0x2e99 las 27 fichas y, si se ven, las porterias
+C 0x2e9c pide a la interrupcion que mande la escena y espera a que lo haga
+C 0x2e9f sin interrupciones mientras: las nueve filas
+C 0x2ea0 las nueve filas
+C 0x2ea3 vuelven las interrupciones, y con ellas la musica
+C 0x2ea4 no: A jugar
+C 0x2ea7 la linea de la camara
+C 0x2eaa la linea de la camara: 0x40?
+C 0x2eac no: la camara, hasta la mitad del campo
+C 0x2eb1 la formacion en fila
+C 0x2eb4 el rectangulo de HL y el sitio de la pila
+C 0x2eb7 50 vueltas
+C 0x2eb9 guarda BC mientras llama a van_andando_a_su_sitio y mueve_a_todos
+C 0x2ebd todos, paso a paso, al que les toca
+C 0x2ec0 las 26 fichas, cada una con la rutina de su clase
+C 0x2ec3 el trozo de campo que se ve, en la copia de la pantalla
+C 0x2ec6 las 27 fichas y, si se ven, las porterias
+C 0x2ec9 pide a la interrupcion que mande la escena y espera a que lo haga
+C 0x2ecc sin interrupciones mientras: las nueve filas
+C 0x2ecd las nueve filas
+C 0x2ed0 vuelven las interrupciones, y con ellas la musica
+C 0x2ed1 BC otra vez, como en 0x2EB9
+C 0x2ed2 no: A jugar
+C 0x2ed5 repite desde 0x2EB9, 50 vueltas: todos, paso a paso, al que les toca
+C 0x2edd la ficha de la sombra
+C 0x2ee1 cambia al otro juego de registros
+C 0x2eec vuelve a los de antes: para el juego
+C 0x2eed para el juego
+C 0x2ef0 la ficha de la sombra
+C 0x2ef3 guarda la ficha del que la recibio
+C 0x2ef6 guarda la ficha del que hizo la falta
+C 0x2ef9 las zonas de los 22
+C 0x2efc 32 vueltas
+C 0x2efe guarda BC mientras llama a reparte_zonas_y_sitios y van_andando_a_su_sitio
+C 0x2eff la formacion en fila
+C 0x2f02 el rectangulo de HL y el sitio de la pila
+C 0x2f05 la ficha del 9 del primer equipo
+C 0x2f09 la columna de su sitio: 0x4C
+C 0x2f0d la linea de su sitio: 0x80
+C 0x2f11 la ficha del 9 del segundo equipo
+C 0x2f15 la columna de su sitio: 0x55
+C 0x2f19 la linea de su sitio: 0x80
+C 0x2f20 todos, paso a paso, al que les toca
+C 0x2f23 arbitro o linea, mientras dura la espera
+C 0x2f26 las 26 fichas, cada una con la rutina de su clase
+C 0x2f29 el trozo de campo que se ve, en la copia de la pantalla
+C 0x2f2c las 27 fichas y, si se ven, las porterias
+C 0x2f2f pide a la interrupcion que mande la escena y espera a que lo haga
+C 0x2f32 lo que falta para seguir jugando
+C 0x2f35 lo que falta para seguir jugando - 1
+C 0x2f36 lee lo que falta para seguir jugando
+C 0x2f37 lo que falta para seguir jugando - 1
+C 0x2f38 no: adelante, a 0x2F3B: las nueve filas
+C 0x2f3a lo guarda en lo que falta para seguir jugando
+C 0x2f3b sin interrupciones mientras: las nueve filas
+C 0x2f3c las nueve filas
+C 0x2f3f vuelven las interrupciones, y con ellas la musica
+C 0x2f40 BC otra vez: el publico, voz B
+C 0x2f41 no: A jugar
+C 0x2f43 repite desde 0x2EFE, 32 vueltas: la formacion en fila
+C 0x2f47 el publico, voz B
+C 0x2f4a borra la ficha de la voz A y le apunta la partitura DE
+C 0x2f4e el publico, voz C
+C 0x2f51 borra la ficha de la voz A y le apunta la partitura DE
+C 0x2f54 5, para un codigo que nadie lee
+C 0x2f56 guarda un codigo que nadie lee
+C 0x2f59 la formacion del centro
+C 0x2f5c el rectangulo de HL y el sitio de la pila
+C 0x2f62 guarda el sitio del 9 del primer equipo
+C 0x2f65 40 vueltas
+C 0x2f67 guarda BC mientras llama a van_andando_a_su_sitio y mueve_a_todos
+C 0x2f6b todos, paso a paso, al que les toca
+C 0x2f6e las 26 fichas, cada una con la rutina de su clase
+C 0x2f71 el trozo de campo que se ve, en la copia de la pantalla
+C 0x2f74 las 27 fichas y, si se ven, las porterias
+C 0x2f77 pide a la interrupcion que mande la escena y espera a que lo haga
+C 0x2f7a sin interrupciones mientras: las nueve filas
+C 0x2f7b las nueve filas
+C 0x2f7e vuelven las interrupciones, y con ellas la musica
+C 0x2f7f BC otra vez: lo que falta para seguir jugando
+C 0x2f80 no: A jugar
+C 0x2f82 repite desde 0x2F67, 40 vueltas: todos, paso a paso, al que les toca
+C 0x2f84 A a cero, para lo que falta para seguir jugando
+C 0x2f85 guarda lo que falta para seguir jugando
+C 0x2f88 guarda si estan desfilando
+C 0x2f8b fin de fin_del_desfile
+C 0x2f8c A a cero, para como va el balon
+C 0x2f8d guarda como va el balon
+C 0x2f90 guarda los dibujos de los que llegan
+C 0x2f94 1, para si estan desfilando
+C 0x2f96 guarda si estan desfilando
+C 0x2f99 la ficha del primer portero
+C 0x2f9d 22 vueltas
+C 0x2fa2 guarda BC: hace falta para otra cosa (la columna de su sitio)
+C 0x2fa6 la columna de su sitio
+C 0x2fa9 la linea de su sitio
+C 0x2fac quita el bit 0 de la linea de su sitio
+C 0x2fae quita el bit 0 de la columna de su sitio
+C 0x2fb0 su columna
+C 0x2fb3 quita el bit 0 de su columna
+C 0x2fb5 su columna, contra la columna de su sitio
+C 0x2fb6 si: arriba o abajo
+C 0x2fba si: arriba o abajo
+C 0x2fbe su linea
+C 0x2fc1 quita el bit 0 de su linea
+C 0x2fc3 su linea, contra la linea de su sitio
+C 0x2fc4 si: mira al frente
+C 0x2fc8 si: mira al frente
+C 0x2fcc BC es cero?
+C 0x2fcd cero si los dos bytes de BC lo son
+C 0x2fce guarda su rumbo
+C 0x2fd1 mira si A es cero
+C 0x2fd2 no: adelante, a 0x2FEF
+C 0x2fd4 los dibujos de los que llegan
+C 0x2fd7 su clase
+C 0x2fda quita el bit 7 de su clase
+C 0x2fdc su clase: 1?
+C 0x2fde no: adelante, a 0x2FE4: es del segundo equipo
+C 0x2fe4 es del segundo equipo?
+C 0x2fe9 no: adelante, a 0x2FEC: su dibujo
+C 0x2fec guarda su dibujo
+C 0x2fef IX + DE
+C 0x2ff1 BC otra vez, como en 0x2FA2
+C 0x2ff2 repite desde 0x2FA2, 22 vueltas: la columna de su sitio
+C 0x2ff4 fin de ha_llegado
+C 0x2ff8 la ficha del primer portero
+C 0x2ffc cambia al otro juego de registros: su columna
+C 0x2fff vuelve a los de antes: su columna
+C 0x3000 su columna
+C 0x3003 su columna - 6
+C 0x3005 su columna, contra C
+C 0x3006 no: adelante, a 0x3020
+C 0x3008 su columna + 0x0C
+C 0x300a su columna, contra C
+C 0x300b si: adelante, a 0x3020
+C 0x300d su linea
+C 0x3010 su linea - 7
+C 0x3012 su linea, contra B
+C 0x3013 no: adelante, a 0x3020
+C 0x3015 su linea + 0x0E
+C 0x3017 su linea, contra B
+C 0x3018 si: adelante, a 0x3020
+C 0x301b A - 6
+C 0x301d guarda su columna
+C 0x3020 25: para sumarlo
+C 0x3023 IY, 25 mas: a lo que sigue
+C 0x3025 cambia al otro juego de registros
+C 0x3026 25: para sumarlo, byte alto - 1
+C 0x3027 vuelve a los de antes
+C 0x3028 no: seis columnas a la izquierda del balon
+C 0x302a fin de aparta_a_uno
+C 0x302b la ficha del primero que lleva la flecha
+C 0x302f su clase
+C 0x3032 su rumbo, a cero
+C 0x3036 si lleva la flecha, a cero
+C 0x303a la ficha del segundo que lleva la flecha
+C 0x303e su clase
+C 0x3041 su rumbo, a cero
+C 0x3045 si lleva la flecha, a cero
+C 0x3049 guarda BC: hace falta para otra cosa (que equipo tiene el balon)
+C 0x304a cambia al otro juego de registros: que equipo tiene el balon
+C 0x304b BC otra vez: que equipo tiene el balon
+C 0x304c que equipo tiene el balon
+C 0x304f es cero? (que equipo tiene el balon)
+C 0x3050 no: con el balon ajeno dentro, solo cuenta el portero
+C 0x3054 cambia al otro juego de registros
+C 0x3055 2?
+C 0x3057 no: todos
+C 0x3059 vuelve a los de antes: con el balon del otro en el area
+C 0x305b cambia al otro juego de registros: con el balon del otro en el area
+C 0x305c con el balon del otro en el area, la flecha pasa al portero
+C 0x305f con el balon del otro en el area: 0x2C?
+C 0x3061 si: todos
+C 0x3063 con el balon del otro en el area: 0x78?
+C 0x3065 no: todos
+C 0x3067 su linea
+C 0x306a su linea: 0xD8?
+C 0x306c si: todos
+C 0x306e su linea: 0xEB?
+C 0x3070 no: todos
+C 0x3074 del primer equipo
+C 0x3076 0x0B, para el numero del que tiene el balon
+C 0x3078 guarda A en el otro juego: el numero del que tiene el balon
+C 0x3079 cambia al otro juego de registros: el numero del que tiene el balon
+C 0x307b guarda el numero del que tiene el balon
+C 0x307e es 0xFF?
+C 0x3080 si: adelante, a 0x3085: la ficha del primer portero
+C 0x3082 guarda el numero del ultimo que la ha tocado
+C 0x3085 vuelve a los de antes: la ficha del primer portero
+C 0x3086 recupera el A guardado: la ficha del primer portero
+C 0x3087 la ficha del primer portero
+C 0x308b la ficha del primer portero
+C 0x3092 guarda A y banderas: se saca mas adelante, en otra parte
+C 0x3093 la columna del balon
+C 0x3097 su linea
+C 0x309a su linea - la columna del balon, byte alto
+C 0x309b no: adelante, a 0x309F: su columna
+C 0x309d su linea - la columna del balon, con el signo cambiado
+C 0x309f su linea - la columna del balon, a B
+C 0x30a0 su columna
+C 0x30a3 su columna - la columna del balon, byte bajo
+C 0x30a4 no: adelante, a 0x30A8
+C 0x30a6 su columna - la columna del balon, con el signo cambiado
+C 0x30a8 su columna - la columna del balon, a C
+C 0x30a9 su columna - la columna del balon + su linea - la columna del balon
+C 0x30aa su columna - la columna del + su linea - la, a E
+C 0x30af guarda HL: hace falta para otra cosa
+C 0x30b0 HL - DE
+C 0x30b2 HL otra vez, como en 0x30AF
+C 0x30b3 si: se le quita la flecha
+C 0x30b5 HL pasa a DE, y al reves
+C 0x30b6 IX pasa a IY
+C 0x30b8 y ya esta en IY
+C 0x30ba otra ficha
+C 0x30bc si lleva la flecha, a cero
+C 0x30c0 25: para sumarlo
+C 0x30c3 IX, 25 mas: a lo que sigue
+C 0x30c5 saca A y banderas, que se guardo antes de llegar aqui
+C 0x30c7 no: columnas y lineas, sumadas
+C 0x30c9 guarda IY: se saca mas adelante, en otra parte
+C 0x30cb guarda HL: se saca mas adelante, en otra parte
+C 0x30cc IY pasa a IX
+C 0x30ce y ya esta en IX
+C 0x30d0 que equipo tiene el balon
+C 0x30d3 que equipo tiene el balon: 1?
+C 0x30d5 no: adelante, a 0x30F1: la ficha del segundo portero
+C 0x30d7 su columna
+C 0x30da su columna: 0x2C?
+C 0x30dc si: adelante, a 0x30F1: la ficha del segundo portero
+C 0x30de su columna: 0x78?
+C 0x30e0 no: adelante, a 0x30F1: la ficha del segundo portero
+C 0x30e2 su linea
+C 0x30e5 su linea: 0x15?
+C 0x30e7 si: adelante, a 0x30F1: la ficha del segundo portero
+C 0x30e9 su linea: 0x28?
+C 0x30eb no: adelante, a 0x30F1: la ficha del segundo portero
+C 0x30ef lo mismo con el otro equipo
+C 0x30f1 0x0B menos 25: para sumarlo, byte alto
+C 0x30f3 la ficha del segundo portero
+C 0x30f7 la ficha del segundo portero
+C 0x30fe guarda A y banderas: se saca mas adelante, en otra parte
+C 0x30ff la columna del balon
+C 0x3103 su linea
+C 0x3106 su linea - la columna del balon, byte alto
+C 0x3107 no: adelante, a 0x310B: su columna
+C 0x3109 su linea - la columna del balon, con el signo cambiado
+C 0x310b su linea - la columna del balon, a B
+C 0x310c su columna
+C 0x310f su columna - la columna del balon, byte bajo
+C 0x3110 no: adelante, a 0x3114
+C 0x3112 su columna - la columna del balon, con el signo cambiado
+C 0x3114 su columna - la columna del balon, a C
+C 0x3115 su columna - la columna del balon + su linea - la columna del balon
+C 0x3116 su columna - la columna del + su linea - la, a E
+C 0x311b guarda HL: hace falta para otra cosa
+C 0x311c HL - DE
+C 0x311e HL otra vez, como en 0x311B
+C 0x311f si: se le quita la flecha
+C 0x3121 HL pasa a DE, y al reves
+C 0x3122 IX pasa a IY
+C 0x3124 y ya esta en IY
+C 0x3126 otra ficha
+C 0x3128 si lleva la flecha, a cero
+C 0x312c 25: para sumarlo
+C 0x312f IX, 25 mas: a lo que sigue
+C 0x3131 saca A y banderas, que se guardo antes de llegar aqui
+C 0x3133 no: columnas y lineas, sumadas
+C 0x3135 saca DE, que se guardo antes de llegar aqui
+C 0x3136 saca IX, que se guardo antes de llegar aqui
+C 0x3138 su jugada
+C 0x313b su jugada: 3?
+C 0x313d no: adelante, a 0x3143: que equipo tiene el balon
+C 0x3141 compara las dos distancias
+C 0x3143 su jugada: 2?
+C 0x3145 1, para que equipo tiene el balon
+C 0x3147 guarda que equipo tiene el balon
+C 0x314a si: compara las dos distancias
+C 0x314c A a cero, para como va el balon
+C 0x314d guarda como va el balon
+C 0x3154 guarda HL: hace falta para otra cosa
+C 0x3155 guarda DE: hace falta para otra cosa
+C 0x3156 quita el acarreo antes de restar
+C 0x3157 HL - DE
+C 0x3159 cambia al otro juego de registros
+C 0x315a DE otra vez, como en 0x3155
+C 0x315b HL otra vez, como en 0x3154
+C 0x315c vuelve a los de antes
+C 0x315d IX pasa a DE
+C 0x315f y ya esta en DE
+C 0x3160 si: mas cerca el otro
+C 0x3162 no: A menos de nueve y por el suelo
+C 0x3165 su jugada
+C 0x3168 su jugada: 3?
+C 0x316a no: adelante, a 0x3170: como va el balon
+C 0x316e adelante, a 0x3177: como va el balon
+C 0x3170 su jugada: 2?
+C 0x3172 2, para como va el balon
+C 0x3174 si: adelante, a 0x3177: como va el balon
+C 0x3176 A a cero, para como va el balon
+C 0x3177 guarda como va el balon
+C 0x317a cambia al otro juego de registros
+C 0x317b HL pasa a DE: como va el balon
+C 0x317c vuelve a los de antes: que equipo tiene el balon
+C 0x3181 guarda HL: hace falta para otra cosa (que equipo tiene el balon)
+C 0x3182 que equipo tiene el balon
+C 0x3185 A, contra que equipo tiene el balon
+C 0x3186 si: adelante, a 0x318E: como va el balon
+C 0x3188 A a cero, para la cuenta para volver a mirar el mapa
+C 0x3189 guarda la cuenta para volver a mirar el mapa
+C 0x318c 2, para guardarloa en que equipo tiene el balon
+C 0x318e lo guarda en que equipo tiene el balon
+C 0x318f HL otra vez: como va el balon
+C 0x3190 IY pasa a DE
+C 0x3192 y ya esta en DE
+C 0x3193 como va el balon
+C 0x3196 como va el balon: 3?
+C 0x3198 si: lejos de todos o por el aire
+C 0x319a si el balon va por alto
+C 0x319d es cero? (si el balon va por alto)
+C 0x319e no: lejos de todos o por el aire
+C 0x31a0 lo que queda de celebracion
+C 0x31a3 es cero? (lo que queda de celebracion)
+C 0x31a4 no: lejos de todos o por el aire
+C 0x31a6 cambia al otro juego de registros: nueve puntos, sumando lados
+C 0x31a8 vuelve a los de antes: nueve puntos, sumando lados
+C 0x31a9 nueve puntos, sumando lados
+C 0x31ab si: adelante, a 0x31BC: que equipo tiene el balon
+C 0x31ad A a cero, para como va el balon
+C 0x31ae guarda como va el balon
+C 0x31b4 A a cero, para que equipo tiene el balon
+C 0x31b7 guarda que equipo tiene el balon
+C 0x31ba el que lleva el balon y el que va a por el
+C 0x31bc que equipo tiene el balon
+C 0x31bf guarda que equipo la toco el ultimo
+C 0x31c2 guarda si lleva la flecha
+C 0x31c5 guarda si lleva la flecha
+C 0x31c8 guarda la ficha del que tiene el balon
+C 0x31cc guarda la ficha del primero que lleva la flecha
+C 0x31d0 guarda la ficha del segundo que lleva la flecha
+C 0x31d4 por donde va su carrera, byte alto, a cero
+C 0x31d8 por donde va su carrera, byte alto, a cero
+C 0x31dc fin de apunta_a_los_dos
+C 0x31dd la ficha del primer portero
+C 0x31e3 guarda BC: se saca mas adelante, en otra parte
+C 0x31e4 sus tarjetas, o si se ve
+C 0x31e7 es 0xFF? (sus tarjetas, o si se ve)
+C 0x31e9 si: adelante, a 0x3332
+C 0x31ef que equipo saca
+C 0x31f2 es cero? (que equipo saca)
+C 0x31f3 si: adelante, a 0x31F9: si lleva la flecha
+C 0x31f5 2?
+C 0x31f7 si: cada jugador tiene un rectangulo
+C 0x31f9 si lleva la flecha
+C 0x31fc es cero? (si lleva la flecha)
+C 0x31fd no: lo que diga el mando
+C 0x3200 el rectangulo de su puesto
+C 0x3205 su columna
+C 0x3208 el tope izquierdo de su zona
+C 0x320b no: adelante, a 0x3211: el tope derecho de su zona
+C 0x320f adelante, a 0x322F: su linea
+C 0x3213 el tope derecho de su zona
+C 0x3216 no: adelante, a 0x322F: su linea
+C 0x321a la columna de su sitio
+C 0x321d quita el bit 0 de la columna de su sitio
+C 0x321f su columna
+C 0x3222 quita el bit 0 de su columna
+C 0x3224 la columna de su sitio, contra su columna
+C 0x3227 si: adelante, a 0x322F: su linea
+C 0x322b no: adelante, a 0x322F: su linea
+C 0x322f su linea
+C 0x3232 el tope de arriba de su zona
+C 0x3235 no: adelante, a 0x323B: el tope de abajo de su zona
+C 0x3239 si esta dentro, una carrera al azar
+C 0x323b el tope de abajo de su zona
+C 0x3240 no: si esta dentro, una carrera al azar
+C 0x3243 la linea de su sitio
+C 0x3246 quita el bit 0 de la linea de su sitio
+C 0x3248 su linea
+C 0x324b quita el bit 0 de su linea
+C 0x324d la linea de su sitio, contra su linea
+C 0x3250 si: si esta dentro, una carrera al azar
+C 0x3254 no: si esta dentro, una carrera al azar
+C 0x3259 2?
+C 0x325b si: segun a que lado quede el balon
+C 0x325f guarda su rumbo
+C 0x3262 el rumbo siguiente de la lista
+C 0x3265 mientras se espera un saque nadie corre
+C 0x3268 es cero? (mientras se espera un saque nadie corre)
+C 0x3269 no: el rumbo siguiente de la lista
+C 0x326b la linea del balon
+C 0x326e la linea del balon: solo los bits de 0xFC
+C 0x3270 el tope de arriba de su zona
+C 0x3273 si: el rumbo siguiente de la lista
+C 0x3275 el tope de abajo de su zona
+C 0x3278 no: el rumbo siguiente de la lista
+C 0x327a la linea del balon - 8
+C 0x327c quita el bit 0 de la linea del balon
+C 0x327e su linea
+C 0x3281 quita el bit 0 de su linea
+C 0x3283 la linea del balon - su linea
+C 0x3287 no: adelante, a 0x328E
+C 0x3289 la linea del balon - su linea, con el signo cambiado
+C 0x328b cuatro tablas de cuatro
+C 0x328e la linea del balon - su linea: 3?
+C 0x3290 no: adelante, a 0x3297
+C 0x3295 una de cuatro
+C 0x3297 la linea del balon - su linea: 8?
+C 0x3299 no: adelante, a 0x32A0: por donde va su carrera, byte alto
+C 0x329e una de cuatro
+C 0x32a0 por donde va su carrera, byte alto
+C 0x32a3 es cero? (por donde va su carrera, byte alto)
+C 0x32a4 no: el rumbo siguiente de la lista
+C 0x32a6 una de las cuatro, con el registro R
+C 0x32a8 un numero al azar: solo los bits de 3
+C 0x32aa un numero al azar + un numero al azar
+C 0x32ab un numero al azar + un numero al azar + L
+C 0x32ae A + 0, con el acarreo
+C 0x32b1 lee el byte que toca: por donde va su carrera
+C 0x32b2 guarda por donde va su carrera
+C 0x32b5 HL al byte siguiente, que es el que toca
+C 0x32b6 lee el byte que toca: por donde va su carrera, byte alto
+C 0x32b7 guarda por donde va su carrera, byte alto
+C 0x32ba por donde va su carrera, byte alto
+C 0x32bd es cero? (por donde va su carrera, byte alto)
+C 0x32be si: Y el portero, de su area
+C 0x32c1 por donde va su carrera
+C 0x32c5 HL al byte siguiente, que es el que toca
+C 0x32c6 lee el byte que toca
+C 0x32c7 es 0xFF?
+C 0x32c9 no: adelante, a 0x32CD
+C 0x32ce A: solo los bits de 3
+C 0x32d2 A: solo los bits de 0x0C
+C 0x32d5 guarda por donde va su carrera
+C 0x32d8 guarda por donde va su carrera, byte alto
+C 0x32db lo que falta para seguir jugando
+C 0x32de es cero? (lo que falta para seguir jugando)
+C 0x32df no: A la ficha
+C 0x32e1 si se espera a que saque
+C 0x32e4 es cero? (si se espera a que saque)
+C 0x32e5 no: A la ficha
+C 0x32e7 los topes del campo: arriba, abajo, izquierda y derecha
+C 0x32ef su clase
+C 0x32f2 su clase: 1?
+C 0x32f4 no: adelante, a 0x3305: su linea
+C 0x32f6 su jugada
+C 0x32f9 su jugada: 1?
+C 0x32fb si: A la ficha
+C 0x3305 su linea
+C 0x3308 su linea, contra D
+C 0x3309 no: adelante, a 0x3311: su linea
+C 0x330c guarda su linea
+C 0x330f quita el bit 3 de B
+C 0x3311 su linea, contra E
+C 0x3312 si: adelante, a 0x3319: su columna
+C 0x3314 guarda su linea
+C 0x3317 quita el bit 2 de B
+C 0x3319 su columna
+C 0x331c su columna, contra H
+C 0x331d no: adelante, a 0x3325: su columna
+C 0x3320 guarda su columna
+C 0x3323 quita el bit 1 de C
+C 0x3325 su columna, contra L
+C 0x3326 si: A la ficha
+C 0x3328 guarda su columna
+C 0x332b quita el bit 0 de C
+C 0x332d BC es cero?
+C 0x332e cero si los dos bytes de BC lo son
+C 0x332f guarda su rumbo
+C 0x3332 25: para sumarlo
+C 0x3335 IX, 25 mas: a lo que sigue
+C 0x3337 saca BC, que se guardo antes de llegar aqui
+C 0x3339 no: dentro de su zona
+C 0x333c fin de pon_el_rumbo
+C 0x333d el primer mando de la vuelta pasada
+C 0x3340 el primer mando de la vuelta pasada: solo los bits de 0x10
+C 0x3342 el primer mando
+C 0x3345 si: adelante, a 0x3349: lo que falta para seguir jugando
+C 0x3347 el primer mando: solo los bits de 0x0F
+C 0x3349 el primer mando, a D
+C 0x334a lo que falta para seguir jugando
+C 0x334d es cero? (lo que falta para seguir jugando)
+C 0x334e si: chute, saque o entrada
+C 0x3350 su clase
+C 0x3353 su clase: 1?
+C 0x3355 no: chute, saque o entrada
+C 0x3359 el primer mando, a A
+C 0x335a bit 4 del primer mando?
+C 0x335c con el balon chuta
+C 0x3361 A: solo los bits de 3
+C 0x3365 A: solo los bits de 0x1C
+C 0x3368 Y el portero, de su area
+C 0x336b guarda A en el otro juego: si se espera a que saque
+C 0x336c si se espera a que saque
+C 0x336f es cero? (si se espera a que saque)
+C 0x3370 no: segun lleve el balon
+C 0x3372 su clase
+C 0x3375 quita el bit 7 de su clase
+C 0x3377 fuera del area, el portero no se tira
+C 0x3379 no: segun lleve el balon
+C 0x337b su columna
+C 0x337e su columna: 0x38?
+C 0x3380 si: sin disparo
+C 0x3382 su columna: 0x68?
+C 0x3384 no: sin disparo
+C 0x3386 la ficha del balon
+C 0x338a su clase
+C 0x338d su clase: solo los bits de 0x80
+C 0x338f su clase: gira a la izquierda
+C 0x3390 su clase + 1
+C 0x3391 como va el balon
+C 0x3394 si: O saca, si estaba parado
+C 0x3396 guarda A en el otro juego: sin el balon, al suelo
+C 0x3397 A: solo los bits de 0x0F
+C 0x3399 sale de chuta_o_se_tira si es cero
+C 0x339a sin el balon, al suelo
+C 0x339e el paso del dibujo, a cero
+C 0x33a2 fin de chuta_o_se_tira
+C 0x33a3 guarda A en el otro juego
+C 0x33a4 A: solo los bits de 0x0F
+C 0x33a6 fin de solo_el_rumbo
+C 0x33a7 lo que falta para seguir jugando
+C 0x33aa es cero? (lo que falta para seguir jugando)
+C 0x33ab sale de chuta_de_verdad si no es cero: lo que falta para seguir jugando
+C 0x33ac si se espera a que saque
+C 0x33af es cero? (si se espera a que saque)
+C 0x33b0 si: sonido y dibujo
+C 0x33b5 en el saque de centro, espera a que llegue la camara
+C 0x33b7 no: adelante, a 0x33BF: la jugada del que saca
+C 0x33b9 la linea de la camara
+C 0x33bc la linea de la camara: 0x34?
+C 0x33be sale de chuta_de_verdad si no es igual (la linea de la camara)
+C 0x33bf la jugada del que saca
+C 0x33c2 guarda su jugada
+C 0x33c5 los rumbos que se dejan al que saca
+C 0x33c8 los rumbos que se dejan al que saca, solo lo comun con D
+C 0x33c9 los rumbos que se dejan al que saca, a D
+C 0x33ca el rumbo obligado del saque
+C 0x33cd el rumbo obligado del saque, junto con los rumbos que se dejan al que saca
+C 0x33ce el rumbo obligado del saque, a D
+C 0x33cf guarda el rumbo de la jugada
+C 0x33d2 A a cero, para si se espera a que saque
+C 0x33d3 guarda si se espera a que saque
+C 0x33d6 guarda que equipo saca
+C 0x33d9 guarda el dibujo del que saca
+C 0x33dc guarda si la camara corre
+C 0x33df 2, para las vueltas en que no se miran las bandas
+C 0x33e1 guarda las vueltas en que no se miran las bandas
+C 0x33e4 su jugada
+C 0x33e7 su jugada: 2?
+C 0x33e9 no: recta, de lado o en diagonal
+C 0x33eb su jugada: 2
+C 0x33ef guarda DE: hace falta para otra cosa (el sonido del chute, dos voces)
+C 0x33f0 el sonido del chute, dos voces
+C 0x33f2 el golpe al balon, voz B
+C 0x33f5 borra la ficha de la voz A y le apunta la partitura DE
+C 0x33f9 el golpe al balon, voz C
+C 0x33fc borra la ficha de la voz A y le apunta la partitura DE
+C 0x33ff DE otra vez: un codigo que nadie lee
+C 0x3400 0, para un codigo que nadie lee
+C 0x3402 guarda un codigo que nadie lee
+C 0x3405 el paso del dibujo, a cero
+C 0x3409 como va el balon
+C 0x340c como va el balon: 1?
+C 0x340e el rumbo obligado del saque, a A
+C 0x340f el rumbo obligado del saque: solo los bits de 3
+C 0x3411 un chute hacia arriba o abajo lleva la sombra debajo; los demas, separada
+C 0x3413 si: suelto desde ahora
+C 0x3415 0, para el balon ya no va en el pie
+C 0x3417 el balon ya no va en el pie
+C 0x341a que trayectoria toca
+C 0x341d el rumbo obligado del saque, a A
+C 0x341e el rumbo obligado del saque: solo los bits de 0x0F
+C 0x3420 no: por el rumbo
+C 0x3422 sin rumbo en el mando, chuta hacia donde iba
+C 0x3425 sin rumbo en el mando, chuta hacia donde iba: solo los bits de 0x0F
+C 0x3427 el rumbo obligado del saque + que trayectoria toca, byte bajo
+C 0x3428 el rumbo obligado del saque + que trayectoria toca, a L
+C 0x342a A + 0, con el acarreo
+C 0x342d lee el byte que toca
+C 0x342f por tres: cada chute son tres bytes
+C 0x3431 espejos y direccion, para nueve chutes
+C 0x3434 A + espejos y direccion
+C 0x3437 A + 0, con el acarreo
+C 0x343a los espejos: a la izquierda y hacia abajo
+C 0x343b guarda el sentido del balon
+C 0x343e HL al byte siguiente: por donde empieza la trayectoria
+C 0x343f por donde empieza la trayectoria: la fuerza no cambia nunca
+C 0x3440 guarda por donde va la trayectoria
+C 0x3443 HL al byte siguiente, que es el que toca
+C 0x3444 lee el byte que toca: por donde va la trayectoria, byte alto
+C 0x3445 guarda por donde va la trayectoria, byte alto
+C 0x3448 su columna
+C 0x344b guarda la columna de la sombra
+C 0x344e su linea
+C 0x3451 guarda la linea de la sombra
+C 0x3454 A a cero, para si el balon va por alto
+C 0x3455 guarda si el balon va por alto
+C 0x345b fin de una_de_nueve_trayectorias
+C 0x345c la ficha del segundo portero
+C 0x3462 guarda BC: se saca mas adelante, en otra parte
+C 0x3463 sus tarjetas, o si se ve
+C 0x3466 es 0xFF? (sus tarjetas, o si se ve)
+C 0x3468 si: adelante, a 0x35A1
+C 0x346e que equipo saca
+C 0x3471 es cero? (que equipo saca)
+C 0x3472 si: adelante, a 0x3478: si lleva la flecha
+C 0x3474 1?
+C 0x3476 si: cada jugador tiene un rectangulo
+C 0x3478 si lleva la flecha
+C 0x347b es cero? (si lleva la flecha)
+C 0x347c no: con un jugador, piensa el ordenador
+C 0x3481 su columna
+C 0x3484 el tope izquierdo de su zona
+C 0x3487 no: adelante, a 0x348D: el tope derecho de su zona
+C 0x348b adelante, a 0x34A9: su linea
+C 0x348f el tope derecho de su zona
+C 0x3492 no: adelante, a 0x34A9: su linea
+C 0x3496 la columna de su sitio
+C 0x3499 su columna
+C 0x349c quita el bit 0 de su columna
+C 0x349e la columna de su sitio, contra su columna
+C 0x34a1 si: adelante, a 0x34A9: su linea
+C 0x34a5 no: adelante, a 0x34A9: su linea
+C 0x34a9 su linea
+C 0x34ac el tope de arriba de su zona
+C 0x34af no: adelante, a 0x34B5: el tope de abajo de su zona
+C 0x34b3 si esta dentro, una carrera al azar
+C 0x34b5 el tope de abajo de su zona
+C 0x34ba no: si esta dentro, una carrera al azar
+C 0x34bd la linea de su sitio
+C 0x34c0 su linea
+C 0x34c3 quita el bit 0 de su linea
+C 0x34c5 la linea de su sitio, contra su linea
+C 0x34c8 si: si esta dentro, una carrera al azar
+C 0x34cc no: si esta dentro, una carrera al azar
+C 0x34d1 2?
+C 0x34d3 si: segun a que lado quede el balon
+C 0x34d7 guarda su rumbo
+C 0x34da A la ficha
+C 0x34dd que equipo saca
+C 0x34e0 es cero? (que equipo saca)
+C 0x34e1 no: el rumbo siguiente de la lista
+C 0x34e3 la linea del balon
+C 0x34e6 la linea del balon: solo los bits de 0xFC
+C 0x34e8 el tope de arriba de su zona
+C 0x34eb si: el rumbo siguiente de la lista
+C 0x34ed el tope de abajo de su zona
+C 0x34f0 no: el rumbo siguiente de la lista
+C 0x34f2 la linea del balon + 8
+C 0x34f4 su linea
+C 0x34f7 quita el bit 0 de su linea
+C 0x34f9 la linea del balon - su linea
+C 0x34fd no: adelante, a 0x3504
+C 0x34ff la linea del balon - su linea, con el signo cambiado
+C 0x3501 cuatro tablas de cuatro
+C 0x3504 la linea del balon - su linea: 3?
+C 0x3506 no: adelante, a 0x350D
+C 0x350b una de cuatro
+C 0x350d la linea del balon - su linea: 8?
+C 0x350f no: adelante, a 0x3516: por donde va su carrera, byte alto
+C 0x3514 una de cuatro
+C 0x3516 por donde va su carrera, byte alto
+C 0x3519 es cero? (por donde va su carrera, byte alto)
+C 0x351a no: el rumbo siguiente de la lista
+C 0x351c un numero al azar: el registro R
+C 0x351e un numero al azar: solo los bits de 3
+C 0x3520 un numero al azar + un numero al azar
+C 0x3521 un numero al azar + un numero al azar + L
+C 0x3524 A + 0, con el acarreo
+C 0x3527 lee el byte que toca: por donde va su carrera
+C 0x3528 guarda por donde va su carrera
+C 0x352b HL al byte siguiente, que es el que toca
+C 0x352c lee el byte que toca: por donde va su carrera, byte alto
+C 0x352d guarda por donde va su carrera, byte alto
+C 0x3530 por donde va su carrera, byte alto
+C 0x3533 es cero? (por donde va su carrera, byte alto)
+C 0x3534 si: Y el portero, de su area
+C 0x3537 por donde va su carrera
+C 0x353b HL al byte siguiente, que es el que toca
+C 0x353c lee el byte que toca
+C 0x353d es 0xFF?
+C 0x353f no: adelante, a 0x3543
+C 0x3544 A: solo los bits de 3
+C 0x3548 A: solo los bits de 0x0C
+C 0x354b guarda por donde va su carrera
+C 0x354e guarda por donde va su carrera, byte alto
+C 0x3551 lo que falta para seguir jugando
+C 0x3554 es cero? (lo que falta para seguir jugando)
+C 0x3555 no: A la ficha
+C 0x3557 si se espera a que saque
+C 0x355a es cero? (si se espera a que saque)
+C 0x355b no: A la ficha
+C 0x3565 su clase
+C 0x3568 su clase: 0x81?
+C 0x356a no: adelante, a 0x3574: su linea
+C 0x3574 su linea
+C 0x3577 su linea, contra D
+C 0x3578 no: adelante, a 0x3580: su linea
+C 0x357b guarda su linea
+C 0x357e quita el bit 3 de B
+C 0x3580 su linea, contra E
+C 0x3581 si: adelante, a 0x3588: su columna
+C 0x3583 guarda su linea
+C 0x3586 quita el bit 2 de B
+C 0x3588 su columna
+C 0x358b su columna, contra H
+C 0x358c no: adelante, a 0x3594: su columna
+C 0x358f guarda su columna
+C 0x3592 quita el bit 1 de C
+C 0x3594 su columna, contra L
+C 0x3595 si: A la ficha
+C 0x3597 guarda su columna
+C 0x359a quita el bit 0 de C
+C 0x359c BC es cero?
+C 0x359d cero si los dos bytes de BC lo son
+C 0x359e guarda su rumbo
+C 0x35a1 25: para sumarlo
+C 0x35a4 IX, 25 mas: a lo que sigue
+C 0x35a6 saca BC, que se guardo antes de llegar aqui
+C 0x35a8 no: dentro de su zona
+C 0x35ab fin de pon_el_rumbo_del_rival
+C 0x35ac si juegan dos
+C 0x35af es cero? (si juegan dos)
+C 0x35b0 con un jugador, el rumbo y el disparo salen de aqui
+C 0x35b3 el segundo mando de la vuelta pasada
+C 0x35b6 el segundo mando de la vuelta pasada: solo los bits de 0x10
+C 0x35b8 el segundo mando
+C 0x35bb si: adelante, a 0x35BF: lo que falta para seguir jugando
+C 0x35bd el segundo mando: solo los bits de 0x0F
+C 0x35bf el segundo mando, a D
+C 0x35c0 lo que falta para seguir jugando
+C 0x35c3 es cero? (lo que falta para seguir jugando)
+C 0x35c4 si: adelante, a 0x35CF: con el balon chuta
+C 0x35c6 su clase
+C 0x35c9 su clase: 0x81?
+C 0x35cb no: adelante, a 0x35CF: con el balon chuta
+C 0x35d0 bit 4 de A?
+C 0x35d2 con el balon chuta
+C 0x35d7 A: solo los bits de 3
+C 0x35db A: solo los bits de 0x1C
+C 0x35de Y el portero, de su area
+C 0x35e1 que equipo tiene el balon
+C 0x35e4 que equipo tiene el balon: 1?
+C 0x35e6 no: si esta donde la vuelta pasada, dispara
+C 0x35e8 la ficha del primero que lleva la flecha
+C 0x35ec su clase
+C 0x35ef su clase: 1?
+C 0x35f1 no: si esta donde la vuelta pasada, dispara
+C 0x35f3 si el que la lleva es el portero, no hace nada
+C 0x35f5 seis vueltas
+C 0x35f7 finta si hay un rival a seis puntos
+C 0x35fa su columna
+C 0x35fd su linea
+C 0x3600 guarda donde estaba el del ordenador
+C 0x3604 donde estaba la vuelta pasada
+C 0x3607 quita el acarreo antes de restar
+C 0x3608 donde estaba el del ordenador hace dos - DE
+C 0x360a no: una de cada dos veces
+C 0x360d si se espera a que saque
+C 0x3610 es cero? (si se espera a que saque)
+C 0x3612 no: adelante, a 0x361C: lleva dos vueltas en el mismo sitio
+C 0x3614 su clase
+C 0x3617 su clase: 0x81?
+C 0x361a si: una de cada dos veces
+C 0x361c lleva dos vueltas en el mismo sitio: dispara para soltarse
+C 0x361f lo que falta para seguir jugando
+C 0x3622 es cero? (lo que falta para seguir jugando)
+C 0x3623 si: adelante, a 0x3627: un bit del registro R
+C 0x3625 quita el bit 4 de D
+C 0x3627 bit 4 de D?
+C 0x3629 no: adelante, a 0x3631: donde estaba el del ordenador hace dos
+C 0x362b un bit del registro R
+C 0x362d un numero al azar: solo los bits de 0x10
+C 0x362f un numero al azar, comparado, bit a bit, con D
+C 0x3630 un numero al azar, a D
+C 0x3631 un numero al azar, a A
+C 0x3632 donde estaba el del ordenador hace dos vueltas
+C 0x3635 donde estaba el del ordenador
+C 0x3638 2 bytes
+C 0x363b copia donde estaba el del ordenador en: donde estaba el del ordenador hace
+C 0x363d un numero al azar, a E
+C 0x363e un numero al azar: solo los bits de 0x0C
+C 0x3640 un numero al azar: 0x0C?
+C 0x3642 no: adelante, a 0x364F
+C 0x3644 un numero al azar, a A
+C 0x3645 un numero al azar: solo los bits de 0x13
+C 0x3647 un numero al azar, a E
+C 0x3648 el segundo mando de la vuelta pasada
+C 0x364b el segundo mando de la vuelta pasada: solo los bits de 0x0C
+C 0x364d el segundo mando de la vuelta pasada, junto con un numero al azar
+C 0x364e el segundo mando de la vuelta pasada, a E
+C 0x364f el segundo mando de la vuelta pasada, a A
+C 0x3650 el segundo mando de la vuelta pasada: solo los bits de 3
+C 0x3652 el segundo mando de la vuelta pasada: 3?
+C 0x3654 no: seis vueltas
+C 0x3656 el segundo mando de la vuelta pasada, a A
+C 0x3657 el segundo mando de la vuelta pasada: solo los bits de 0x1C
+C 0x3659 el segundo mando de la vuelta pasada, a E
+C 0x365a el segundo mando de la vuelta pasada
+C 0x365d el segundo mando de la vuelta pasada: solo los bits de 3
+C 0x365f el segundo mando de la vuelta pasada, junto con el segundo mando de la vuelta pasada
+C 0x3660 el segundo mando de la vuelta pasada, a E
+C 0x3661 tras disparar, seis vueltas sin hacerlo
+C 0x3664 lee la espera entre disparos del ordenador
+C 0x3665 mira si A es cero
+C 0x3666 si el que la lleva es el portero, no hace nada, a A
+C 0x3667 si: adelante, a 0x366E: el segundo mando
+C 0x3669 quita el bit 4 de si el que la lleva es el portero, no hace nada
+C 0x366b la espera entre disparos del ordenador - 1
+C 0x366c como si fuera el mando
+C 0x366e bit 4 de si el que la lleva es el portero, no hace nada?
+C 0x3670 no: como si fuera el mando
+C 0x3672 6, en la espera entre disparos del ordenador
+C 0x3674 si el que la lleva es el portero, no hace nada, a A
+C 0x3675 el segundo mando
+C 0x3678 si el que la lleva es el portero, no hace nada: solo los bits de 0x1F
+C 0x367a lo guarda en el segundo mando
+C 0x367b si el que la lleva es el portero, no hace nada, a E
+C 0x367c fin de guarda_lo_pensado
+C 0x3682 si lleva la flecha
+C 0x3685 si lleva la flecha: 2?
+C 0x3687 no: va a por el, o el portero tapa el angulo
+C 0x368a en mitad de una finta
+C 0x368d es cero? (en mitad de una finta)
+C 0x368e si: el que va a por el
+C 0x3691 por donde va la finta
+C 0x3694 lee por donde va la finta
+C 0x3695 HL al byte siguiente de por donde va la finta
+C 0x3696 guarda por donde va la finta
+C 0x3699 se acabo la finta
+C 0x369b sale de el_ordenador_con_el_balon si no es igual (se acabo la finta)
+C 0x369c A a cero, para si el ordenador esta haciendo una finta
+C 0x369d guarda si el ordenador esta haciendo una finta
+C 0x36a0 guarda la cuenta para volver a mirar el mapa
+C 0x36a3 cada ocho vueltas
+C 0x36a6 la ficha del primero que lleva la flecha
+C 0x36aa su linea
+C 0x36ad a esa altura ya no finta: solo mira el mapa
+C 0x36af no: cada ocho vueltas
+C 0x36b1 seis puntos de largo
+C 0x36b3 su linea
+C 0x36b6 no: cada ocho vueltas
+C 0x36b9 por los dos lados
+C 0x36bb su linea
+C 0x36be si: cada ocho vueltas
+C 0x36c1 y seis de lado
+C 0x36c4 y seis de lado + 0xFA
+C 0x36c6 su columna
+C 0x36c9 no: cada ocho vueltas
+C 0x36cc por los dos lados
+C 0x36ce su columna
+C 0x36d1 si: cada ocho vueltas
+C 0x36d4 1, para si el ordenador esta haciendo una finta
+C 0x36d6 guarda si el ordenador esta haciendo una finta
+C 0x36d9 una de las cuatro, con el registro R
+C 0x36db un numero al azar: solo los bits de 3
+C 0x36dd direccion de las cuatro
+C 0x36e0 un numero al azar + un numero al azar
+C 0x36e1 un numero al azar + un numero al azar + direccion de las cuatro, byte bajo
+C 0x36e2 un numero al azar + un numero + direccion de las, a L
+C 0x36e4 A + 0, con el acarreo
+C 0x36e7 lee el byte que toca
+C 0x36e8 HL al byte siguiente, que es el que toca
+C 0x36eb lee el byte que toca
+C 0x36ec HL al byte siguiente, para la proxima
+C 0x36ed guarda por donde va la finta
+C 0x36f0 fin de mira_si_hay_que_fintar
+C 0x372f la cuenta para volver a mirar
+C 0x3732 lee la cuenta para volver a mirar el mapa
+C 0x3733 la cuenta para volver a mirar el mapa - 1
+C 0x3734 vale lo que dijo la ultima vez
+C 0x3735 el rumbo que dijo el mapa
+C 0x3738 sale de mira_el_mapa_de_rumbos si no es cero: el rumbo que dijo el mapa
+C 0x3739 7, en la cuenta para volver a mirar el mapa
+C 0x373e su columna
+C 0x3741 su columna: solo los bits de 0xF8
+C 0x3743 su columna: gira a la derecha
+C 0x3744 su columna: gira a la derecha
+C 0x3745 su columna: gira a la derecha
+C 0x3746 su columna, a C
+C 0x3747 guarda BC: hace falta para otra cosa (su linea)
+C 0x3748 su linea
+C 0x374b su linea: solo los bits de 0xF8
+C 0x374d su linea: gira a la derecha
+C 0x374e su linea, a C
+C 0x374f su linea, a L
+C 0x3750 x 4: su linea
+C 0x3751 x 4: su linea
+C 0x3752 HL + BC
+C 0x3753 BC otra vez: la casilla del mapa, de ocho en ocho
+C 0x3754 HL + BC
+C 0x3755 la casilla del mapa, de ocho en ocho
+C 0x3758 HL + la casilla del mapa, de ocho en ocho
+C 0x3759 saca un numero al azar y no lo usa
+C 0x375b un numero al azar: solo los bits de 3
+C 0x375d lee el byte que toca: el rumbo que dijo el mapa
+C 0x375e guarda el rumbo que dijo el mapa
+C 0x3761 fin de mira_el_mapa_de_rumbos
+C 0x3762 el rumbo que dijo el mapa
+C 0x3765 el rumbo que dijo el mapa: solo los bits de 0x0F
+C 0x3767 fin de rumbo_sin_disparo
+C 0x376a la columna del balon
+C 0x376e redondeado a dos puntos
+C 0x3770 quita el bit 0 de la columna del balon, byte bajo
+C 0x3774 que equipo tiene el balon
+C 0x3777 es cero? (que equipo tiene el balon)
+C 0x3778 si: rumbo hacia el
+C 0x377a su clase
+C 0x377d un portero no sale a por el que lo lleva
+C 0x377f no: baja mientras lo tenga por delante
+C 0x3781 la ficha del primero que lleva la flecha
+C 0x3785 la columna del balon, byte bajo, a A
+C 0x3786 la columna del balon, byte bajo: 0x30?
+C 0x3788 si: se mueve la cuarta parte que el que ataca
+C 0x378a la columna del balon, byte bajo: 0x60?
+C 0x378c no: se mueve la cuarta parte que el que ataca
+C 0x378e la columna del balon, byte alto, a A
+C 0x378f la columna del balon, byte alto: 0x30?
+C 0x3791 si: rumbo hacia el
+C 0x3793 la cuarta parte de lo que se aparta el que ataca
+C 0x3796 la cuarta parte de lo que se aparta el que ataca - 0x10
+C 0x3798 la cuarta parte de lo que se aparta el que ataca: entre 2
+C 0x379a la cuarta parte de lo que se aparta el que ataca: entre 2
+C 0x379c el centro de su porteria
+C 0x379e la cuarta parte de lo que se aparta el que ataca, a C
+C 0x379f quita el bit 0 de la cuarta parte de lo que se aparta el que ataca
+C 0x37a1 20 vueltas
+C 0x37a3 rumbo hacia el
+C 0x37a5 el balon le queda por detras: va recto hacia el
+C 0x37a8 el balon le queda por detras: va recto hacia el + 7
+C 0x37aa el balon le queda por detras, contra la columna del balon, byte alto
+C 0x37ab si: la columna
+C 0x37af su linea
+C 0x37b2 su linea, contra la columna del balon, byte alto
+C 0x37b3 si: la columna
+C 0x37b7 si: la columna
+C 0x37bd su columna
+C 0x37c0 su columna, contra la columna del balon, byte bajo
+C 0x37c1 si: persiguiendo al que lo lleva, una de cada dos veces
+C 0x37c5 si: persiguiendo al que lo lleva, una de cada dos veces
+C 0x37c9 DE es cero?
+C 0x37ca cero si los dos bytes de DE lo son
+C 0x37cc su clase
+C 0x37cf su clase: 0x81?
+C 0x37d1 como va el balon
+C 0x37d4 si: con el balon suelto cerca de su puerta
+C 0x37d6 el balon va en un pie
+C 0x37d9 sale de se_tira_o_no si no es cero: el balon va en un pie
+C 0x37da solo si le persigue hacia arriba
+C 0x37dc sale de se_tira_o_no si es cero: solo si le persigue hacia arriba
+C 0x37dd la mitad de las veces se tira
+C 0x37df un numero al azar: solo los bits de 1
+C 0x37e1 si: un bit del registro R
+C 0x37e4 fin de se_tira_o_no
+C 0x37e5 mira si A es cero
+C 0x37e7 sale de el_portero_se_tira si no es cero
+C 0x37e8 la linea del balon
+C 0x37eb a partir de la linea 0x0C
+C 0x37ed si: lo devuelve
+C 0x37ef y hasta la 0x30
+C 0x37f1 no: lo devuelve
+C 0x37f3 un numero al azar: el registro R
+C 0x37f5 un numero al azar: solo los bits de 0x10
+C 0x37f7 un numero al azar, junto con D
+C 0x37f8 un numero al azar, a D
+C 0x37fa fin de rumbo_pensado
+C 0x37fb la formacion del centro
+C 0x37fe la ficha del primer portero
+C 0x3802 25: para sumarlo
+C 0x3805 26 vueltas
+C 0x3807 A a cero, para sus tarjetas, o si se ve
+C 0x3808 guarda sus tarjetas, o si se ve
+C 0x380b guarda si lleva la flecha
+C 0x380e IX, 25 mas: a lo que sigue
+C 0x3810 repite desde 0x3808, 26 vueltas: sus tarjetas, o si se ve
+C 0x3812 la ficha del primer portero
+C 0x3819 26 vueltas
+C 0x381b A a cero, para su jugada
+C 0x381c guarda su jugada
+C 0x381f guarda el paso del dibujo
+C 0x3822 lee la formacion del centro
+C 0x3823 HL al byte siguiente de la formacion del centro
+C 0x3824 guarda su columna
+C 0x3827 lee la formacion del centro
+C 0x3828 guarda su linea
+C 0x382b HL al byte siguiente de la formacion del centro
+C 0x382c su clase
+C 0x3830 su clase: solo los bits de 0x80
+C 0x3832 su clase + 4
+C 0x3834 guarda su dibujo
+C 0x3837 IX + DE
+C 0x3839 repite desde 0x381B, 26 vueltas: su jugada
+C 0x383b las zonas de los 22
+C 0x383e la formacion de juego
+C 0x3841 guarda DE, que saldra en HL
+C 0x3842 la ficha del primer portero
+C 0x3849 22 vueltas
+C 0x384b lee las zonas de los 22
+C 0x384c guarda el tope izquierdo de su zona
+C 0x384f HL al byte siguiente de las zonas de los 22
+C 0x3850 lee las zonas de los 22
+C 0x3851 guarda el tope de arriba de su zona
+C 0x3854 HL al byte siguiente de las zonas de los 22
+C 0x3855 lee las zonas de los 22
+C 0x3856 guarda el tope derecho de su zona
+C 0x3859 HL al byte siguiente de las zonas de los 22
+C 0x385a lee las zonas de los 22
+C 0x385b guarda el tope de abajo de su zona
+C 0x385e HL al byte siguiente de las zonas de los 22
+C 0x385f IX + DE
+C 0x3861 repite desde 0x384B, 22 vueltas: el tope izquierdo de su zona
+C 0x3863 HL, con lo que habia en DE
+C 0x3864 la ficha del primer portero
+C 0x386b 22 vueltas
+C 0x386d lee el byte que toca: la columna de su sitio
+C 0x386e guarda la columna de su sitio
+C 0x3871 HL al byte siguiente, que es el que toca
+C 0x3872 lee el byte que toca: la linea de su sitio
+C 0x3873 guarda la linea de su sitio
+C 0x3876 su rumbo, a cero
+C 0x387a HL al byte siguiente, para la proxima
+C 0x387b IX + DE
+C 0x387d repite desde 0x386D, 22 vueltas: la columna de su sitio
+C 0x387f fin de sitio_de_uno
+C 0x3974 1, para si corre el reloj
+C 0x3976 guarda si corre el reloj
+C 0x3979 andando hasta el sitio
+C 0x397c lo que queda de celebracion
+C 0x397f lee lo que queda de celebracion
+C 0x3980 mira si A es cero
+C 0x3981 si: cuenta lo que retiene el balon
+C 0x3984 el reloj, parado mientras se celebra
+C 0x3985 guarda si corre el reloj
+C 0x3988 lee lo que queda de celebracion
+C 0x3989 lo que queda de celebracion - 1
+C 0x398a si: pita, coloca a los 26 y espera el disparo
+C 0x398d el marcador sube cuando quedan 20 vueltas
+C 0x398f no: corren hacia el que ha marcado
+C 0x3991 A a cero, para si el gol es del 9
+C 0x3992 guarda si el gol es del 9
+C 0x3995 al equipo que lo ha marcado
+C 0x3998 los goles del primer equipo
+C 0x399b nueve goles
+C 0x399d si: adelante, a 0x39A6: acaba el partido poniendo el reloj a cero
+C 0x399f los goles del segundo equipo
+C 0x39a2 los goles del segundo equipo: 9?
+C 0x39a4 no: adelante, a 0x39AC: la columna del balon
+C 0x39a6 acaba el partido poniendo el reloj a cero
+C 0x39a9 guarda los minutos
+C 0x39b0 guarda la columna del balon
+C 0x39b3 la linea del que ha marcado
+C 0x39b6 quita el bit 0 de la linea del que ha marcado
+C 0x39b8 la linea del que ha marcado, a C
+C 0x39b9 la ficha del primer portero
+C 0x39bc la ficha del segundo portero
+C 0x39bf que equipo ha marcado
+C 0x39c2 que equipo ha marcado: 1?
+C 0x39c4 si: adelante, a 0x39C7: 11 vueltas
+C 0x39c6 HL pasa a DE: la ficha del primer portero
+C 0x39c7 guarda DE, que saldra en IX
+C 0x39c8 HL pasa a IX
+C 0x39c9 y ya esta en IX
+C 0x39ce 11 vueltas
+C 0x39d0 el paso del dibujo
+C 0x39d3 el paso del dibujo: solo los bits de 3
+C 0x39d5 guarda el paso del dibujo
+C 0x39d8 los brazos arriba
+C 0x39dc y hacia la linea del que ha marcado
+C 0x39df quita el bit 0 de y hacia la linea del que ha marcado
+C 0x39e1 y hacia la linea del que ha marcado, contra C
+C 0x39e2 a la derecha
+C 0x39e4 si: con el dibujo de los brazos arriba
+C 0x39e6 5, para su rumbo
+C 0x39e8 si: con el dibujo de los brazos arriba
+C 0x39ea 9, para su rumbo
+C 0x39ec guarda su rumbo
+C 0x39ef guarda el rumbo de la jugada
+C 0x39f2 IX + DE
+C 0x39f4 repite desde 0x39D0, 11 vueltas: el paso del dibujo
+C 0x39f6 IX, con lo que habia en DE
+C 0x39f8 11 vueltas
+C 0x39fa su rumbo, a cero
+C 0x39fe el rumbo de la jugada, a cero
+C 0x3a02 guarda el paso del dibujo
+C 0x3a05 IX + DE
+C 0x3a07 repite desde 0x39FA, 11 vueltas: su rumbo, a cero
+C 0x3a09 que equipo tiene el balon
+C 0x3a0c que equipo tiene el balon: 1?
+C 0x3a0e la ficha del primero que lleva la flecha
+C 0x3a12 si: A las siete vueltas, a sacar de puerta
+C 0x3a14 la ficha del segundo que lleva la flecha
+C 0x3a18 lo que aguanta el balon el portero
+C 0x3a1b lee lo que aguanta el balon el portero
+C 0x3a1c mira si A es cero
+C 0x3a1d si: si la pelota es suya
+C 0x3a1f una vuelta menos con el balon en las manos
+C 0x3a20 no: si la pelota es suya
+C 0x3a22 su clase
+C 0x3a25 quita el bit 7 de su clase
+C 0x3a27 su clase: 1?
+C 0x3a29 no: si la pelota es suya
+C 0x3a2b a la septima, saque de puerta sin que nadie lo pida
+C 0x3a2e su linea
+C 0x3a37 es del segundo equipo?
+C 0x3a3b no: adelante, a 0x3A43
+C 0x3a43 guarda HL, que saldra en DE
+C 0x3a44 cambia al otro juego de registros
+C 0x3a45 DE, con lo que habia en HL
+C 0x3a4c vuelve a los de antes: si ha sido gol
+C 0x3a4d IX pasa a IY
+C 0x3a4f y ya esta en IY
+C 0x3a51 si ha sido gol
+C 0x3a54 es cero? (si ha sido gol)
+C 0x3a57 si: para el juego
+C 0x3a5a lo que aguanta el balon el portero
+C 0x3a5d el numero del que tiene el balon
+C 0x3a60 es 0xFF? (del que tiene el balon)
+C 0x3a62 si: se apunta
+C 0x3a64 el numero del que tiene el balon, a D
+C 0x3a65 su clase
+C 0x3a68 su clase, contra el numero del que tiene el balon
+C 0x3a69 no: se apunta
+C 0x3a6b su clase
+C 0x3a6e su clase: solo los bits de 0x7F
+C 0x3a70 su clase: 1?
+C 0x3a72 no: no la vuelve a coger
+C 0x3a74 si el portero ya la tenia
+C 0x3a77 es cero? (si el portero ya la tenia)
+C 0x3a78 no: no la vuelve a coger
+C 0x3a7a si se espera a que saque
+C 0x3a7d es cero? (si se espera a que saque)
+C 0x3a7e no: no la vuelve a coger
+C 0x3a80 7, en lo que aguanta el balon el portero
+C 0x3a82 su jugada
+C 0x3a85 es cero? (su jugada)
+C 0x3a86 no: no la vuelve a coger
+C 0x3a88 un numero al azar: el registro R
+C 0x3a8a un numero al azar: solo los bits de 3
+C 0x3a8c no: al azar
+C 0x3a8e un numero al azar + 1
+C 0x3a8f al azar, hacia un lado
+C 0x3a92 guarda su rumbo
+C 0x3a95 guarda el rumbo de la jugada
+C 0x3a98 su jugada: 1
+C 0x3a9c el paso del dibujo, a cero
+C 0x3aa0 1, para si el portero ya la tenia
+C 0x3aa2 guarda si el portero ya la tenia
+C 0x3aa5 fin de ya_la_tenia
+C 0x3aa6 A a cero, para si el portero ya la tenia
+C 0x3aa7 guarda si el portero ya la tenia
+C 0x3aaa fin de no_la_tiene
+C 0x3aad lo que falta para seguir jugando
+C 0x3ab0 es cero? (lo que falta para seguir jugando)
+C 0x3ab1 sale de el_que_saca_va_al_balon si es cero: lo que falta para seguir jugando
+C 0x3ab2 si ha habido falta
+C 0x3ab5 es cero? (si ha habido falta)
+C 0x3ab6 sale de el_que_saca_va_al_balon si no es cero: si ha habido falta
+C 0x3ab7 la ficha del que saca
+C 0x3abb desde donde se saca
+C 0x3ac1 quita el bit 0 de desde donde se saca, byte alto
+C 0x3ac3 quita el bit 0 de desde donde se saca, byte bajo
+C 0x3ac5 su columna
+C 0x3ac8 quita el bit 0 de su columna
+C 0x3aca su columna, contra desde donde se saca, byte bajo
+C 0x3acb si: adelante, a 0x3AD3: su linea
+C 0x3acf si: adelante, a 0x3AD3: su linea
+C 0x3ad3 su linea
+C 0x3ad6 quita el bit 0 de su linea
+C 0x3ad8 su linea, contra desde donde se saca, byte alto
+C 0x3ad9 si: adelante, a 0x3AE1: su rumbo
+C 0x3add si: adelante, a 0x3AE1: su rumbo
+C 0x3ae1 DE es cero?
+C 0x3ae2 cero si los dos bytes de DE lo son
+C 0x3ae3 guarda su rumbo
+C 0x3ae6 mira si A es cero
+C 0x3ae7 sale de el_que_saca_va_al_balon si no es cero: su rumbo
+C 0x3ae8 el dibujo del que saca
+C 0x3aeb guarda su dibujo
+C 0x3aee su clase
+C 0x3af1 su clase: solo los bits de 0x7F
+C 0x3af3 su clase: 1?
+C 0x3af5 sale de el_que_saca_va_al_balon si es igual
+C 0x3af6 desde donde se saca
+C 0x3af9 guarda la columna del balon
+C 0x3afc fin de el_que_saca_va_al_balon
+C 0x3afd el primer saque del partido
+C 0x3b00 lee si es el primer saque
+C 0x3b01 mira si A es cero
+C 0x3b02 si: adelante, a 0x3B08: si ha sido gol
+C 0x3b04 0, en si es el primer saque
+C 0x3b06 la de despues de un gol
+C 0x3b08 si ha sido gol
+C 0x3b0b lee si ha sido gol
+C 0x3b0c la formacion de juego
+C 0x3b0f mira si A es cero
+C 0x3b10 si: las 26 posiciones, de golpe
+C 0x3b12 tras un gol, la formacion del centro
+C 0x3b15 el silbato
+C 0x3b16 el silbato que deja sacar, voz A
+C 0x3b19 borra la ficha de la voz A y le apunta la partitura DE
+C 0x3b1c 3, para un codigo que nadie lee
+C 0x3b1e guarda un codigo que nadie lee
+C 0x3b21 aparecen de golpe en sus puestos: nadie vuelve andando
+C 0x3b24 desde donde se saca
+C 0x3b27 guarda la columna del balon
+C 0x3b2a A a cero, para si el balon va por alto
+C 0x3b2b guarda si el balon va por alto
+C 0x3b2e guarda si el balon iba por alto al pararse
+C 0x3b31 guarda si ha sido gol
+C 0x3b37 guarda por donde va la trayectoria
+C 0x3b3a la ficha del que saca
+C 0x3b3e desde donde se saca
+C 0x3b42 nadie encima del que saca
+C 0x3b45 guarda su columna
+C 0x3b48 guarda su linea
+C 0x3b4b el dibujo del que saca
+C 0x3b4e guarda su dibujo
+C 0x3b51 el rumbo obligado del saque
+C 0x3b54 guarda su rumbo
+C 0x3b57 guarda hacia donde miraba
+C 0x3b5a 1, para si se espera a que saque
+C 0x3b5c guarda si se espera a que saque
+C 0x3b5f fin de formacion_puesta
+C 0x3b60 0xFF, para si se ve un linea
+C 0x3b62 guarda si se ve un linea
+C 0x3b65 guarda si se ve el otro linea
+C 0x3b68 guarda si se ve el arbitro
+C 0x3b6b lo que falta para seguir jugando
+C 0x3b6e lee lo que falta para seguir jugando
+C 0x3b6f mira si A es cero
+C 0x3b70 no: salvo en el saque de centro
+C 0x3b72 guarda si ha habido falta
+C 0x3b75 fin de pinta_al_juez_que_pita
+C 0x3b76 que gesto hace el juez
+C 0x3b79 que gesto hace el juez: 7?
+C 0x3b7b sale de juez_en_pantalla si es igual (que gesto hace el juez)
+C 0x3b7c que gesto hace el juez, a E
+C 0x3b7d que gesto hace el juez: 4?
+C 0x3b7f si: dos lineas y un arbitro
+C 0x3b81 la ficha del que la recibio
+C 0x3b85 su rumbo
+C 0x3b88 su rumbo: solo los bits de 0x1C
+C 0x3b8a su rumbo, con los bits de 2 puestos
+C 0x3b8c guarda su rumbo
+C 0x3b8f el que hizo la falta
+C 0x3b93 su rumbo, a cero
+C 0x3b97 que gesto hace el juez, a A
+C 0x3b9a la ficha de un linea
+C 0x3b9e que gesto hace el juez: 2?
+C 0x3ba0 si: bandera, aviso, amarilla o roja
+C 0x3ba4 la ficha del otro linea
+C 0x3ba8 que gesto hace el juez: 4?
+C 0x3baa si: bandera, aviso, amarilla o roja
+C 0x3bae la ficha del arbitro
+C 0x3bb2 de que color va: 3
+C 0x3bb6 que gesto hace el juez: 5?
+C 0x3bb8 no: en la ultima vuelta se queda con su tarjeta
+C 0x3bba de que color va: 4
+C 0x3bbe la ficha del que hizo la falta
+C 0x3bc2 que gesto hace el juez, a E
+C 0x3bc3 lee el byte que toca
+C 0x3bc4 lo que falta para seguir jugando: 0x0E?
+C 0x3bc6 que gesto hace el juez, a A
+C 0x3bc7 no: en la ultima vuelta se queda con su tarjeta
+C 0x3bc9 a parpadear: lo han echado
+C 0x3bcc a parpadear: lo han echado, con los bits de 0x80 del reves
+C 0x3bce guarda sus tarjetas, o si se ve
+C 0x3bd1 que gesto hace el juez, a A
+C 0x3bd2 que gesto hace el juez, a E
+C 0x3bd3 lee el byte que toca
+C 0x3bd4 lo que falta para seguir jugando: 1?
+C 0x3bd6 no: adelante, a 0x3BE2: por donde sale el juez
+C 0x3bd8 un 255 es que no vuelve
+C 0x3bdb la ficha del que hizo la falta
+C 0x3bdf guarda sus tarjetas, o si se ve
+C 0x3be2 que gesto hace el juez, a A
+C 0x3be3 que gesto hace el juez + D
+C 0x3be5 por donde sale el juez
+C 0x3be8 por donde sale el juez, con los bits de 4 del reves
+C 0x3bea por donde sale el juez, a B
+C 0x3beb lee el byte que toca
+C 0x3bec lo que falta para seguir jugando: 0x1C?
+C 0x3bee no: adelante, a 0x3BF7: por donde sale el juez
+C 0x3bf0 guarda su jugada
+C 0x3bf3 el paso del dibujo, a cero
+C 0x3bf7 lo que falta para seguir jugando: 0x16?
+C 0x3bf9 no: anda hasta que toca el gesto
+C 0x3bfb por donde sale el juez
+C 0x3bfe por donde sale el juez, con los bits de 8 del reves
+C 0x3c00 por donde sale el juez, a B
+C 0x3c01 guarda su rumbo
+C 0x3c04 sus tarjetas, o si se ve, a cero
+C 0x3c08 fin de enciende_al_juez
+C 0x3c09 guarda A en el otro juego: lo que falta para seguir jugando
+C 0x3c0c guarda A en el otro juego: lo que falta para seguir jugando
+C 0x3c0d lo que falta para seguir jugando
+C 0x3c10 es cero? (lo que falta para seguir jugando)
+C 0x3c11 no: ya estaba parado
+C 0x3c14 si se espera a que saque
+C 0x3c17 es cero? (si se espera a que saque)
+C 0x3c18 no: ya estaba parado
+C 0x3c1b recupera el A guardado: el tipo de saque
+C 0x3c1c guarda el tipo de saque
+C 0x3c1f 1?
+C 0x3c21 veinte, de puerta
+C 0x3c23 si: 40 vueltas con juez, 20 el saque de puerta y 5 el de centro
+C 0x3c25 cinco vueltas para sacar de centro
+C 0x3c27 guarda lo que falta para seguir jugando
+C 0x3c2a si el balon va por alto
+C 0x3c2d guarda si el balon iba por alto al pararse
+C 0x3c30 guarda desde donde se saca
+C 0x3c34 guarda DE: hace falta para otra cosa (25 menos: la ficha de delante)
+C 0x3c35 25 menos: la ficha de delante
+C 0x3c38 sus tarjetas, o si se ve
+C 0x3c3b es 0xFF? (sus tarjetas, o si se ve)
+C 0x3c3d no: dibujo, jugada y rumbos que se dejan
+C 0x3c3f IY, 25 menos: a lo que sigue
+C 0x3c41 su clase
+C 0x3c44 quita el bit 7 de su clase
+C 0x3c46 un expulsado no saca
+C 0x3c48 no: si lo esta, el de antes
+C 0x3c4a DE otra vez: la ficha del que saca
+C 0x3c4b guarda la ficha del que saca
+C 0x3c4f su clase
+C 0x3c52 su clase: solo los bits de 0x80
+C 0x3c54 su clase: gira a la izquierda
+C 0x3c55 su clase + 1
+C 0x3c56 guarda que equipo saca
+C 0x3c59 cambia al otro juego de registros: el dibujo del que saca
+C 0x3c5b guarda el dibujo del que saca
+C 0x3c5f guarda la jugada del que saca
+C 0x3c63 guarda el rumbo obligado del saque
+C 0x3c67 guarda los rumbos que se dejan al que saca
+C 0x3c6b vuelve a los de antes: que gesto hace el juez
+C 0x3c6c guarda que gesto hace el juez
+C 0x3c6f 7?
+C 0x3c71 si: la ficha que toca
+C 0x3c73 guarda A y banderas: hace falta para otra cosa (cuarenta con juez)
+C 0x3c74 cuarenta con juez
+C 0x3c76 guarda lo que falta para seguir jugando
+C 0x3c79 A y banderas otra vez: la ficha de un linea
+C 0x3c7a la ficha de un linea
+C 0x3c7e 2?
+C 0x3c80 si: adelante, a 0x3C8E
+C 0x3c82 la ficha del otro linea
+C 0x3c86 4?
+C 0x3c88 si: adelante, a 0x3C8E
+C 0x3c8a la ficha del arbitro
+C 0x3c8f 0x80?
+C 0x3c91 no: O por arriba, segun donde caiga
+C 0x3c93 A + 0x1C
+C 0x3c98 adelante, a 0x3C9E: por donde sale el juez
+C 0x3c9a A + 0xE4
+C 0x3c9d A a cero, para por donde sale el juez
+C 0x3c9e guarda por donde sale el juez
+C 0x3ca1 guarda su linea
+C 0x3ca4 guarda su columna
+C 0x3ca7 si ha sido gol
+C 0x3caa es cero? (si ha sido gol)
+C 0x3cab si: silbato
+C 0x3cad A a cero, para borra la ficha de la voz A y le apunta
+C 0x3cae el silbato del gol, voz A
+C 0x3cb1 borra la ficha de la voz A y le apunta la partitura DE
+C 0x3cb4 2, para un codigo que nadie lee
+C 0x3cb6 el publico, voz C
+C 0x3cb9 1, para un codigo que nadie lee
+C 0x3cbb guarda un codigo que nadie lee
+C 0x3cbe dos voces
+C 0x3cc0 2, para un codigo que nadie lee
+C 0x3cc2 guarda un codigo que nadie lee
+C 0x3cc5 el silbato cuando se para el juego, voz A
+C 0x3cc8 A a cero, para borra la ficha de la voz A y le apunta
+C 0x3cc9 borra la ficha de la voz A y le apunta la partitura DE
+C 0x3ccd el publico, voz B
+C 0x3cd0 borra la ficha de la voz A y le apunta la partitura DE
+C 0x3cd3 guarda A en el otro juego
+C 0x3cd4 fin de saque_pedido
+C 0x3cd6 el poste de arriba
+C 0x3cd8 0x80?
+C 0x3cda si: adelante, a 0x3CDE: cambia el sentido de la linea
+C 0x3cdc y el de abajo
+C 0x3cde cambia el sentido de la linea
+C 0x3ce1 fin de da_en_el_poste
+L 0x1129 mira_la_tecla_de_parar_1
+L 0x117c espera_del_final_1
+L 0x1188 espera_del_final_2
+L 0x119e pausa_1
+L 0x13c1 que_pieza_es_1
+L 0x1445 una_columna_de_la_pantalla_1
+L 0x148c registros_del_video_1
+L 0x14b5 llena_la_vram_1
+L 0x14c7 casillas_en_orden_1
+L 0x14c8 casillas_en_orden_2
+L 0x1567 linea_corrida_cuatro_puntos_1
+L 0x1577 linea_corrida_cuatro_puntos_2
+L 0x1630 figura_del_reves_1
+L 0x163e figura_del_reves_2
+L 0x1657 figura_del_reves_3
+L 0x16a9 linea_del_reves_corrida_1
+L 0x16b8 linea_del_reves_corrida_2
+L 0x17e5 donde_cae_el_sprite_1
+L 0x17f3 donde_cae_el_sprite_2
+L 0x180b donde_cae_el_sprite_3
+L 0x1810 donde_cae_el_sprite_4
+L 0x2571 rumbo_que_lleva_1
+L 0x257d paso_a_los_lados_1
+L 0x2582 paso_a_los_lados_2
+L 0x259b paso_arriba_o_abajo_1
+L 0x25a0 paso_arriba_o_abajo_2
+L 0x25df hacia_donde_mira_1
+L 0x25f1 lado_del_rumbo_1
+L 0x2618 anima_al_jugador_1
+L 0x261c anima_al_jugador_2
+L 0x262b anima_al_jugador_3
+L 0x2638 anima_al_jugador_4
+L 0x2671 el_que_lleva_la_flecha_1
+L 0x26c9 anima_al_juez_1
+L 0x26f9 anima_al_juez_2
+L 0x273b mueve_la_sombra_1
+L 0x274b mueve_la_sombra_2
+L 0x277a suma_el_paso_1
+L 0x27c3 saca_el_otro_equipo_1
+L 0x27d9 saca_el_otro_equipo_2
+L 0x27dc saca_el_otro_equipo_3
+L 0x27ea rebota_en_las_vallas_1
+L 0x2802 paso_a_lo_largo_1
+L 0x2817 paso_a_lo_largo_2
+L 0x2833 mira_las_porterias_1
+L 0x283b mira_las_porterias_2
+L 0x286a dentro_de_la_porteria_1
+L 0x287b fondo_de_la_red_1
+L 0x2881 fondo_de_la_red_2
+L 0x289a velocidad_de_la_camara_1
+L 0x28f7 pon_la_sombra_1
+L 0x2975 es_gol_1
+L 0x2a56 balon_en_el_pie_1
+L 0x2a61 balon_en_el_pie_2
+L 0x2a77 balon_en_el_pie_3
+L 0x2aab rebote_con_un_jugador_1
+L 0x2ac0 mueve_la_camara_1
+L 0x2ad7 camara_a_los_lados_1
+L 0x2add camara_a_los_lados_2
+L 0x2ae5 camara_a_los_lados_3
+L 0x2af9 camara_a_lo_largo_1
+L 0x2b03 camara_a_lo_largo_2
+L 0x2b08 camara_a_lo_largo_3
+L 0x2b2e anima_al_portero_1
+L 0x2b32 anima_al_portero_2
+L 0x2b41 anima_al_portero_3
+L 0x2b4e anima_al_portero_4
+L 0x2b75 anima_al_portero_5
+L 0x2b87 anima_al_portero_6
+L 0x2b8b anima_al_portero_7
+L 0x2ba7 anima_al_portero_8
+L 0x2baa anima_al_portero_9
+L 0x2bae anima_al_portero_10
+L 0x2bc9 anima_al_portero_11
+L 0x2c1e pinta_las_figuras_1
+L 0x2d01 porteria_de_abajo_1
+L 0x2d34 choca_con_este_1
+L 0x2f3b cada_uno_a_su_puesto_1
+L 0x2fe4 ha_llegado_1
+L 0x2fec ha_llegado_2
+L 0x2fef ha_llegado_3
+L 0x3020 aparta_a_uno_1
+L 0x3085 cuentan_los_once_1
+L 0x309f distancia_al_balon_1
+L 0x30a8 distancia_al_balon_2
+L 0x30f1 el_siguiente_de_los_once_1
+L 0x310b distancia_del_rival_1
+L 0x3114 distancia_del_rival_2
+L 0x3143 el_rival_siguiente_1
+L 0x3170 lo_tiene_el_segundo_1
+L 0x3177 lo_tiene_el_segundo_2
+L 0x318e lo_tiene_el_segundo_3
+L 0x31bc balon_de_nadie_1
+L 0x31f9 uno_del_primero_1
+L 0x3211 vuelve_a_su_zona_1
+L 0x322f vuelve_a_su_zona_2
+L 0x323b vuelve_a_su_zona_3
+L 0x328e carrera_al_azar_1
+L 0x3297 carrera_al_azar_2
+L 0x32a0 carrera_al_azar_3
+L 0x32cd sigue_la_carrera_1
+L 0x3305 no_se_sale_del_campo_1
+L 0x3311 no_se_sale_del_campo_2
+L 0x3319 no_se_sale_del_campo_3
+L 0x3325 no_se_sale_del_campo_4
+L 0x3332 pon_el_rumbo_1
+L 0x3349 el_que_se_maneja_1
+L 0x33bf chuta_de_verdad_1
+L 0x3478 uno_del_segundo_1
+L 0x348d vuelve_a_la_suya_1
+L 0x34a9 vuelve_a_la_suya_2
+L 0x34b5 vuelve_a_la_suya_3
+L 0x3504 carrera_al_azar_del_rival_1
+L 0x350d carrera_al_azar_del_rival_2
+L 0x3516 carrera_al_azar_del_rival_3
+L 0x3543 sigue_la_carrera_del_rival_1
+L 0x3574 el_rival_no_se_sale_1
+L 0x3580 el_rival_no_se_sale_2
+L 0x3588 el_rival_no_se_sale_3
+L 0x3594 el_rival_no_se_sale_4
+L 0x35a1 pon_el_rumbo_del_rival_1
+L 0x35bf el_segundo_que_se_maneja_1
+L 0x35cf el_segundo_que_se_maneja_2
+L 0x361c decide_y_no_se_atasca_1
+L 0x3627 el_disparo_a_medias_1
+L 0x3631 el_disparo_a_medias_2
+L 0x364f el_disparo_a_medias_3
+L 0x366e espera_entre_disparos_1
+L 0x3808 sitios_del_saque_inicial_1
+L 0x39a6 celebraciones_1
+L 0x39ac celebraciones_2
+L 0x39c7 los_que_celebran_1
+L 0x3a43 el_portero_la_suelta_1
+L 0x3ad3 el_que_saca_va_al_balon_1
+L 0x3ae1 el_que_saca_va_al_balon_2
+L 0x3b08 saque_preparado_1
+L 0x3be2 se_va_el_expulsado_1
+L 0x3bf7 el_gesto_1
+L 0x3c8e el_juez_de_este_saque_1
+L 0x3c9e sale_por_abajo_1
+L 0x3cde da_en_el_poste_1

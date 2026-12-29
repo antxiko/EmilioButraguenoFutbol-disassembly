@@ -1,0 +1,77 @@
+{
+ "bios": {},
+ "clase": {},
+ "campo": {},
+ "enum": {
+  "tipo": {},
+  "estado": {},
+  "su jugada": {
+   "0": "anda",
+   "1": "va por el suelo",
+   "2": "chuta",
+   "3": "esta derribado",
+   "4": "saca de banda",
+   "5": "saca de banda",
+   "6": "celebra"
+  },
+  "que equipo tiene el balon": {
+   "0": "ninguno",
+   "1": "el primero",
+   "2": "el segundo"
+  },
+  "que equipo la toco el ultimo": {
+   "0": "ninguno",
+   "1": "el primero",
+   "2": "el segundo"
+  },
+  "que equipo saca": {
+   "1": "el primero",
+   "2": "el segundo"
+  },
+  "que equipo ha marcado": {
+   "1": "el primero",
+   "2": "el segundo"
+  },
+  "su clase": {
+   "1": "el portero del primer equipo",
+   "81": "el portero del segundo equipo",
+   "B": "un linea",
+   "E": "la sombra"
+  },
+  "como va el balon": {
+   "0": "suelto",
+   "1": "en el pie",
+   "2": "en el pie, desde el suelo",
+   "3": "suelto, con la sombra debajo"
+  },
+  "el tipo de saque": {
+   "1": "uno cualquiera",
+   "2": "de centro"
+  },
+  "la opcion del primer cuadro": {
+   "1": "teclado",
+   "2": "joystick",
+   "3": "redefinir"
+  },
+  "la opcion del segundo cuadro": {
+   "1": "teclado",
+   "2": "joystick",
+   "3": "redefinir"
+  },
+  "si se ve un linea": {
+   "FF": "no se ve"
+  },
+  "si se ve el otro linea": {
+   "FF": "no se ve"
+  },
+  "si se ve el arbitro": {
+   "FF": "no se ve"
+  },
+  "si se ve la sombra": {
+   "FF": "no se ve"
+  }
+ },
+ "bits": {},
+ "param": {},
+ "deja": {}
+}

@@ -1,0 +1,297 @@
+# Emilio Butragueno Futbol, alto: lo escrito a mano (work/notas.txt y work/zonas.txt)
+L 0x8400 carga_los_sprites Los dibujos del balon y del marco del radar
+L 0x840C una_linea_abajo Baja una linea en la VRAM
+L 0x841E linea_bajada Y vuelve
+L 0x8420 bloque_a_la_vram B filas de C casillas, desde DE
+L 0x8427 una_fila_de_puntos Una linea del bloque
+L 0x8429 un_byte_del_bloque Y ocho mas alla
+L 0x8442 pinta_el_tablero El marcador, el reloj y el campo pequenio, a la derecha
+L 0x845C marco_en_el_radar Un sprite que parpadea donde mira la camara
+L 0x8472 pinta_el_marco_del_radar En la mitad de la columna de la camara
+L 0x8489 apaga_el_marco Cuatro vueltas si y cuatro no
+L 0x8499 punto_del_radar Direccion en la VRAM y bit
+L 0x84A5 baja_en_el_radar Tantas lineas
+L 0x84AA columna_del_radar Ocho puntos por casilla
+L 0x84C0 puntos_del_radar Los dos que llevan la flecha
+L 0x850E bit_del_primero Corre los dos puntos
+L 0x8516 junta_el_primero Con lo que hay, y guarda lo de debajo
+L 0x8560 bit_del_segundo Corre los dos puntos
+L 0x8568 junta_el_segundo Con lo que hay, y guarda lo de debajo
+L 0x8586 borra_los_puntos Repone lo que habia
+L 0x85AA lee_de_la_vram Un byte de HL
+L 0x85B2 direccion_para_leer HL
+L 0x85BD escribe_en_la_vram A en HL
+L 0x85D6 marcador_a_cero Y lo enciende
+L 0x85E6 enciende_el_marcador De oscuro a claro, en cinco colores
+L 0x85ED un_color_del_encendido Los tres digitos
+L 0x8615 color_de_un_digito Una casilla de dos por cuatro
+L 0x862B apaga_el_marcador De claro a oscuro
+L 0x8631 un_color_del_apagado Los tres digitos
+L 0x8659 llena_un_bloque B filas de C casillas de la VRAM con A
+L 0x865B una_casilla_llena Ocho bytes
+L 0x8675 espera_del_marcador 20.000 vueltas
+L 0x8678 espera Hasta cero
+L 0x867E sube_el_gol Al equipo que lo ha marcado
+L 0x8697 marcador_con_el_gol Lo dibuja y lo enciende
+L 0x869D gol_del_primero El de la izquierda
+L 0x86AD dibuja_el_marcador Digito, dos puntos y digito
+L 0x86C4 dibuja_un_digito 64 bytes
+L 0x89E2 luz_de_quien_la_tiene Parpadea el color del equipo que lleva el balon
+L 0x89FA la_tiene_el_primero Parpadea la suya
+L 0x8A09 no_la_tiene_nadie Las dos encendidas
+L 0x8A11 pinta_las_luces La primera
+L 0x8A24 luz_del_primero_encendida Con su color
+L 0x8A31 luz_del_segundo La otra
+L 0x8A42 luz_del_segundo_encendida Con su color
+L 0x8A4F un_segundo_menos El reloj, hacia atras
+L 0x8A59 pinta_el_reloj Y descuenta
+L 0x8A7D cuatro_cifras Dos bytes en BCD
+L 0x8A7F dos_cifras Alta y baja
+L 0x8AB1 pinta_una_letra La de A, a doble altura
+L 0x8AC4 una_linea_de_la_letra Dos veces en la pantalla
+L 0x8ADB pon_la_interrupcion IM 1, el reloj a 15:00 y las luces
+L 0x8B0F interrupcion Escena, reloj, luces, mandos y musica: cincuenta veces por segundo
+L 0x8B2B reloj_si_corre Cada 50 interrupciones
+L 0x8B42 luces_si_estan Cada 25
+L 0x8B59 mandos_y_musica Y repone el modo de video
+L 0x8B7E entrada_que_nadie_usa Salta al final de la interrupcion; nadie la llama
+L 0x8B82 enciende_la_imagen Registro 1, en la interrupcion siguiente
+L 0x8B8A apaga_la_imagen Registro 1, en la interrupcion siguiente
+L 0x8B94 borde_que_nadie_pone Pone A en el registro 7; nadie la llama
+L 0x8B9B firma_escondida Con C, U y P pulsadas a la vez escribe quien hizo el juego
+L 0x8BD4 balon_con_sprites Con tres sprites, menos junto a las porterias, para que lo tape la red
+L 0x8BF5 tres_sprites_del_balon Negro, gris y blanco
+L 0x8C34 sprite_de_la_sombra Si se ve
+L 0x8C43 apunta_un_sprite Linea, columna, dibujo y color
+L 0x967A mando_del_primero Teclado o palanca
+L 0x9686 teclas_del_primero Cinco
+L 0x968D una_tecla_del_primero Fila y bit
+L 0x969C sin_rumbos_contrarios Arriba y abajo a la vez no valen: manda lo de antes
+L 0x96AE ni_a_los_lados Lo mismo
+L 0x96C0 junta_el_mando Hasta que la vuelta lo lea
+L 0x96CD esta_pulsada De la tabla
+L 0x96E0 lee_la_palanca El puerto que este puesto, por el registro 14 del PSG
+L 0x9713 mando_del_segundo Solo con dos jugadores
+L 0x9723 teclas_del_segundo Cinco
+L 0x972A una_tecla_del_segundo Fila y bit
+L 0x9739 sin_contrarios_el_segundo Manda lo de antes
+L 0x974B ni_a_los_lados_el_segundo Lo mismo
+L 0x975D junta_el_segundo_mando Hasta que la vuelta lo lea
+L 0x9788 el_menu Borra y lo dibuja entero
+L 0x978B dibuja_el_menu Los dos cuadros
+L 0x979E cuadro_del_primero Bordes azules
+L 0x97A1 cuadro_del_segundo Bordes rojos
+L 0x97A4 opciones_del_menu Teclado, redefinir y joystick
+L 0x97BC opciones_del_primero Textos y colores
+L 0x97C2 opciones_del_segundo Textos y colores
+L 0x97C8 textos_del_menu Los tres renglones de abajo
+L 0x97CE espera_una_tecla_del_menu Mueve las flechas mientras
+L 0x97DE lee_las_teclas_del_menu 1, 2, 0, espacio y RETURN
+L 0x97FB cambia_de_columna Con dos jugadores, la 1 pasa de un cuadro al otro
+L 0x9805 tecla_del_dos Uno o dos jugadores
+L 0x9823 tecla_del_cero Empieza
+L 0x982D tecla_de_espacio La opcion siguiente
+L 0x9848 gira_las_opciones Con su animacion
+L 0x986E espacio_con_dos El cuadro que este elegido
+L 0x9884 el_primero_con_dos Su opcion
+L 0x989E el_segundo_con_dos Su opcion; solo hay una palanca para los dos
+L 0x98BF gira_las_del_segundo Con su animacion
+L 0x98CB tecla_de_return Entra en redefinir
+L 0x98DF a_redefinir Borra la pantalla
+L 0x98EE redefine_el_primero Cinco teclas
+L 0x9908 redefine_el_segundo Cinco teclas
+L 0x9923 opcion_de_antes De 3 a 1, y otra vez 3
+L 0x9929 borra_la_pantalla Puntos y colores
+L 0x9945 colores_de_redefinir Dos bloques
+L 0x9977 teclas_de_la_lista Cinco bits en E
+L 0x99B1 renglones_del_menu Seleccion, jugadores y comenzar
+L 0x999C escribe_un_texto Hasta la letra con el bit 7
+L 0x9A0C mueve_las_flechas Una pasada de cada diez
+L 0x9A25 paso_de_las_flechas A que lado
+L 0x9A56 flechas_azules Las del primer cuadro
+L 0x9A6D flechas_rojas Las del segundo
+L 0x9A82 una_flecha_del_menu Dos casillas
+L 0x9A88 apaga_las_azules En negro
+L 0x9A96 apaga_las_rojas En negro
+L 0x9AA4 borra_el_otro_cuadro Con un jugador solo hay uno
+L 0x9AE2 color_del_segundo_cuadro Rojo
+L 0x9AE7 pinta_el_fondo_del_cuadro Catorce filas
+L 0x9AFD color_del_primer_cuadro Azul
+L 0x9B04 marcos_del_primero Tres
+L 0x9B13 un_marco Con sus bordes
+L 0x9B19 marcos_del_segundo Tres
+L 0x9B2E textos_del_primero Segun la opcion
+L 0x9B61 un_texto_del_primero Teclado, redefinir o joystick
+L 0x9B77 un_texto_del_segundo Teclado, redefinir o joystick
+L 0x9B8C textos_del_segundo Segun la opcion
+L 0x9BEE un_texto_del_segundo_con_dos Lo mismo
+L 0x9C04 orden_de_las_opciones Cual va arriba, en medio y abajo
+L 0x9C14 cuatro_flechas_azules Las quietas
+L 0x9C35 una_flecha_quieta Cuatro casillas
+L 0x9C3B cuatro_flechas_rojas Las quietas
+L 0x9CA9 dibuja_un_marco Arriba, lados y abajo
+L 0x9CBE un_lado_del_marco Una linea
+L 0x9CDD gira_el_segundo_cuadro Quince pasos
+L 0x9D19 gira_el_primer_cuadro Quince pasos
+L 0x9D55 espera_corta BC vueltas
+L 0x9D5B hace_botar_el_cuadro Una tabla de saltos
+L 0x9D5E un_salto Arriba o abajo
+L 0x9DB1 baja_el_cuadro Una linea, copiando VRAM a VRAM
+L 0x9DE8 sube_el_cuadro Una linea
+L 0x9E0F corre_el_cuadro Dieciseis lineas
+L 0x9E32 dos_lineas_del_cuadro Las de los dos lados
+L 0x9E43 copia_una_linea Trece casillas de VRAM a VRAM
+L 0x9E58 una_linea_arriba Sube una linea en la VRAM
+L 0x9E6F deja_la_opcion_elegida Gira hasta que el cuadro ensenia lo que esta puesto
+L 0x9E82 hasta_el_teclado La opcion 1
+L 0x9EA2 hasta_la_palanca La opcion 2
+L 0x9EC8 hasta_el_teclado_del_segundo La opcion 1
+L 0x9EE8 hasta_la_palanca_del_segundo La opcion 2
+L 0x9F08 con_dos_jugadores Primero uno y luego el otro
+L 0x9F96 teclas_a_cambiar_del_primero Su tabla
+L 0x9F9E teclas_a_cambiar_del_segundo Su tabla
+L 0x9FA6 espera_a_que_pulsen Cualquier tecla
+L 0x9FAC espera_a_que_suelten Todas
+L 0x9FB2 hay_una_tecla Las nueve filas; con Z, ninguna
+L 0x9FC7 pide_las_cinco_teclas Fuego, arriba, abajo, izquierda y derecha
+L 0xA060 teclas_cambiadas Espera y vuelve
+L 0xA069 nombre_de_la_tecla Espacio, SHIFT, CTRL...
+L 0xA06F busca_el_nombre El que toca
+L 0xA103 olvida_las_usadas Quita la marca a las 72
+L 0xA10E lee_una_tecla_nueva Que no este ya puesta
+L 0xA117 fila_del_teclado Las nueve
+L 0xA12C tecla_encontrada Fila y bit a la tabla
+L 0xA145 apunta_la_tecla Y la marca como usada
+L 0xA202 colores_del_primero Los del cuadro elegido, mas claros
+L 0xA23F color_segun_la_opcion Claro u oscuro
+L 0xA24B colores_del_segundo Lo mismo con los rojos
+L 0xA29B color_segun_la_opcion_roja Claro u oscuro
+L 0xA2A7 cuadro_claro Con el brillo del Spectrum
+L 0xA2D2 cuadro_oscuro Sin el
+L 0xA2FB colores_de_los_renglones Uno por casilla de alto
+L 0xA421 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0xA444 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0xA452 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0xA471 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0xA480 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0xA493 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0xA4AB deja_la_partitura Guarda por donde va y pone la duracion
+L 0xA4BD sigue_la_nota Un cuadro menos de esta nota
+L 0xA4D2 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0xA513 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0xA576 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0xA5A8 envolvente_del_ruido Mueve el periodo del ruido
+L 0xA5F2 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0xA60A arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0xA622 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0xA63E orden_volumen El byte que sigue es el volumen
+L 0xA647 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0xA65C orden_mezcla Tono, ruido o los dos
+L 0xA667 orden_fin Calla la voz
+L 0xA68C orden_tempo Saca el tempo de una division
+L 0xA6A6 orden_ruido Fija el periodo del ruido
+L 0xA6BA orden_silencio Espera sin tocar
+L 0xA6BE orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0xA6CD orden_ligadura Suma varias duraciones
+L 0xA6F0 orden_dan_vueltas Marca que envolventes se repiten
+L 0xA704 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0xA74D orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0xA787 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0xA7A4 orden_frase Salta a una frase y guarda por donde iba
+L 0xA7C0 orden_fin_de_frase Vuelve a donde estaba
+L 0xA7D1 orden_transporte Sube o baja las notas de esta voz
+L 0xA7DB transporte_de_la_voz HL, donde se guarda
+L 0xA7E6 multiplica HL = A por DE
+L 0xA7FB divide BC entre DE
+L 0xA815 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0xA822 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0xAAD1 calla_las_tres_voces A una partitura vacia
+C 0x844F los colores, desde la columna 24
+C 0xA300 los colores del ultimo tercio
+C 0x8AB8 las letras, contando 32 atras: la primera es el espacio
+C 0x8ABB el dibujo de la letra
+C 0x8C4B cada dibujo de sprite son cuatro: por 2
+C 0x8C4C por 4
+C 0xA52E el escalon sube el tono: lo suma tal cual
+C 0xA790 ya esta en el bit de esta voz
+C 0xA816 dos bytes por elemento
+C 0x845C el parpadeo lo lleva su propia cuenta
+C 0x847F cae en el campito de la derecha
+C 0x8A4F en 0x8B92 los minutos y en 0x8B93 los segundos
+C 0x8A65 los segundos, en BCD
+C 0x8A6D de 0 a 59
+C 0x8A75 si los minutos ya son cero, se acabo
+C 0x8ADC un JP en 0x0038
+C 0x8AE4 IM 1: la interrupcion salta a 0x0038
+C 0x8AE9 cincuenta interrupciones, un segundo
+C 0x8AEE 0x15 en BCD: quince minutos
+C 0x8B28 tarda mas de un cuadro: las interrupciones que caen dentro se pierden, y el reloj se atrasa
+C 0x8B2B solo con el juego en marcha
+C 0x8B9B fila 3
+C 0x8BA0 la C
+C 0x8BA3 fila 5
+C 0x8BA8 la U
+C 0x8BAB fila 4
+C 0x8BB0 la P
+C 0x8BB3 abajo, sobre el campo
+C 0x8BB6 & ANIMAGIC JUNIO/1988
+C 0x8BEB muy cerca de la porteria de arriba
+C 0x8BF0 o de la de abajo
+C 0x8BFB el borde negro
+C 0x8C05 lo gris
+C 0x8C0C y lo blanco
+C 0x9680 el mando esta en la palanca
+C 0x96E0 el registro 7: los puertos
+C 0x96F2 el registro 14, la palanca
+C 0x98B4 solo hay una palanca: si la tiene el primero, el segundo se queda sin ella
+C 0x98A1 la opcion siguiente
+C 0x9923 3, 2, 1 y vuelta
+C 0x9FB2 desde la fila 0
+C 0x9FC1 hasta la 8
+C 0xA108 el bit 7 marca las que ya estan cogidas
+C 0xA06A SHIFT es el 1: la cuenta queda en cero, da 256 vueltas y el nombre sale de donde no hay letras
+C 0xA145 esa letra ya no se puede repetir
+D 0x85C7 0x85D6 debajo_del_radar Lo que habia donde estan los dos puntos
+D 0x86DB 0x86E2 datos_del_marcador Color, goles de los dos y luces
+D 0x86E2 0x89A2 digitos Del 0 al 9 y los dos puntos, 64 bytes cada uno
+D 0x89A2 0x89E2 digito_que_sobra 64 bytes detras de los dos puntos; no se ha visto quien los lea
+D 0x8B81 0x8B82 registro_uno_del_video Lo escribe la interrupcion
+D 0x8B92 0x8B94 reloj Minutos y segundos, en BCD
+D 0x8BBF 0x8BD4 texto_de_la_firma & ANIMAGIC JUNIO/1988; el & es el signo de copyright
+D 0x8C58 0x8C5A siguiente_sprite Donde va el proximo
+D 0x8C5A 0x8EDA mapa_de_rumbos 32 filas de 20: hacia donde lleva el balon el ordenador; el bit 4, chutar
+D 0x8EDA 0x915A mapa_del_campo 32 filas de 20 piezas; el bit 7, del reves
+D 0x915A 0x967A dibujos_de_los_sprites El balon y el marco del radar
+D 0x96CA 0x96CD mando_leido El de ahora y el de la vuelta pasada
+D 0x96D6 0x96E0 teclas_del_primer_jugador Fila y bit: espacio, Q, A, O y P
+D 0x9767 0x976A segundo_mando_leido Igual
+D 0x976A 0x9774 teclas_del_segundo_jugador Fila y bit: RETURN y las flechas
+D 0x9774 0x9788 opciones Palancas, jugadores, cuadro y cuentas del menu
+D 0x9992 0x999C teclas_del_menu Fila y bit: RETURN, espacio, 0, 2 y 1
+D 0x99D5 0x9A0C textos_de_abajo Seleccion, jugadores y comenzar
+D 0x9C5E 0x9CA9 textos_de_los_cuadros Teclado, redefinir y joystick, y su orden
+D 0x9D9D 0x9DB1 botes_del_cuadro Saltos arriba y abajo
+D 0xA07B 0xA0B5 textos_de_redefinir Fuego, arriba, abajo, izquierda y derecha
+D 0xA0B5 0xA103 nombres_de_las_teclas Espacio, SHIFT, CTRL y demas
+D 0xA14F 0xA197 letras_del_teclado 72 teclas; el bit 7, usada
+D 0xA197 0xA19A tecla_que_se_pide Donde va y cual es
+D 0xA19A 0xA1CE colores_de_un_cuadro_azul 13 por 4
+D 0xA1CE 0xA202 colores_de_un_cuadro_rojo 13 por 4
+D 0xA319 0xA321 color_de_cada_renglon Ocho
+D 0xA321 0xA421 bordes_del_cuadro Puntos
+D 0xA837 0xA8F7 periodos El periodo del chip para cada nota, 96
+D 0xA8F7 0xA915 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0xA915 0xAA0E estado_de_la_musica La voz en curso, el tempo, la copia de los registros, las tres fichas y los instrumentos
+D 0xAA0E 0xAA25 sonido_del_silbato El silbato cuando se para el juego, voz A
+D 0xAA25 0xAA36 silbato_del_saque El silbato que deja sacar, voz A
+D 0xAA36 0xAA58 silbato_del_final El silbato del final, voz A
+D 0xAA58 0xAA69 sonido_del_chute El golpe al balon, voz B
+D 0xAA69 0xAA7A sonido_del_chute_2 El golpe al balon, voz C
+D 0xAA7A 0xAA8B rumor_del_publico_b El publico, voz B
+D 0xAA8B 0xAABA rumor_del_publico_c El publico, voz C
+D 0xAABA 0xAAD1 silbato_del_gol El silbato del gol, voz A
+D 0xAADF 0xACB7 letras 59 de ocho bytes, desde el espacio
+D 0xACB7 0xBCB7 piezas_del_campo 32 de 32 por 32 puntos
+D 0xBCB7 0xC2B7 puntos_del_tablero 8 casillas por 24
+D 0xC2B7 0xC8B7 colores_del_tablero Lo mismo
+D 0xC8B7 0xC8B8 suelto_C8B7 El ultimo byte de la cinta; nadie lo lee

@@ -1,0 +1,152 @@
+# Generado por tools/anota.py a partir de src/cargador.mano. No se edita.
+L 0xD6D8 carga_y_ejecuta RAM en las cuatro paginas, los cuatro bloques y a jugar
+L 0xD71A mira_si_hay_un_cambio Si en 0xDAC0 hay tres RET seguidos, escribe los bytes que digan los de detras
+L 0xD720 cuenta_los_ret Tienen que ser tres
+L 0xD72A escribe_un_byte_del_cambio Direccion y valor, tantas veces como diga la cuenta
+L 0xD733 empieza_el_programa En 0x1000, haya cambio o no
+L 0xD73A ranura_de_antes_en_la_0 Como 0xD749, con lo que habia al empezar; nadie la llama
+L 0xD73F ranura_de_antes_en_la_1 Lo mismo para la pagina 1; nadie la llama
+L 0xD744 ranura_de_antes_en_la_2 Lo mismo para la pagina 2; nadie la llama
+L 0xD749 ram_en_la_0 La RAM que ha encontrado busca_la_ram, en 0x0000
+L 0xD74E ram_en_la_1 En 0x4000
+L 0xD753 ram_en_la_2 En 0x8000
+L 0xD758 mascaras_de_la_0 Los dos bits de la pagina 0
+L 0xD75E mascaras_de_la_1 Los dos bits de la pagina 1
+L 0xD764 mascaras_de_la_2 Los dos bits de la pagina 2
+L 0xD768 cambia_la_ranura Primero la secundaria y luego la primaria
+L 0xD780 busca_la_ram En las paginas 1, 2 y 0, y apunta las ranuras
+L 0xD7C5 apunta_las_de_antes Como estaban las ranuras al empezar
+L 0xD7CA apunta_las_de_la_ram Como quedan
+L 0xD7CD apunta_las_ranuras Primarias y secundarias
+L 0xD7D7 prueba_una_pagina Las dieciseis ranuras, hasta que lo escrito se lee
+L 0xD7DB prueba_una_ranura Las cuatro de dentro
+L 0xD7DF prueba_una_de_dentro Escribe 0x20 y 0xFA, y mira si se quedan
+L 0xD7F4 no_es_ram A la siguiente
+L 0xD7FF es_ram La deja puesta
+D 0xD736 0xD73A ranuras_apuntadas Las de antes y las de la RAM, primaria y secundaria
+C 0xd6d8 DISSCR, en la BIOS: la pantalla, apagada mientras tanto
+C 0xd6db RAM en las cuatro paginas
+C 0xd6de RAM en 0x8000
+C 0xd6e1 la pantalla de carga y la rutina que la pinta
+C 0xd6e5 12.388 bytes
+C 0xd6e8 la marca de los cuatro bloques es cero
+C 0xd6e9 con acarreo: cargar, y no comprobar
+C 0xd6ed se ensenia mientras se lee lo demas
+C 0xd6f0 RAM donde estaba la BIOS
+C 0xd6f3 RAM donde estaba el BASIC
+C 0xd6f6 la primera parte del programa
+C 0xd6fa 12.288 bytes
+C 0xd6fd A a cero, y sin acarreo
+C 0xd6fe con acarreo: cargar
+C 0xd702 la segunda, justo detras
+C 0xd706 10.930 bytes
+C 0xd709 A a cero, y sin acarreo
+C 0xd70a con acarreo: cargar
+C 0xd70e la tercera
+C 0xd712 17.592 bytes, hasta 0xC8B7
+C 0xd715 A a cero, y sin acarreo
+C 0xd716 con acarreo: cargar
+C 0xd71a nadie ha mirado si las cuatro lecturas han ido bien
+C 0xd71b 0xDAC0 cae fuera de todo lo que carga la cinta
+C 0xd71e tres RET seguidos son la senial
+C 0xd720 lee 0xDAC0 cae fuera de todo lo que carga la cinta
+C 0xd721 0xC9, un RET
+C 0xd723 no estan: a jugar sin mas
+C 0xd725 HL al byte siguiente: cuantos bytes hay que cambiar
+C 0xd726 repite desde 0xD720, 3 vueltas: 0xC9, un RET
+C 0xd728 cuantos bytes hay que cambiar
+C 0xd729 HL al byte siguiente: la direccion
+C 0xd72a la direccion
+C 0xd72b HL al byte siguiente de 0xDAC0 cae fuera de todo lo que carga
+C 0xd72c D, byte alto de 0xDAC0 cae fuera de todo lo que carga la cinta
+C 0xd72d HL al byte siguiente: y lo que va en ella
+C 0xd72e y lo que va en ella
+C 0xd72f HL al byte siguiente de 0xDAC0 cae fuera de todo lo que carga
+C 0xd730 lo guarda donde apunta DE: y lo que va en ella
+C 0xd731 repite desde 0xD72A, B vueltas: la direccion
+C 0xd73a las que habia al empezar
+C 0xd73d los dos bits de la pagina 0
+C 0xd73f las que habia al empezar
+C 0xd742 los dos bits de la pagina 1
+C 0xd744 las que habia al empezar
+C 0xd747 los dos bits de la pagina 2
+C 0xd749 las que ha dejado busca_la_ram
+C 0xd74c los dos bits de la pagina 0
+C 0xd74e las que ha dejado busca_la_ram
+C 0xd751 los dos bits de la pagina 1
+C 0xd753 las que ha dejado busca_la_ram
+C 0xd756 los dos bits de la pagina 2
+C 0xd758 los dos bits de esa pagina
+C 0xd75a y los otros seis
+C 0xd75c primero la secundaria y luego la primaria
+C 0xd75e los dos bits de esa pagina
+C 0xd760 y los otros seis
+C 0xd762 primero la secundaria y luego la primaria
+C 0xd764 los dos bits de esa pagina
+C 0xd766 y los otros seis
+C 0xd768 sin interrupciones mientras: la secundaria se lee del reves
+C 0xd769 lee las que ha dejado busca_la_ram
+C 0xd76c la secundaria se lee del reves
+C 0xd771 lo de las otras paginas no se toca
+C 0xd775 delante esta la primaria
+C 0xd776 lee las que ha dejado busca_la_ram
+C 0xd779 las ranuras de las cuatro paginas
+C 0xd77d las ranuras de las cuatro paginas
+C 0xd77f fin de cambia_la_ranura
+C 0xd780 sin interrupciones mientras: el byte que la prueba va a estropear
+C 0xd781 el byte que la prueba va a estropear
+C 0xd784 guarda A y banderas mientras llama a apunta_las_de_antes y prueba_una_pagina
+C 0xd785 como estaban las ranuras al empezar
+C 0xd788 ENASLT, en la BIOS
+C 0xd78b lo escribe dentro de la instruccion de 0xD7E2
+C 0xd78e la pagina 1: el BASIC
+C 0xd791 las dieciseis ranuras, hasta que lo escrito se lee
+C 0xd794 la pagina 2
+C 0xd797 las dieciseis ranuras, hasta que lo escrito se lee
+C 0xd79a la copia de esa misma rutina
+C 0xd79d en RAM alta, para cuando no haya BIOS
+C 0xd7a0 122 bytes
+C 0xd7a3 copia la copia de esa misma rutina en: en RAM alta
+C 0xd7a5 desde aqui se llama a la copia
+C 0xd7a8 lo escribe dentro de la instruccion de 0xD7E2
+C 0xd7ab la pagina 0: la BIOS
+C 0xd7ae las dieciseis ranuras, hasta que lo escrito se lee
+C 0xd7b1 como quedan
+C 0xd7b4 deja las ranuras como estaban
+C 0xd7b7 las ranuras de las cuatro paginas
+C 0xd7bf A y banderas otra vez: y el byte, en su sitio
+C 0xd7c0 y el byte, en su sitio
+C 0xd7c3 vuelven las interrupciones, y con ellas la musica
+C 0xd7c4 fin de busca_la_ram
+C 0xd7c5 las de antes y las de la RAM, primaria y secundaria
+C 0xd7c8 primarias y secundarias
+C 0xd7cd las ranuras de las cuatro paginas
+C 0xd7cf lo guarda donde apunta HL: las ranuras de las cuatro paginas
+C 0xd7d0 HL al byte siguiente, que es el que toca
+C 0xd7d4 se lee del reves
+C 0xd7d5 lo guarda donde apunta HL: se lee del reves
+C 0xd7d6 fin de apunta_las_ranuras
+C 0xd7d7 ranura con expansor
+C 0xd7db ranura 0 de dentro
+C 0xd7dd 4 vueltas
+C 0xd7df guarda A y banderas mientras llama a la BIOS
+C 0xd7e0 guarda BC mientras llama a la BIOS
+C 0xd7e1 guarda HL mientras llama a la BIOS
+C 0xd7e2 pone esa ranura; la direccion cambia de la BIOS a la copia
+C 0xd7e5 HL otra vez: si es ROM, no se queda
+C 0xd7e6 si es ROM, no se queda
+C 0xd7e8 lee el byte que toca
+C 0xd7eb no: A la siguiente
+C 0xd7ed y otro valor, por si acaso
+C 0xd7ef lee el byte que toca
+C 0xd7f2 si: la deja puesta
+C 0xd7f4 BC otra vez: la ranura de dentro siguiente
+C 0xd7f5 A y banderas otra vez: la ranura de dentro siguiente
+C 0xd7f6 la ranura de dentro siguiente
+C 0xd7f8 repite desde 0xD7DF, 4 vueltas: pone esa ranura
+C 0xd7fa la ranura primaria siguiente
+C 0xd7fc no: las cuatro de dentro
+C 0xd7fe fin de no_es_ram
+C 0xd7ff saca BC, que se guardo antes de llegar aqui
+C 0xd800 saca A y banderas, que se guardo antes de llegar aqui
+C 0xd801 fin de es_ram

@@ -1,0 +1,28 @@
+# Emilio Butragueno Futbol, ranuras: lo escrito a mano (work/notas.txt y work/zonas.txt)
+L 0xAFC8 pon_la_ranura La de A en la pagina de HL: la ENASLT de la BIOS, copiada para poder quitar la BIOS
+L 0xAFD5 con_expansor Primero la de dentro
+L 0xAFE8 bits_de_la_ranura Los dos bits que tocan, y su mascara
+L 0xB00C cambia_la_de_dentro El registro 0xFFFF de esa ranura
+C 0xAFD0 quita lo que habia en esa pagina
+C 0xAFD1 y pone la ranura pedida
+C 0xAFD9 que ranura primaria es
+C 0xAFDF SLTTBL: lo que hay en cada registro de ranuras de dentro
+C 0xAFEC el numero de la pagina
+C 0xAFF8 la mascara de las otras tres paginas
+C 0xB000 0x00, 0x55, 0xAA o 0xFF: la ranura, repetida en las cuatro paginas
+C 0xB007 solo los bits de esta pagina
+C 0xB00E la pagina 3, en la ranura pedida
+C 0xB022 0x00, 0x55, 0xAA o 0xFF, otra vez
+C 0xB032 se lee del reves
+C 0xB036 la ranura de dentro, puesta
+C 0xB039 la pagina 3 vuelve a su RAM
+C 0xB03D el numero de la ranura primaria
+C 0xAFEA los dos bits altos de la direccion
+C 0xAFEB abajo: el numero de la pagina
+C 0xAFF1 la mascara, dos sitios mas arriba
+C 0xAFF2 por cada pagina
+C 0xAFF4 una vez mas que el numero de la pagina
+C 0xB01D los dos bits de la ranura de dentro
+C 0xB01E abajo
+C 0xB027 hasta que se acabe la cuenta
+D 0xB040 0xB042 suelto_B040 2 bytes que nadie usa

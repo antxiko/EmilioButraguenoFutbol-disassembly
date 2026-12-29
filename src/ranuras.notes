@@ -1,0 +1,57 @@
+# Generado por tools/anota.py a partir de src/ranuras.mano. No se edita.
+L 0xAFC8 pon_la_ranura La de A en la pagina de HL: la ENASLT de la BIOS, copiada para poder quitar la BIOS
+L 0xAFD5 con_expansor Primero la de dentro
+L 0xAFE8 bits_de_la_ranura Los dos bits que tocan, y su mascara
+L 0xB00C cambia_la_de_dentro El registro 0xFFFF de esa ranura
+D 0xB040 0xB042 suelto_B040 2 bytes que nadie usa
+C 0xafc8 los dos bits que tocan, y su mascara
+C 0xafcb salta: primero la de dentro
+C 0xafce las ranuras de las cuatro paginas
+C 0xafd0 quita lo que habia en esa pagina
+C 0xafd1 y pone la ranura pedida
+C 0xafd2 las ranuras de las cuatro paginas
+C 0xafd4 fin de pon_la_ranura
+C 0xafd5 guarda HL mientras llama a cambia_la_de_dentro
+C 0xafd6 el registro 0xFFFF de esa ranura
+C 0xafd9 que ranura primaria es
+C 0xafda 0 vueltas
+C 0xafdf SLTTBL: lo que hay en cada registro de ranuras de dentro
+C 0xafe3 lo guarda en SLTTBL: lo que hay en cada registro de ranuras de dentro
+C 0xafe4 HL otra vez, como en 0xAFD5
+C 0xafe6 la de A en la pagina de HL
+C 0xafe8 guarda A y banderas: hace falta para otra cosa (los dos bits altos de la direccion)
+C 0xafea los dos bits altos de la direccion
+C 0xafeb abajo: el numero de la pagina
+C 0xafec el numero de la pagina
+C 0xaff1 la mascara, dos sitios mas arriba
+C 0xaff2 por cada pagina
+C 0xaff4 una vez mas que el numero de la pagina
+C 0xaff8 la mascara de las otras tres paginas
+C 0xaffa A y banderas otra vez, como en 0xAFE8
+C 0xaffb guarda A y banderas: el bucle lo gasta
+C 0xb000 0x00, 0x55, 0xAA o 0xFF: la ranura, repetida en las cuatro paginas
+C 0xb004 repite desde 0xB002, B vueltas: solo los bits de esta pagina
+C 0xb007 solo los bits de esta pagina
+C 0xb009 A y banderas otra vez, como en 0xAFFB
+C 0xb00a sale sin acarreo, y con Z si A es cero
+C 0xb00b sale con Z si A es cero, y sin acarreo de bits_de_la_ranura
+C 0xb00c guarda A y banderas: hace falta para otra cosa (la pagina 3, en la ranura pedida)
+C 0xb00e la pagina 3, en la ranura pedida
+C 0xb011 A y banderas otra vez: las ranuras de las cuatro paginas
+C 0xb012 guarda A y banderas: hace falta para otra cosa (las ranuras de las cuatro paginas)
+C 0xb014 las ranuras de las cuatro paginas
+C 0xb01a las ranuras de las cuatro paginas
+C 0xb01d los dos bits de la ranura de dentro
+C 0xb01e abajo
+C 0xb022 0x00, 0x55, 0xAA o 0xFF, otra vez
+C 0xb027 hasta que se acabe la cuenta
+C 0xb032 se lee del reves
+C 0xb036 la ranura de dentro, puesta
+C 0xb039 la pagina 3 vuelve a su RAM
+C 0xb03a las ranuras de las cuatro paginas
+C 0xb03c A y banderas otra vez: de la ranura primaria
+C 0xb03d el numero de la ranura primaria
+C 0xb03f fin de cambia_la_de_dentro
+L 0xaff1 bits_de_la_ranura_1
+L 0xb002 bits_de_la_ranura_2
+L 0xb024 cambia_la_de_dentro_1

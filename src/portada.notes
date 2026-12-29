@@ -1,0 +1,15 @@
+# Generado por tools/anota.py a partir de src/portada.mano. No se edita.
+L 0x88B8 pinta_la_pantalla_de_carga Puntos y colores, tal cual a la VRAM
+D 0x88DA 0x891C resto_del_montador Un RET, un cambio de pila y una fila de RST 38h de otro programa; nadie salta aqui
+D 0x891C 0xA11C puntos_de_la_pantalla_de_carga 6.144 bytes, en el orden de la VRAM
+D 0xA11C 0xB91C colores_de_la_pantalla_de_carga Otros 6.144
+C 0x88b8 DISSCR: apaga la pantalla
+C 0x88bb sin interrupciones mientras: 6
+C 0x88bc 6
+C 0x88c5 LDIRVM: de la memoria a la VRAM
+C 0x88c8 sin interrupciones mientras: otros 6
+C 0x88c9 otros 6
+C 0x88d2 LDIRVM: de la memoria a la VRAM
+C 0x88d5 ENASCR: enciende la pantalla
+C 0x88d8 vuelven las interrupciones, y con ellas la musica
+C 0x88d9 fin de pinta_la_pantalla_de_carga

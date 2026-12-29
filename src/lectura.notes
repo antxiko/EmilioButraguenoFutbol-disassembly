@@ -1,0 +1,107 @@
+# Generado por tools/anota.py a partir de src/lectura.mano. No se edita.
+L 0xD87C lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX: IX donde y DE cuantos
+L 0xD89B busca_el_tono Espera un cambio en la senial
+L 0xD8AF cuenta_el_tono 256 cambios seguidos
+L 0xD8BE espera_la_sincronia El pulso corto que acaba el tono
+L 0xD8D4 un_byte_leido El primero es la marca y los demas van a la memoria
+L 0xD8E8 cuenta_un_byte Uno menos por leer
+L 0xD8EE un_bit Dos pulsos largos son un 1 y dos cortos un 0
+L 0xD907 mide_dos_cambios Para un bit entero
+L 0xD90B mide_un_cambio Cuenta hasta que cambia la senial y mueve el color del borde
+L 0xD92E fin_de_lectura Para el motor y pone el borde negro
+D 0xD93D 0xD93E suelto_D93D Un POP HL detras del final; nadie lo usa
+C 0xd87c sin interrupciones mientras: la rutina: para el motor y pone el borde negro
+C 0xd87d la rutina: para el motor y pone el borde negro
+C 0xd880 guarda HL: se saca mas adelante, en otra parte
+C 0xd881 guarda A y banderas: hace falta para otra cosa (el mezclador del PSG)
+C 0xd882 el mezclador del PSG
+C 0xd884 elige el registro del PSG
+C 0xd886 las tres voces, calladas
+C 0xd888 su valor
+C 0xd88a el bit 4, a cero: en marcha el motor
+C 0xd88c el motor de la cinta y la tecla de mayusculas
+C 0xd88e por ese registro llega la senial de la cinta
+C 0xd890 elige el registro del PSG
+C 0xd892 A y banderas otra vez: asi queda sin Z
+C 0xd893 asi queda sin Z, que quiere decir "falta la marca"
+C 0xd894 guarda A en el otro juego: el color y el bit que se espera
+C 0xd896 sin interrupciones mientras: el color y el bit que se espera
+C 0xd897 el color y el bit que se espera
+C 0xd89a con Z y sin acarreo
+C 0xd89b cuenta hasta que cambia la senial y mueve el color del borde
+C 0xd89e no: espera un cambio en la senial
+C 0xd8a0 un segundo largo de espera, por si es ruido
+C 0xd8a3 repite desde 0xD8A3, B vueltas
+C 0xd8a6 queda algo en HL?
+C 0xd8a7 cero si los dos bytes de HL lo son
+C 0xd8a8 no: atras, a 0xD8A3
+C 0xd8aa para un bit entero
+C 0xd8ad no: espera un cambio en la senial
+C 0xd8af lo que tarda el tono
+C 0xd8b1 para un bit entero
+C 0xd8b4 no: espera un cambio en la senial
+C 0xd8b6 si los cambios van muy seguidos, no es el tono
+C 0xd8b9 no: espera un cambio en la senial
+C 0xd8bc no: 256 cambios seguidos
+C 0xd8be el pulso corto es mucho mas breve
+C 0xd8c0 cuenta hasta que cambia la senial y mueve el color del borde
+C 0xd8c3 no: espera un cambio en la senial
+C 0xd8c6 todavia es el tono
+C 0xd8c8 no: el pulso corto que acaba el tono
+C 0xd8ca cuenta hasta que cambia la senial y mueve el color del borde
+C 0xd8cd sale de espera_la_sincronia si mide_un_cambio vuelve con NC
+C 0xd8ce la suma de comprobacion empieza en cero
+C 0xd8d2 adelante, a 0xD8EC: un uno que saldra por arriba al octavo bit
+C 0xd8d4 guarda A en el otro juego: el byte leido, a la memoria
+C 0xd8d5 no: adelante, a 0xD8DC: la marca tiene que ser la pedida
+C 0xd8d7 el byte leido, a la memoria
+C 0xd8da adelante, a 0xD8E6: un uno que saldra por arriba al octavo bit
+C 0xd8de la marca tiene que ser la pedida
+C 0xd8df sale de un_byte_leido si no es cero: la marca tiene que ser la pedida
+C 0xd8e3 DE al byte siguiente, para la proxima
+C 0xd8e4 uno menos por leer
+C 0xd8e6 IX al byte siguiente
+C 0xd8e9 guarda A en el otro juego: un uno que saldra por arriba al octavo bit
+C 0xd8ec un uno que saldra por arriba al octavo bit
+C 0xd8ee para un bit entero
+C 0xd8f1 sale de un_bit si mide_dos_cambios vuelve con NC
+C 0xd8f2 mas largo que esto es un uno
+C 0xd8f5 el bit entra por abajo
+C 0xd8f9 no: dos pulsos largos son un 1 y dos cortos un 0
+C 0xd8fd se suma a la comprobacion
+C 0xd8ff DE es cero? (se suma a la comprobacion)
+C 0xd900 cero si los dos bytes de DE lo son
+C 0xd901 no: el primero es la marca y los demas van a la memoria
+C 0xd904 bien leido, si la suma da cero
+C 0xd906 sale con las banderas de esa comparacion de un_bit
+C 0xd907 cuenta hasta que cambia la senial y mueve el color del borde
+C 0xd90a sale de mide_dos_cambios si mide_un_cambio vuelve con NC
+C 0xd90b una espera fija antes de empezar a contar
+C 0xd90e no: atras, a 0xD90D: cuenta una vuelta
+C 0xd910 mira si A es cero
+C 0xd911 cuenta una vuelta
+C 0xd913 sale de mide_un_cambio si es cero: cuenta una vuelta
+C 0xd914 donde el Spectrum lee la fila de la tecla de parar
+C 0xd916 lo que lee el PSG
+C 0xd91c no ha cambiado: otra vuelta
+C 0xd920 el bit que se espera ahora es el contrario
+C 0xd922 el borde, de un color cualquiera: el registro R
+C 0xd926 al VDP
+C 0xd928 registro 7, el color del borde
+C 0xd92a al VDP
+C 0xd92c acarreo: mide_un_cambio dice que no
+C 0xd92d sale con acarreo de mide_un_cambio
+C 0xd92e un resto: E no se usa
+C 0xd930 para el motor
+C 0xd932 el motor de la cinta y la tecla de mayusculas
+C 0xd934 borde negro
+C 0xd936 al VDP
+C 0xd938 registro 7
+C 0xd93a al VDP
+C 0xd93c fin de fin_de_lectura
+L 0xd8a3 busca_el_tono_1
+L 0xd8dc un_byte_leido_1
+L 0xd8e6 un_byte_leido_2
+L 0xd8ec cuenta_un_byte_1
+L 0xd90d mide_un_cambio_1
+L 0xd911 mide_un_cambio_2
